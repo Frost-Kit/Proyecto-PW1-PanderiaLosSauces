@@ -1,0 +1,28 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <p><i class="bi bi-check-circle-fill fs-5 me-2"> Prueba de iconos</i></p>
+    <br/>
+    @if (TempData["ConexionDB"] is true)
+    {
+        <p><i class="bi bi-check-circle-fill fs-5 me-2"> Prueba de iconos</i></p>
+        <div class="col-sm-12 alert alert-success alert-dismissible fade show d-flex align-items-center shadow-sm" role="alert">
+            <i class="bi bi-check-circle-fill fs-5 me-2"></i>
+            Hay Conexion
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+    }
+    else
+    {
+        <div class="col-sm-12 alert alert-danger alert-dismissible fade show d-flex align-items-center shadow-sm" role="alert">
+            <i class="bi bi-exclamation-triangle-fill fs-5 me-2"></i>
+            No hay Conexión
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+    }
+    
+</div>
