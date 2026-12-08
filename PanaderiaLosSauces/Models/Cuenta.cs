@@ -1,0 +1,28 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace PanaderiaLosSauces.Models
+{
+    public class Cuenta
+    {
+        public int Id { get; set; }
+
+        public int PersonaId { get; set; }
+        public virtual Persona? Persona { get; set; }
+
+        [Required, StringLength(50)]
+        public string Usuario { get; set; } = string.Empty;
+
+        [Required, EmailAddress, StringLength(80)]
+        public string Email { get; set; } = string.Empty;
+
+        [Required]
+        public string PasswordHash { get; set; } = string.Empty;
+
+        public byte Estado { get; set; }
+
+        public bool VerificarAcceso(string clave)
+        {
+            return Estado == 1 && !string.IsNullOrEmpty(clave) && !string.IsNullOrEmpty(PasswordHash);
+        }
+    }
+}

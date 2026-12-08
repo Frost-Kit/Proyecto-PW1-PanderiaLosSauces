@@ -1,0 +1,21 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace PanaderiaLosSauces.Models
+{
+    public class Cliente : Persona
+    {
+        public int PersonaId { get; set; }
+
+        [StringLength(80)]
+        public string NotasPedido { get; set; } = string.Empty;
+
+        public int PuntosFidelidad { get; set; }
+
+        public new byte Estado { get; set; }
+
+        public string ObtenerResumenPedido()
+        {
+            return $"{Nombre} {ApellidoPat} | Puntos: {PuntosFidelidad} | {NotasPedido}";
+        }
+    }
+}
