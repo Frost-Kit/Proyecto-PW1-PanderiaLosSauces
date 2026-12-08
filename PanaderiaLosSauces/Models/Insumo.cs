@@ -7,19 +7,19 @@ public class Insumo
     public int Id { get; set; }
     
     [Required]
-    public string Nombre { get; set; }
+    public string Nombre { get; set; } = string.Empty;
     
-    [StringLength(10)]
-    public string UnidadMedida { get; set; }
+    [Required, StringLength(10)]
+    public string UnidadMedida { get; set; } = string.Empty;
     
-    [Required, Range(1, int.MaxValue)]
+    [Range(0, int.MaxValue)]
     public int StockActual { get; set; }
-    
-    [Required, Range(1, 5)]
-    public byte Estado { get; set; }
+
+    [Required, Range(1, 5)] 
+    public byte Estado { get; set; } = 1;
     
     public int CategoriaId { get; set; }
-    public virtual Categoria Categoria { get; set; }
+    public virtual Categoria Categoria { get; set; } = null!;
     
     //Metodos
 }

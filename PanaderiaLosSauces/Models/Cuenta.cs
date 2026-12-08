@@ -18,7 +18,8 @@ namespace PanaderiaLosSauces.Models
         [Required]
         public string PasswordHash { get; set; } = string.Empty;
 
-        public byte Estado { get; set; }
+        [Required, Range(1, 5)] 
+        public byte Estado { get; set; } = 1;
 
         public bool VerificarAcceso(string clave)
         {

@@ -8,22 +8,25 @@ public class Producto
     public int Id { get; set; }
     
     [Required, StringLength(50)]
-    public string Nombre { get; set; }
+    public string Nombre { get; set; } = string.Empty;
     
     [StringLength(255)]
-    public string Descripcion { get; set; }
+    public string? Descripcion { get; set; }
     
-    [Precision(10, 2)]
+    [Precision(18, 2)]
     public decimal PrecioVenta { get; set; }
     
-    [Range(1, int.MaxValue)]
+    [Range(0, int.MaxValue)]
     public int StockActual { get; set; }
     
     [Required, Range(1, 5)]
-    public byte Estado { get; set; }
+    public byte Estado { get; set; }  = 1;
+    
+    public virtual ICollection<DetalleVenta> Ventas { get; set; }  = new HashSet<DetalleVenta>();
     
     public int CategoriaId { get; set; }
-    public Categoria Categoria { get; set; }
+    
+    public virtual Categoria Categoria { get; set; } = null!;
     
     //Metodos
 }

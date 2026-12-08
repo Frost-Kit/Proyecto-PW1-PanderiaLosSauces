@@ -24,6 +24,7 @@ namespace PanaderiaLosSauces.Models
         [StringLength(50)]
         public string Direccion { get; set; } = string.Empty;
 
+        [Required, Range(1, 5)]
         public byte Estado { get; set; } = 1;
 
         // Relación 1:N -> Una Persona puede tener una o más Cuentas

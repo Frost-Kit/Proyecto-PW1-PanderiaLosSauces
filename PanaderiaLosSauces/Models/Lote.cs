@@ -5,20 +5,31 @@ namespace PanaderiaLosSauces.Models;
 public class Lote
 {
     public int Id { get; set; }
+    
     [Required, StringLength(20)]
-    public string CodigoLote { get; set; }
+    public string CodigoLote { get; set; } = string.Empty;
+    
+    // Para Revisar este
     [Required, StringLength(20)]
-    public string TipoLote { get; set; }
+    public string TipoLote { get; set; } = string.Empty;
+    
     public DateTime FechaProduccion { get; set; }
     public DateTime FechaVencimiento { get; set; }
-    [Range(1, (double)decimal.MaxValue)]
+    
+    [Range(0, (double)decimal.MaxValue)]
     public decimal CantidadInicial { get; set; }
-    [Range(1, (double)decimal.MaxValue)]
+    
+    [Range(0, (double)decimal.MaxValue)]
     public decimal CantidadActual { get; set; }
-    [Range(1, (double)decimal.MaxValue)]
+    
+    [Range(0, (double)decimal.MaxValue)]
     public decimal CostoUnitario { get; set; }
+    
+    /* Para Revisar estos dos, no son rendundantes?
     public int InsumoId { get; set; }
     public int ProductoId { get; set; }
-    [Range(1, 5)]
-    public byte Estado { get; set; }
+    */
+
+    [Required, Range(1, 5)] 
+    public byte Estado { get; set; } = 1;
 }
