@@ -27,8 +27,11 @@ public class PanaderiaLosSaucesDbContext(DbContextOptions<PanaderiaLosSaucesDbCo
 
             foreach (var property in properties)
             {
-                property.SetPrecision(18);
-                property.SetScale(2);
+                if (property.GetPrecision() == null)
+                {
+                    property.SetPrecision(18);
+                    property.SetScale(2);
+                }
             }
         }
     }
