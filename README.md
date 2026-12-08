@@ -53,7 +53,7 @@ Ejemplo:
 ```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Host=localhost;Port=5432;Database=PanaderiaLosSauces;Username=postgres;Password=TU_CLAVE"
+    "DefaultConnection": "Host=localhost;Port=5432;Database=PanaderiaLosSaucesDb;Username=postgres;Password=TU_CLAVE"
   }
 }
 ```

@@ -5,16 +5,27 @@ namespace PanaderiaLosSauces.Data;
 
 public class PanaderiaLosSaucesDbContext(DbContextOptions<PanaderiaLosSaucesDbContext> options) : DbContext(options)
 {
-    /* Aqui van los DbSet s de nuestros Models
-        Ejemplo: DbSet<Categoria> Categorias { get; set; }
-    */ 
+    // DbSets
+    public DbSet<CargoRol> CargoRoles { get; set; }
+    public DbSet<Categoria> Categorias { get; set; }
+    public DbSet<Cliente> Clientes { get; set; }
+    public DbSet<Cuenta> Cuentas { get; set; }
+    public DbSet<DetalleReceta> DetallesReceta { get; set; }
+    public DbSet<DetalleVenta> DetallesVenta { get; set; }
+    public DbSet<Insumo> Insumos { get; set; }
+    public DbSet<Lote> Lotes { get; set; }
+    public DbSet<LoteInsumo> LotesInsumo { get; set; }
+    public DbSet<LoteProducto> LotesProducto { get; set; }
+    public DbSet<Persona> Personas { get; set; }
+    public DbSet<Personal> Personales { get; set; }
+    public DbSet<Producto> Productos { get; set; }
+    public DbSet<Receta> Recetas { get; set; }
+    public DbSet<Venta> Ventas { get; set; }
     public DbSet<Proveedor> Proveedores { get; set; }
     public DbSet<Compra> Compras { get; set; }
     public DbSet<DetalleCompra> DetallesCompra { get; set; }
     
-    /* Si necesitamos exactitud en lo que se guardara en la DB,
-        sobreescribimos el metodo OnModelCreate(), ya veremos
-    */
+    // Sobreescritura del OnModelCreating()
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);

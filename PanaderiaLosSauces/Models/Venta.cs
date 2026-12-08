@@ -20,10 +20,11 @@ namespace PanaderiaLosSauces.Models
 
         public int PersonalId { get; set; }
 
-        [Required]
+        //[Required]
         [StringLength(450)]
-        public string UsuarioId { get; set; } = string.Empty;
+        public string? UsuarioId { get; set; }
 
+        [Required, Range(1, 5)]
         public byte Estado { get; set; } = 1;
 
         // Propiedades de navegación

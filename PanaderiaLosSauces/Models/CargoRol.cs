@@ -11,7 +11,8 @@ namespace PanaderiaLosSauces.Models
 
         [StringLength(120)]
         public string Descripcion { get; set; } = string.Empty;
-
+        
+        [Required, Range(1, 5)]
         public byte Estado { get; set; }
 
         // Relación 1:N (Se_Asigna_A)
