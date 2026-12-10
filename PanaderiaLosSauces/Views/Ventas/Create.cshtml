@@ -1,0 +1,85 @@
+﻿@model PanaderiaLosSauces.ViewModels.VentaViewModel
+
+@{
+    ViewData["Title"] = "Nueva venta";
+}
+
+<div class="container py-4">
+
+    <div class="card mx-auto" style="max-width: 600px;">
+
+        <div class="card-header">
+            <h4>Registrar nueva venta</h4>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-action="Create" method="post">
+
+                <div asp-validation-summary="All"
+                     class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="ClienteId"
+                           class="form-label"></label>
+
+                    <select asp-for="ClienteId"
+                            asp-items="Model.Clientes"
+                            class="form-select">
+
+                        <option value="">
+                            Seleccione un cliente
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="ClienteId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PersonalId"
+                           class="form-label"></label>
+
+                    <select asp-for="PersonalId"
+                            asp-items="Model.Personales"
+                            class="form-select">
+
+                        <option value="">
+                            Seleccione el personal
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="PersonalId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Estado"
+                           class="form-label"></label>
+
+                    <input asp-for="Estado"
+                           type="number"
+                           min="1" max="5"
+                           class="form-control" />
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Guardar venta
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Volver
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
