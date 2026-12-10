@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using PanaderiaLosSauces.Models;
-using PanaderiaLosSauces.Repository.Interfaces;
+using PanaderiaLosSauces.Repositories.Interfaces;
 
 namespace PanaderiaLosSauces.Controllers;
 

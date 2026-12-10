@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using PanaderiaLosSauces.Data;
-using PanaderiaLosSauces.Repository.Interfaces;
+using PanaderiaLosSauces.Repositories.Interfaces;
 
-namespace PanaderiaLosSauces.Repository;
+namespace PanaderiaLosSauces.Repositories;
 
 public class Repository<T> : IRepository<T> where T : class
 {
