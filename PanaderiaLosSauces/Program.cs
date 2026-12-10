@@ -1,7 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using PanaderiaLosSauces.Data;
-using PanaderiaLosSauces.Repository;
-using PanaderiaLosSauces.Repository.Interfaces;
+using PanaderiaLosSauces.Repositories;
+using PanaderiaLosSauces.Repositories.Interfaces;
+
 namespace PanaderiaLosSauces;
 
 public class Program
@@ -22,6 +23,8 @@ public class Program
         // Registrar los repositorios específicos
         builder.Services.AddScoped<IProveedorRepository, ProveedorRepository>();
         builder.Services.AddScoped<ICompraRepository, CompraRepository>();
+        builder.Services.AddScoped<ICategoriaRepository, CategoriaRepository>();
+        builder.Services.AddScoped<IProductoRepository, ProductoRepository>();
 
         var app = builder.Build();
 
