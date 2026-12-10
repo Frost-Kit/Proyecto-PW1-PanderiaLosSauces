@@ -30,7 +30,7 @@ public class ProductoController(
         return View(model);
     }
 
-    [HttpPost]
+    [HttpPost("crear")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(ProductoViewModel model)
     {
@@ -40,7 +40,7 @@ public class ProductoController(
             return View(model);
         }
 
-        var producto = new Producto
+        var nuevoProducto = new Producto
         {
             Nombre = model.Nombre,
             Descripcion = model.Descripcion,
@@ -50,7 +50,7 @@ public class ProductoController(
             CategoriaId = model.CategoriaId
         };
 
-        await productoRepository.AddAsync(producto);
+        await productoRepository.AddAsync(nuevoProducto);
         await productoRepository.SaveChangesAsync();
 
         return RedirectToAction(nameof(Index));

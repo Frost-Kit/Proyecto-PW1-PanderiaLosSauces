@@ -23,7 +23,7 @@ public class CategoriaController(ICategoriaRepository repository) : Controller
         return View(new CategoriaViewModel());
     }
 
-    [HttpPost]
+    [HttpPost("crear")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(CategoriaViewModel model)
     {
@@ -32,16 +32,17 @@ public class CategoriaController(ICategoriaRepository repository) : Controller
             return View(model);
         }
 
-        var categoria = new Categoria
+        var nuevoCategoria = new Categoria
         {
             Nombre = model.Nombre,
             Descripcion = model.Descripcion,
             Estado = model.Estado
         };
 
-        await repository.AddAsync(categoria);
+        await repository.AddAsync(nuevoCategoria);
         await repository.SaveChangesAsync();
 
         return RedirectToAction(nameof(Index));
     }
+    
 }

@@ -25,6 +25,7 @@ public class Program
         builder.Services.AddScoped<ICompraRepository, CompraRepository>();
         builder.Services.AddScoped<ICategoriaRepository, CategoriaRepository>();
         builder.Services.AddScoped<IProductoRepository, ProductoRepository>();
+        builder.Services.AddScoped<IInsumoRepository, InsumoRepository>();
 
         var app = builder.Build();
 
