@@ -1,0 +1,68 @@
+@model IEnumerable<PanaderiaLosSauces.Models.Producto>
+
+@{
+    ViewData["Title"] = "Productos";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">
+            <i class="bi bi-box-seam me-2"></i>Productos
+        </h2>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>Nuevo producto
+        </a>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-secondary" role="alert">
+            <i class="bi bi-info-circle me-1"></i>No hay productos registrados.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th class="text-end">Precio venta</th>
+                        <th class="text-end">Stock</th>
+                        <th>Categoría</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Id</td>
+                            <td>@item.Nombre</td>
+                            <td>@(string.IsNullOrWhiteSpace(item.Descripcion) ? "-" : item.Descripcion)</td>
+                            <td class="text-end">@item.PrecioVenta.ToString("N2")</td>
+                            <td class="text-end">@item.StockActual</td>
+                            <td>@(item.Categoria?.Nombre ?? item.CategoriaId.ToString())</td>
+                            <td>
+                                @switch (item.Estado)
+                                {
+                                    case 1:
+                                        <span class="badge bg-success">Activo</span>
+                                        break;
+                                    case 2:
+                                        <span class="badge bg-secondary">Inactivo</span>
+                                        break;
+                                    default:
+                                        <span class="badge bg-info text-dark">Estado @item.Estado</span>
+                                        break;
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
