@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using PanaderiaLosSauces.Data;
-using PanaderiaLosSauces.Repository;
-using PanaderiaLosSauces.Repository.Interfaces;
+using PanaderiaLosSauces.Repositories;
+using PanaderiaLosSauces.Repositories.Interfaces;
 namespace PanaderiaLosSauces;
 
 public class Program
