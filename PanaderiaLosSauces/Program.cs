@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using PanaderiaLosSauces.Data;
-
+using PanaderiaLosSauces.Repository;
+using PanaderiaLosSauces.Repository.Interfaces;
 namespace PanaderiaLosSauces;
 
 public class Program
@@ -14,6 +15,13 @@ public class Program
         
         builder.Services.AddDbContext<PanaderiaLosSaucesDbContext>(options =>
             options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+        // Registrar el repositorio genérico (sirve para DetalleCompra o cualquier otra entidad)
+        builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
+
+        // Registrar los repositorios específicos
+        builder.Services.AddScoped<IProveedorRepository, ProveedorRepository>();
+        builder.Services.AddScoped<ICompraRepository, CompraRepository>();
 
         var app = builder.Build();
 
