@@ -1,0 +1,69 @@
+﻿@model IEnumerable<PanaderiaLosSauces.Models.Venta>
+
+@{
+    ViewData["Title"] = "Ventas";
+}
+
+<div class="container py-4">
+
+    <h2>Registro de ventas</h2>
+
+    <a asp-action="Create" class="btn btn-primary mb-3">
+        Nueva venta
+    </a>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Fecha</th>
+                <th>Cliente</th>
+                <th>Personal</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var venta in Model)
+            {
+                <tr>
+                    <td>@venta.Id</td>
+
+                    <td>@venta.FechaVenta.ToString("dd/MM/yyyy")</td>
+
+                    <td>
+                        @venta.Cliente?.Nombre
+                        @venta.Cliente?.ApellidoPat
+                    </td>
+
+                    <td>
+                        @venta.Personal?.Nombre
+                        @venta.Personal?.ApellidoPat
+                    </td>
+
+                    <td>Bs. @venta.Total.ToString("F2")</td>
+
+                    <td>@venta.Estado</td>
+
+                    <td>
+                        <a asp-action="Details"
+                           asp-route-id="@venta.Id"
+                           class="btn btn-info btn-sm">
+                            Ver detalles
+                        </a>
+
+                        <a asp-controller="DetalleVenta"
+                           asp-action="Create"
+                           asp-route-ventaId="@venta.Id"
+                           class="btn btn-success btn-sm">
+                            Agregar producto
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

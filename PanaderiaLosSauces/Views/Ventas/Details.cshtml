@@ -1,0 +1,66 @@
+﻿@model PanaderiaLosSauces.Models.Venta
+
+@{
+    ViewData["Title"] = "Detalles de venta";
+}
+
+<div class="container py-4">
+
+    <h2>Venta N° @Model.Id</h2>
+
+    <p>
+        <strong>Cliente:</strong>
+        @Model.Cliente?.Nombre
+        @Model.Cliente?.ApellidoPat
+    </p>
+
+    <p>
+        <strong>Personal:</strong>
+        @Model.Personal?.Nombre
+        @Model.Personal?.ApellidoPat
+    </p>
+
+    <p>
+        <strong>Fecha:</strong>
+        @Model.FechaVenta.ToString("dd/MM/yyyy")
+    </p>
+
+    <a asp-controller="DetalleVenta"
+       asp-action="Create"
+       asp-route-ventaId="@Model.Id"
+       class="btn btn-success mb-3">
+
+        Agregar producto
+
+    </a>
+
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio unitario</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var detalle in Model.DetallesVenta)
+            {
+                <tr>
+                    <td>@detalle.Producto?.Nombre</td>
+                    <td>@detalle.Cantidad</td>
+                    <td>Bs. @detalle.PrecioUnitario.ToString("F2")</td>
+                    <td>Bs. @detalle.Subtotal.ToString("F2")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h4>Total: Bs. @Model.Total.ToString("F2")</h4>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Volver
+    </a>
+
+</div>
