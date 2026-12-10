@@ -1,6 +1,6 @@
 using PanaderiaLosSauces.Models;
 
-namespace PanaderiaLosSauces.Repository.Interfaces;
+namespace PanaderiaLosSauces.Repositories.Interfaces;
 
 public interface ICompraRepository : IRepository<Compra>
 {

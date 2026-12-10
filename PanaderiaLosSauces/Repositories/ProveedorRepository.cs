@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using PanaderiaLosSauces.Data;
 using PanaderiaLosSauces.Models;
-using PanaderiaLosSauces.Repository.Interfaces;
+using PanaderiaLosSauces.Repositories.Interfaces;
 
-namespace PanaderiaLosSauces.Repository;
+namespace PanaderiaLosSauces.Repositories;
 
 public class ProveedorRepository : Repository<Proveedor>, IProveedorRepository
 {

@@ -1,4 +1,4 @@
-namespace PanaderiaLosSauces.Interfaces;
+namespace PanaderiaLosSauces.Repositories.Interfaces;
 
 public interface IRepository<T> where T : class
 {
