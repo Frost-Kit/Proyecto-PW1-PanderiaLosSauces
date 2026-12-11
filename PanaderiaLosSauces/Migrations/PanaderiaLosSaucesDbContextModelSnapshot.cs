@@ -46,6 +46,29 @@ namespace PanaderiaLosSauces.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("CargoRoles");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Descripcion = "Control total del sistema y finanzas",
+                            Estado = (byte)1,
+                            Nombre = "Administrador"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Descripcion = "Encargado de producción, recetas y lotes",
+                            Estado = (byte)1,
+                            Nombre = "Panadero"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Descripcion = "Atención al cliente y registro de ventas",
+                            Estado = (byte)1,
+                            Nombre = "Cajero"
+                        });
                 });
 
             modelBuilder.Entity("PanaderiaLosSauces.Models.Categoria", b =>
@@ -71,6 +94,29 @@ namespace PanaderiaLosSauces.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Categorias");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Descripcion = "Panes horneados diariamente",
+                            Estado = (byte)1,
+                            Nombre = "Panes Artesanales"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Descripcion = "Tortas, empanadas y facturas",
+                            Estado = (byte)1,
+                            Nombre = "Pastelería y Masas"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Descripcion = "Materia prima para producción",
+                            Estado = (byte)1,
+                            Nombre = "Insumos de Panadería"
+                        });
                 });
 
             modelBuilder.Entity("PanaderiaLosSauces.Models.Compra", b =>
@@ -108,6 +154,38 @@ namespace PanaderiaLosSauces.Migrations
                     b.HasIndex("ProveedorId");
 
                     b.ToTable("Compras");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Estado = (byte)1,
+                            FechaCompra = new DateTime(2026, 12, 1, 10, 0, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 1,
+                            ProveedorId = 1,
+                            Total = 450.00m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Estado = (byte)1,
+                            FechaCompra = new DateTime(2026, 12, 2, 11, 30, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 1,
+                            ProveedorId = 2,
+                            Total = 320.00m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Estado = (byte)1,
+                            FechaCompra = new DateTime(2026, 12, 3, 9, 15, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 2,
+                            ProveedorId = 3,
+                            Total = 280.00m,
+                            UsuarioId = "mvargas"
+                        });
                 });
 
             modelBuilder.Entity("PanaderiaLosSauces.Models.Cuenta", b =>
@@ -143,6 +221,35 @@ namespace PanaderiaLosSauces.Migrations
                     b.HasIndex("PersonaId");
 
                     b.ToTable("Cuentas");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Email = "admin@lossauces.com",
+                            Estado = (byte)1,
+                            PasswordHash = "HASH_ADMIN_123",
+                            PersonaId = 1,
+                            Usuario = "admin"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Email = "pablo@lossauces.com",
+                            Estado = (byte)1,
+                            PasswordHash = "HASH_PANADERO_123",
+                            PersonaId = 2,
+                            Usuario = "pvargas"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Email = "cristhian@lossauces.com",
+                            Estado = (byte)1,
+                            PasswordHash = "HASH_CAJERO_123",
+                            PersonaId = 3,
+                            Usuario = "cflores"
+                        });
                 });
 
             modelBuilder.Entity("PanaderiaLosSauces.Models.DetalleCompra", b =>
@@ -174,6 +281,32 @@ namespace PanaderiaLosSauces.Migrations
                     b.HasIndex("InsumoId");
 
                     b.ToTable("DetallesCompra");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Cantidad = 50.00m,
+                            CompraId = 1,
+                            CostoUnitario = 9.00m,
+                            InsumoId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Cantidad = 10.00m,
+                            CompraId = 2,
+                            CostoUnitario = 32.00m,
+                            InsumoId = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Cantidad = 40.00m,
+                            CompraId = 3,
+                            CostoUnitario = 7.00m,
+                            InsumoId = 3
+                        });
                 });
 
             modelBuilder.Entity("PanaderiaLosSauces.Models.DetalleReceta", b =>
@@ -197,6 +330,29 @@ namespace PanaderiaLosSauces.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("DetallesReceta");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CantidadRequerida = 0.50m,
+                            InsumoId = 1,
+                            RecetaId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CantidadRequerida = 0.60m,
+                            InsumoId = 1,
+                            RecetaId = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CantidadRequerida = 0.15m,
+                            InsumoId = 2,
+                            RecetaId = 3
+                        });
                 });
 
             modelBuilder.Entity("PanaderiaLosSauces.Models.DetalleVenta", b =>
@@ -236,6 +392,38 @@ namespace PanaderiaLosSauces.Migrations
                     b.HasIndex("VentaId");
 
                     b.ToTable("DetallesVenta");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Cantidad = 10,
+                            LoteProductoId = 1,
+                            PrecioUnitario = 1.00m,
+                            ProductoId = 1,
+                            Subtotal = 10.00m,
+                            VentaId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Cantidad = 10,
+                            LoteProductoId = 2,
+                            PrecioUnitario = 2.50m,
+                            ProductoId = 2,
+                            Subtotal = 25.00m,
+                            VentaId = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Cantidad = 3,
+                            LoteProductoId = 3,
+                            PrecioUnitario = 5.00m,
+                            ProductoId = 3,
+                            Subtotal = 15.00m,
+                            VentaId = 3
+                        });
                 });
 
             modelBuilder.Entity("PanaderiaLosSauces.Models.Insumo", b =>
@@ -269,6 +457,35 @@ namespace PanaderiaLosSauces.Migrations
                     b.HasIndex("CategoriaId");
 
                     b.ToTable("Insumos");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CategoriaId = 3,
+                            Estado = (byte)1,
+                            Nombre = "Harina de Trigo 000",
+                            StockActual = 150,
+                            UnidadMedida = "kg"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CategoriaId = 3,
+                            Estado = (byte)1,
+                            Nombre = "Mantequilla sin sal",
+                            StockActual = 40,
+                            UnidadMedida = "kg"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CategoriaId = 3,
+                            Estado = (byte)1,
+                            Nombre = "Azúcar Blanca",
+                            StockActual = 80,
+                            UnidadMedida = "kg"
+                        });
                 });
 
             modelBuilder.Entity("PanaderiaLosSauces.Models.Lote", b =>
@@ -313,6 +530,44 @@ namespace PanaderiaLosSauces.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Lotes");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CantidadActual = 80.00m,
+                            CantidadInicial = 100.00m,
+                            CodigoLote = "LOT-PROD-001",
+                            CostoUnitario = 0.45m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 8, 6, 0, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 11, 6, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CantidadActual = 40.00m,
+                            CantidadInicial = 50.00m,
+                            CodigoLote = "LOT-PROD-002",
+                            CostoUnitario = 1.20m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 8, 6, 30, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 12, 6, 30, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CantidadActual = 45.00m,
+                            CantidadInicial = 50.00m,
+                            CodigoLote = "LOT-INS-001",
+                            CostoUnitario = 9.00m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 1, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 6, 1, 10, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Insumo"
+                        });
                 });
 
             modelBuilder.Entity("PanaderiaLosSauces.Models.LoteInsumo", b =>
@@ -332,6 +587,26 @@ namespace PanaderiaLosSauces.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("LotesInsumo");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            DetalleCompraId = 1,
+                            InsumoId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            DetalleCompraId = 2,
+                            InsumoId = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            DetalleCompraId = 3,
+                            InsumoId = 3
+                        });
                 });
 
             modelBuilder.Entity("PanaderiaLosSauces.Models.LoteProducto", b =>
@@ -348,6 +623,23 @@ namespace PanaderiaLosSauces.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("LotesProducto");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            ProductoId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            ProductoId = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ProductoId = 3
+                        });
                 });
 
             modelBuilder.Entity("PanaderiaLosSauces.Models.Persona", b =>
@@ -440,6 +732,38 @@ namespace PanaderiaLosSauces.Migrations
                     b.HasIndex("CategoriaId");
 
                     b.ToTable("Productos");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CategoriaId = 1,
+                            Descripcion = "Pan crujiente tradicional",
+                            Estado = (byte)1,
+                            Nombre = "Pan Marraqueta",
+                            PrecioVenta = 1.00m,
+                            StockActual = 100
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CategoriaId = 1,
+                            Descripcion = "Pan saludable de harina integral",
+                            Estado = (byte)1,
+                            Nombre = "Pan Integral",
+                            PrecioVenta = 2.50m,
+                            StockActual = 50
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CategoriaId = 2,
+                            Descripcion = "Empanada horneada rellena de queso",
+                            Estado = (byte)1,
+                            Nombre = "Empanada de Queso",
+                            PrecioVenta = 5.00m,
+                            StockActual = 40
+                        });
                 });
 
             modelBuilder.Entity("PanaderiaLosSauces.Models.Proveedor", b =>
@@ -476,6 +800,35 @@ namespace PanaderiaLosSauces.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Proveedores");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Direccion = "Av. Industrial #120",
+                            Estado = (byte)1,
+                            Nombre = "Molinos del Sur S.A.",
+                            NombreContacto = "Carlos Mendoza",
+                            TelefonoContacto = "71234561"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Direccion = "Calle Comercio #45",
+                            Estado = (byte)1,
+                            Nombre = "Lácteos del Valle",
+                            NombreContacto = "Ana Rojas",
+                            TelefonoContacto = "71234562"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Direccion = "Av. Las Américas #890",
+                            Estado = (byte)1,
+                            Nombre = "Distribuidora Dulce Hogar",
+                            NombreContacto = "Luis Paredes",
+                            TelefonoContacto = "71234563"
+                        });
                 });
 
             modelBuilder.Entity("PanaderiaLosSauces.Models.Receta", b =>
@@ -500,6 +853,29 @@ namespace PanaderiaLosSauces.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Recetas");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Estado = (byte)1,
+                            Indicaciones = "Amasar 15 min, fermentar 2h y hornear a 200C",
+                            ProductoId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Estado = (byte)1,
+                            Indicaciones = "Mezclar secos, reposar 1h y hornear a 190C",
+                            ProductoId = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Estado = (byte)1,
+                            Indicaciones = "Estirar masa, rellenar con queso y hornear 20 min",
+                            ProductoId = 3
+                        });
                 });
 
             modelBuilder.Entity("PanaderiaLosSauces.Models.Venta", b =>
@@ -537,6 +913,38 @@ namespace PanaderiaLosSauces.Migrations
                     b.HasIndex("PersonalId");
 
                     b.ToTable("Ventas");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            ClienteId = 4,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 8, 14, 0, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 3,
+                            Total = 10.00m,
+                            UsuarioId = "smendez"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            ClienteId = 5,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 8, 15, 30, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 3,
+                            Total = 25.00m,
+                            UsuarioId = "smendez"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ClienteId = 6,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 8, 16, 45, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 1,
+                            Total = 15.00m,
+                            UsuarioId = "admin"
+                        });
                 });
 
             modelBuilder.Entity("PanaderiaLosSauces.Models.Cliente", b =>
@@ -555,6 +963,50 @@ namespace PanaderiaLosSauces.Migrations
                         .HasColumnType("integer");
 
                     b.HasDiscriminator().HasValue("Cliente");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 4,
+                            ApellidoMat = "Díaz",
+                            ApellidoPat = "Fernández",
+                            Direccion = "Barrio Senac #15",
+                            DocumentoIdentidad = "82002001",
+                            Estado = (byte)1,
+                            Nombre = "Lucía",
+                            Telefono = "72900004",
+                            NotasPedido = "Prefiere pan integral sin semillas",
+                            PersonaId = 0,
+                            PuntosFidelidad = 120
+                        },
+                        new
+                        {
+                            Id = 5,
+                            ApellidoMat = "Sosa",
+                            ApellidoPat = "Castillo",
+                            Direccion = "Barrio San Roque #42",
+                            DocumentoIdentidad = "82002002",
+                            Estado = (byte)1,
+                            Nombre = "Jorge",
+                            Telefono = "72900005",
+                            NotasPedido = "Compra al por mayor los fines de semana",
+                            PersonaId = 0,
+                            PuntosFidelidad = 250
+                        },
+                        new
+                        {
+                            Id = 6,
+                            ApellidoMat = "Paz",
+                            ApellidoPat = "Morales",
+                            Direccion = "Av. Integración #78",
+                            DocumentoIdentidad = "82002003",
+                            Estado = (byte)1,
+                            Nombre = "Elena",
+                            Telefono = "72900006",
+                            NotasPedido = "Factura a nombre de Café Central",
+                            PersonaId = 0,
+                            PuntosFidelidad = 85
+                        });
                 });
 
             modelBuilder.Entity("PanaderiaLosSauces.Models.Personal", b =>
@@ -564,7 +1016,7 @@ namespace PanaderiaLosSauces.Migrations
                     b.Property<int>("CargoRolId")
                         .HasColumnType("integer");
 
-                    b.Property<DateOnly>("FechaFin")
+                    b.Property<DateOnly?>("FechaFin")
                         .HasColumnType("date");
 
                     b.Property<DateOnly>("FechaInicio")
@@ -587,6 +1039,53 @@ namespace PanaderiaLosSauces.Migrations
                         });
 
                     b.HasDiscriminator().HasValue("Personal");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            ApellidoMat = "Cardozo",
+                            ApellidoPat = "Vargas",
+                            Direccion = "Calle Bolívar #101",
+                            DocumentoIdentidad = "71001001",
+                            Estado = (byte)1,
+                            Nombre = "Pablo",
+                            Telefono = "72900001",
+                            CargoRolId = 1,
+                            FechaInicio = new DateOnly(2025, 1, 10),
+                            PersonaId = 0,
+                            Turno = "Completo"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            ApellidoMat = "Carballo",
+                            ApellidoPat = "Flores",
+                            Direccion = "Av. Domingo Paz #202",
+                            DocumentoIdentidad = "71001002",
+                            Estado = (byte)1,
+                            Nombre = "Cristhian",
+                            Telefono = "72900002",
+                            CargoRolId = 2,
+                            FechaInicio = new DateOnly(2025, 3, 1),
+                            PersonaId = 0,
+                            Turno = "Mañana"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ApellidoMat = "Gaite",
+                            ApellidoPat = "Pérez",
+                            Direccion = "Calle Sucre #303",
+                            DocumentoIdentidad = "71001003",
+                            Estado = (byte)1,
+                            Nombre = "Jael",
+                            Telefono = "72900003",
+                            CargoRolId = 3,
+                            FechaInicio = new DateOnly(2025, 6, 15),
+                            PersonaId = 0,
+                            Turno = "Tarde"
+                        });
                 });
 
             modelBuilder.Entity("PanaderiaLosSauces.Models.Compra", b =>

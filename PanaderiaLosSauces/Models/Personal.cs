@@ -14,7 +14,7 @@ namespace PanaderiaLosSauces.Models
 
         public DateOnly FechaInicio { get; set; }
 
-        public DateOnly FechaFin { get; set; }
+        public DateOnly? FechaFin { get; set; }
 
         [Required, Range(1, 5)] 
         public new byte Estado { get; set; } = 1;
