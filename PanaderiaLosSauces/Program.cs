@@ -26,6 +26,11 @@ public class Program
         builder.Services.AddScoped<ICategoriaRepository, CategoriaRepository>();
         builder.Services.AddScoped<IProductoRepository, ProductoRepository>();
         builder.Services.AddScoped<IInsumoRepository, InsumoRepository>();
+        builder.Services.AddScoped<IRecetaRepository, RecetaRepository>();
+        builder.Services.AddScoped<IDetalleRecetaRepository, DetalleRecetaRepository>();
+        builder.Services.AddScoped<ILoteRepository, LoteRepository>();
+        builder.Services.AddScoped<ILoteInsumoRepository, LoteInsumoRepository>();
+        builder.Services.AddScoped<ILoteProductoRepository, LoteProductoRepository>();
         builder.Services.AddScoped<IVentaRepository, VentaRepository>();
         builder.Services.AddScoped<IDetalleVentaRepository, DetalleVentaRepository>();
 
