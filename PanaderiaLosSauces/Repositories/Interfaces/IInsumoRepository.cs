@@ -2,7 +2,7 @@ using PanaderiaLosSauces.Models;
 
 namespace PanaderiaLosSauces.Repositories.Interfaces;
 
-public interface IInsumo : IRepository<Insumo>
+public interface IInsumoRepository : IRepository<Insumo>
 {
-
+    public Task<IEnumerable<Insumo>> GetTodosConCategoriasAsync();
 }
