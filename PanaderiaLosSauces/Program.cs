@@ -31,6 +31,8 @@ public class Program
         builder.Services.AddScoped<ILoteRepository, LoteRepository>();
         builder.Services.AddScoped<ILoteInsumoRepository, LoteInsumoRepository>();
         builder.Services.AddScoped<ILoteProductoRepository, LoteProductoRepository>();
+        builder.Services.AddScoped<IVentaRepository, VentaRepository>();
+        builder.Services.AddScoped<IDetalleVentaRepository, DetalleVentaRepository>();
 
         var app = builder.Build();
 

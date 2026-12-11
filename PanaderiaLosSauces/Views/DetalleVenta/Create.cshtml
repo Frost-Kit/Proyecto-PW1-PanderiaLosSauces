@@ -1,0 +1,98 @@
+﻿@model PanaderiaLosSauces.ViewModels.DetalleVentaViewModel
+
+@{
+    ViewData["Title"] = "Nuevo detalle";
+}
+
+<div class="container py-4">
+
+    <div class="card mx-auto" style="max-width: 600px;">
+
+        <div class="card-header">
+            <h4>Agregar producto a la venta</h4>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-action="Create" method="post">
+
+                <div asp-validation-summary="All"
+                     class="text-danger"></div>
+
+                <div class="mb-3">
+
+                    <label asp-for="VentaId"
+                           class="form-label"></label>
+
+                    <select asp-for="VentaId"
+                            asp-items="Model.Ventas"
+                            class="form-select">
+
+                        <option value="">Seleccione una venta</option>
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="ProductoId"
+                           class="form-label"></label>
+
+                    <select asp-for="ProductoId"
+                            asp-items="Model.Productos"
+                            class="form-select">
+
+                        <option value="">Seleccione un producto</option>
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="LoteProductoId"
+                           class="form-label"></label>
+
+                    <select asp-for="LoteProductoId"
+                            asp-items="Model.Lotes"
+                            class="form-select">
+
+                        <option value="">Seleccione un lote</option>
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Cantidad"
+                           class="form-label"></label>
+
+                    <input asp-for="Cantidad"
+                           type="number"
+                           min="1"
+                           class="form-control" />
+
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Guardar detalle
+                </button>
+
+                <a asp-controller="Ventas"
+                   asp-action="Index"
+                   class="btn btn-secondary">
+                    Volver
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
