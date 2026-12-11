@@ -33,11 +33,6 @@ public class Program
         builder.Services.AddScoped<ILoteProductoRepository, LoteProductoRepository>();
         builder.Services.AddScoped<IVentaRepository, VentaRepository>();
         builder.Services.AddScoped<IDetalleVentaRepository, DetalleVentaRepository>();
-        builder.Services.AddScoped<ICargoRolRepository, CargoRolRepository>();
-        builder.Services.AddScoped<IClienteRepository, ClienteRepository>();
-        builder.Services.AddScoped<ICuentaRepository, CuentaRepository>();
-        builder.Services.AddScoped<IPersonaRepository, PersonaRepository>();
-        builder.Services.AddScoped<IPersonalRepository, PersonalRepository>();
 
         var app = builder.Build();
 
