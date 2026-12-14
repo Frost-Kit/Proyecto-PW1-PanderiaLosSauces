@@ -1,18 +1,18 @@
-@model IEnumerable<Producto>
+@model IEnumerable<ProductoViewModel>
 
 @{
     ViewData["Title"] = "Productos";
     var sinDatos = Model is null || !Model.Any();
     var hayError = !string.IsNullOrWhiteSpace(TempData.Peek("MensajeError") as string);
 
-    static string Categoria(Producto p) => p.Categoria?.Nombre ?? "Sin categoría";
+    static string Categoria(ProductoViewModel p) => p.NombreCategoria ?? "Sin categoría";
     static string Bs(IFormattable valor) => $"Bs. {valor.ToString("N2", null)}";
-    static string Buscar(Producto p) => $"{p.Nombre} {Categoria(p)} {p.Descripcion} {p.PrecioVenta}".ToLowerInvariant();
+    static string Buscar(ProductoViewModel p) => $"{p.Nombre} {Categoria(p)} {p.Descripcion} {p.PrecioVenta}".ToLowerInvariant();
 }
 
 <div class="d-flex flex-row align-items-center justify-content-between">
     <div>
-        <h1 class=""><i class="bi bi-box-seam  me-2" aria-hidden="true"></i>Productos</h1>
+        <h1 class=""><i class="bi bi-box-seam me-2" aria-hidden="true"></i>Productos</h1>
         <p class="">Lo que se vende en el mostrador, con su precio y stock.</p>
     </div>
     
@@ -38,7 +38,7 @@
                             <div class="card-body d-flex flex-column">
                                 <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
                                     <h2 class="h5 card-title mb-0">@item.Nombre</h2>
-                                    <partial name="Partials/_EstadoBadge" model="item.Estado" />
+                                    <span class="badge-dot badge-soft--info">@item.Estado</span>
                                 </div>
                                 <p class="small text-body-secondary mb-3">@(string.IsNullOrWhiteSpace(item.Descripcion) ? "Sin descripción" : item.Descripcion)</p>
 
@@ -94,7 +94,7 @@
                                 <td>@Categoria(item)</td>
                                 <td class="text-end">@Bs(item.PrecioVenta)</td>
                                 <td class="text-end">@item.StockActual</td>
-                                <td><partial name="Partials/_EstadoBadge" model="item.Estado" /></td>
+                                <td><span class="badge-dot badge-soft--info">@item.Estado</span></td>
                                 <td>
                                     <div class="table-actions">
                                         <button type="button" class="btn btn-sm btn-soft-primary"

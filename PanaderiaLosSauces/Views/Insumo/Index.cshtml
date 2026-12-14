@@ -1,17 +1,17 @@
-@model IEnumerable<Insumo>
+@model IEnumerable<InsumoViewModel>
 
 @{
     ViewData["Title"] = "Insumos";
     var sinDatos = Model is null || !Model.Any();
     var hayError = !string.IsNullOrWhiteSpace(TempData.Peek("MensajeError") as string);
 
-    static string Categoria(Insumo i) => i.Categoria?.Nombre ?? "Sin categoría";
-    static string Buscar(Insumo i) => $"{i.Nombre} {Categoria(i)} {i.UnidadMedida}".ToLowerInvariant();
+    static string Categoria(InsumoViewModel i) => i.NombreCategoria ?? "Sin categoría";
+    static string Buscar(InsumoViewModel i) => $"{i.Nombre} {Categoria(i)} {i.UnidadMedida}".ToLowerInvariant();
 }
 
 <div class="d-flex flex-row align-items-center justify-content-between">
     <div>
-        <h1 class=""><i class="bi bi-basket3  me-2" aria-hidden="true"></i>Insumos</h1>
+        <h1 class=""><i class="bi bi-basket3 me-2" aria-hidden="true"></i>Insumos</h1>
         <p class="">Materias primas y materiales con su stock disponible.</p>
     </div>
     
@@ -47,7 +47,7 @@
                             <td class="fw-semibold">@item.Nombre</td>
                             <td>@Categoria(item)</td>
                             <td class="text-end">@item.StockActual <span class="text-body-secondary">@item.UnidadMedida</span></td>
-                            <td><partial name="Partials/_EstadoBadge" model="item.Estado" /></td>
+                            <td><span class="badge">@item.Estado</span></td>
                             <td>
                                 <div class="table-actions">
                                     <button type="button" class="btn btn-sm btn-soft-primary"

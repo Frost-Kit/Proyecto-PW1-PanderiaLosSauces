@@ -1,12 +1,11 @@
-@* Se asume que CategoriaItemDto expone Id, Nombre, Descripcion y Estado. *@
-@model IEnumerable<CategoriaItemDto>
+@model IEnumerable<CategoriaViewModel>
 
 @{
     ViewData["Title"] = "Categorías";
     var sinDatos = Model is null || !Model.Any();
     var hayError = !string.IsNullOrWhiteSpace(TempData.Peek("MensajeError") as string);
 
-    static string Buscar(CategoriaItemDto c) => $"{c.Nombre} {c.Descripcion}".ToLowerInvariant();
+    static string Buscar(CategoriaViewModel c) => $"{c.Nombre} {c.Descripcion}".ToLowerInvariant();
 }
 
 <div class="d-flex flex-row align-items-center justify-content-between">
@@ -45,7 +44,7 @@
                             <td class="d-none d-md-table-cell text-body-secondary">@item.Id</td>
                             <td class="fw-semibold">@item.Nombre</td>
                             <td class="text-truncate" style="max-width: 24rem" title="@item.Descripcion">@(string.IsNullOrWhiteSpace(item.Descripcion) ? "—" : item.Descripcion)</td>
-                            <td><partial name="Partials/_EstadoBadge" model="item.Estado" /></td>
+                            <td>@item.Estado</td>
                             <td>
                                 <div class="table-actions">
                                     <button type="button" class="btn btn-sm btn-soft-primary"

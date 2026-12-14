@@ -29,5 +29,7 @@ public class InsumoViewModel
     [Display(Name = "Categoría")]
     public int CategoriaId { get; set; }
 
+    public string NombreCategoria { get; set; } = string.Empty;
+
     public IEnumerable<SelectListItem> Categorias { get; set; } = [];
 }

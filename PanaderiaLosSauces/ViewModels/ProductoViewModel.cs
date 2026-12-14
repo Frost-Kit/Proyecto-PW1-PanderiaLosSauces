@@ -28,6 +28,8 @@ public class ProductoViewModel
     [Required(ErrorMessage = "Debes seleccionar una categoría.")]
     [Range(1, int.MaxValue, ErrorMessage = "Debes seleccionar una categoría válida.")]
     public int CategoriaId { get; set; }
+    
+    public string NombreCategoria { get; set; } = string.Empty;
 
     public IEnumerable<SelectListItem> Categorias { get; set; } = Enumerable.Empty<SelectListItem>();
 }

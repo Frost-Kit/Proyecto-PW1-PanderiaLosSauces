@@ -29,4 +29,5 @@ public class Producto
     public virtual Categoria Categoria { get; set; } = null!;
     
     //Metodos
+    public bool BajoStock() => StockActual >= 5;
 }

@@ -19,4 +19,6 @@ public class Categoria
     public virtual ICollection<Insumo> Insumos { get; set; } = new HashSet<Insumo>();
 
     // Metodos
+    public bool TieneProductos() => Productos.Count > 0;
+    public bool TieneInsumos() => Insumos.Count > 0;
 }

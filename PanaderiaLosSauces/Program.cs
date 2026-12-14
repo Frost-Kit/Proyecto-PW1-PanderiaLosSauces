@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using PanaderiaLosSauces.Data;
 using PanaderiaLosSauces.Repositories;
 using PanaderiaLosSauces.Repositories.Interfaces;
+using PanaderiaLosSauces.Services;
+using PanaderiaLosSauces.Services.Interfaces;
 
 namespace PanaderiaLosSauces;
 
@@ -33,6 +35,11 @@ public class Program
         builder.Services.AddScoped<ILoteProductoRepository, LoteProductoRepository>();
         builder.Services.AddScoped<IVentaRepository, VentaRepository>();
         builder.Services.AddScoped<IDetalleVentaRepository, DetalleVentaRepository>();
+        
+        // Registrar servicios (los de las entidades/Models)
+        builder.Services.AddScoped<ICategoriaService, CategoriaService>();
+        builder.Services.AddScoped<IInsumoService, InsumoService>();
+        builder.Services.AddScoped<IProductoService, ProductoService>();
 
         var app = builder.Build();
 
