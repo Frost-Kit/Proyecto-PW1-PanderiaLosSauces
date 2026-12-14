@@ -1,62 +1,93 @@
-@model IEnumerable<PanaderiaLosSauces.Models.Categoria>
+@* Se asume que CategoriaItemDto expone Id, Nombre, Descripcion y Estado. *@
+@model IEnumerable<CategoriaItemDto>
 
 @{
     ViewData["Title"] = "Categorías";
+    var sinDatos = Model is null || !Model.Any();
+    var hayError = !string.IsNullOrWhiteSpace(TempData.Peek("MensajeError") as string);
+
+    static string Buscar(CategoriaItemDto c) => $"{c.Nombre} {c.Descripcion}".ToLowerInvariant();
 }
 
-<div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 class="mb-0">
-            <i class="bi bi-tags me-2"></i>Categorías
-        </h2>
-        <a asp-action="Create" class="btn btn-primary">
-            <i class="bi bi-plus-lg me-1"></i>Nueva categoría
-        </a>
+<div class="d-flex flex-row align-items-center justify-content-between">
+    <div>
+        <h1 class=""><i class="bi bi-tags me-2" aria-hidden="true"></i>Categorías</h1>
+        <p class="">Cómo se agrupan los productos y los insumos.</p>
     </div>
+    
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalFormulario">
+        <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Nueva categoría
+    </button>
+</div>
 
-    @if (Model == null || !Model.Any())
-    {
-        <div class="alert alert-secondary" role="alert">
-            <i class="bi bi-info-circle me-1"></i>No hay categorías registradas.
-        </div>
-    }
-    else
-    {
+<partial name="Partials/_Mensajes" />
+
+@if (!sinDatos)
+{
+    <partial name="Partials/_Buscador" model='"Nombre o descripción"' />
+
+    <div data-listado>
         <div class="table-responsive">
-            <table class="table table-striped table-bordered table-hover align-middle">
-                <thead class="table-light">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
                     <tr>
-                        <th>ID</th>
-                        <th>Nombre</th>
-                        <th>Descripción</th>
-                        <th>Estado</th>
+                        <th scope="col" class="d-none d-md-table-cell">ID</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Descripción</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col" class="text-center">Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach (var item in Model)
+                    @foreach (var item in Model!)
                     {
-                        <tr>
-                            <td>@item.Id</td>
-                            <td>@item.Nombre</td>
-                            <td>@(string.IsNullOrWhiteSpace(item.Descripcion) ? "-" : item.Descripcion)</td>
+                        <tr data-buscar="@Buscar(item)">
+                            <td class="d-none d-md-table-cell text-body-secondary">@item.Id</td>
+                            <td class="fw-semibold">@item.Nombre</td>
+                            <td class="text-truncate" style="max-width: 24rem" title="@item.Descripcion">@(string.IsNullOrWhiteSpace(item.Descripcion) ? "—" : item.Descripcion)</td>
+                            <td><partial name="Partials/_EstadoBadge" model="item.Estado" /></td>
                             <td>
-                                @switch (item.Estado)
-                                {
-                                    case 1:
-                                        <span class="badge bg-success">Activo</span>
-                                        break;
-                                    case 2:
-                                        <span class="badge bg-secondary">Inactivo</span>
-                                        break;
-                                    default:
-                                        <span class="badge bg-info text-dark">Estado @item.Estado</span>
-                                        break;
-                                }
+                                <div class="table-actions">
+                                    <button type="button" class="btn btn-sm btn-soft-primary"
+                                            data-bs-toggle="modal" data-bs-target="#modalFormulario" data-id="@item.Id">
+                                        <i class="bi bi-pencil-square" aria-hidden="true"></i> Editar
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-soft-danger btn-icon" aria-label="Eliminar @item.Nombre"
+                                            disabled="@(item.Estado == Estados.Eliminado)"
+                                            data-bs-toggle="modal" data-bs-target="#modalEliminar" data-id="@item.Id" data-nombre="@item.Nombre">
+                                        <i class="bi bi-trash3" aria-hidden="true"></i>
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                     }
                 </tbody>
             </table>
         </div>
-    }
-</div>
+    </div>
+
+    <div class="empty-state" data-sin-resultados hidden>
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <p class="empty-state__title">No hay categorías con esa búsqueda</p>
+        <p class="mb-0">Prueba con otra palabra o pulsa «Limpiar» para ver todas.</p>
+    </div>
+}
+else if (!hayError)
+{
+    <div class="empty-state">
+        <i class="bi bi-tags" aria-hidden="true"></i>
+        <p class="empty-state__title">Aún no hay categorías</p>
+        <p class="mb-3">Crea la primera para poder clasificar tus productos e insumos.</p>
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalFormulario">
+            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Nueva categoría
+        </button>
+    </div>
+}
+
+<partial name="Partials/_ModalFormulario" />
+<partial name="Partials/_ModalEliminar" model='"categoría"' />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/crud.js" asp-append-version="true"></script>
+}

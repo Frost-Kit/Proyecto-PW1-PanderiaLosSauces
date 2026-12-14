@@ -1,0 +1,27 @@
+@* Confirmación de borrado. El modelo es el nombre de la entidad en minúscula ("producto", "insumo"...).
+   Abrir con: data-bs-toggle="modal" data-bs-target="#modalEliminar" data-id="..." data-nombre="..." *@
+@model string
+<div class="modal fade" id="modalEliminar" tabindex="-1" aria-labelledby="tituloEliminar" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form asp-action="Eliminar" method="post">
+                <input type="hidden" name="id" data-fill="id" />
+                <input type="hidden" name="buscar" value="@(ViewData["CurrentFilter"])" />
+
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="tituloEliminar">
+                        <i class="bi bi-exclamation-triangle-fill text-warning me-2" aria-hidden="true"></i>¿Eliminar @Model?
+                    </h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    Vas a eliminar <strong data-fill="nombre"></strong>.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" autofocus>Cancelar</button>
+                    <button type="submit" class="btn btn-danger"><i class="bi bi-trash3 me-1" aria-hidden="true"></i>Eliminar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -9,17 +9,29 @@
     <br/>
     @if (TempData["ConexionDB"] is true)
     {
-        <div class="col-sm-12 alert alert-success alert-dismissible fade show d-flex align-items-center shadow-sm" role="alert">
-            <i class="bi bi-check-circle-fill fs-5 me-2"></i>
-            Hay Conexion
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
-        </div>
+        if (ViewBag.NombreDb == "PanaderiaLosSaucesDb")
+        {
+            <div class="col-sm-12 alert alert-success alert-dismissible fade show d-flex align-items-center shadow-sm" role="alert">
+                <i class="bi bi-check-circle-fill fs-5 me-2"></i>
+                    Hay Conexion a la DB "PanaderiaLosSaucesDb"
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+        }
+        else
+        {
+            <div class="col-sm-12 alert alert-warning alert-dismissible fade show d-flex align-items-center shadow-sm" role="alert">
+                <i class="bi bi-exclamation-triangle-fill text-warning fs-5 me-2"></i>
+                    Hay conexión pero a otra Db ("@ViewBag.NombreDb"), revise si es la correcta
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+        }
+        
     }
     else
     {
         <div class="col-sm-12 alert alert-danger alert-dismissible fade show d-flex align-items-center shadow-sm" role="alert">
             <i class="bi bi-exclamation-triangle-fill fs-5 me-2"></i>
-            No hay Conexión
+                No hay Conexión al contenedor o instancia de postgres (o no se encontro la DB de la cadena de conexion, revisela)
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
         </div>
     }

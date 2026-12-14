@@ -1,66 +1,95 @@
-@model IEnumerable<PanaderiaLosSauces.Models.Insumo>
+@model IEnumerable<Insumo>
 
 @{
     ViewData["Title"] = "Insumos";
+    var sinDatos = Model is null || !Model.Any();
+    var hayError = !string.IsNullOrWhiteSpace(TempData.Peek("MensajeError") as string);
+
+    static string Categoria(Insumo i) => i.Categoria?.Nombre ?? "Sin categoría";
+    static string Buscar(Insumo i) => $"{i.Nombre} {Categoria(i)} {i.UnidadMedida}".ToLowerInvariant();
 }
 
-<div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 class="mb-0">
-            <i class="bi bi-box-seam me-2"></i>Insumos
-        </h2>
-        <a asp-action="Create" class="btn btn-primary">
-            <i class="bi bi-plus-lg me-1"></i>Nuevo insumo
-        </a>
+<div class="d-flex flex-row align-items-center justify-content-between">
+    <div>
+        <h1 class=""><i class="bi bi-basket3  me-2" aria-hidden="true"></i>Insumos</h1>
+        <p class="">Materias primas y materiales con su stock disponible.</p>
     </div>
+    
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalFormulario">
+        <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Nuevo insumo
+    </button>
+</div>
 
-    @if (Model == null || !Model.Any())
-    {
-        <div class="alert alert-secondary" role="alert">
-            <i class="bi bi-info-circle me-1"></i>No hay insumos registrados.
-        </div>
-    }
-    else
-    {
+<partial name="Partials/_Mensajes" />
+
+@if (!sinDatos)
+{
+    <partial name="Partials/_Buscador" model='"Nombre, categoría o unidad"' />
+
+    <div data-listado>
         <div class="table-responsive">
-            <table class="table table-striped table-bordered table-hover align-middle">
-                <thead class="table-light">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
                     <tr>
-                        <th>ID</th>
-                        <th>Nombre</th>
-                        <th>Unidad de Medida</th>
-                        <th class="text-end">Stock</th>
-                        <th>Categoría</th>
-                        <th>Estado</th>
+                        <th scope="col" class="d-none d-md-table-cell">ID</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Categoría</th>
+                        <th scope="col" class="text-end">Stock</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col" class="text-center">Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach (var item in Model)
+                    @foreach (var item in Model!)
                     {
-                        <tr>
-                            <td>@item.Id</td>
-                            <td>@item.Nombre</td>
-                            <td>@(string.IsNullOrWhiteSpace(item.UnidadMedida) ? "-" : item.UnidadMedida)</td>
-                            <td class="text-end">@item.StockActual</td>
-                            <td>@(item.Categoria?.Nombre ?? item.CategoriaId.ToString())</td>
+                        <tr data-buscar="@Buscar(item)">
+                            <td class="d-none d-md-table-cell text-body-secondary">@item.Id</td>
+                            <td class="fw-semibold">@item.Nombre</td>
+                            <td>@Categoria(item)</td>
+                            <td class="text-end">@item.StockActual <span class="text-body-secondary">@item.UnidadMedida</span></td>
+                            <td><partial name="Partials/_EstadoBadge" model="item.Estado" /></td>
                             <td>
-                                @switch (item.Estado)
-                                {
-                                    case 1:
-                                        <span class="badge bg-success">Activo</span>
-                                        break;
-                                    case 2:
-                                        <span class="badge bg-secondary">Inactivo</span>
-                                        break;
-                                    default:
-                                        <span class="badge bg-info text-dark">Estado @item.Estado</span>
-                                        break;
-                                }
+                                <div class="table-actions">
+                                    <button type="button" class="btn btn-sm btn-soft-primary"
+                                            data-bs-toggle="modal" data-bs-target="#modalFormulario" data-id="@item.Id">
+                                        <i class="bi bi-pencil-square" aria-hidden="true"></i> Editar
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-soft-danger btn-icon" aria-label="Eliminar @item.Nombre"
+                                            disabled="@(item.Estado == Estados.Eliminado)"
+                                            data-bs-toggle="modal" data-bs-target="#modalEliminar" data-id="@item.Id" data-nombre="@item.Nombre">
+                                        <i class="bi bi-trash3" aria-hidden="true"></i>
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                     }
                 </tbody>
             </table>
         </div>
-    }
-</div>
+    </div>
+
+    <div class="empty-state" data-sin-resultados hidden>
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <p class="empty-state__title">No hay insumos con esa búsqueda</p>
+        <p class="mb-0">Prueba con otra palabra o pulsa «Limpiar» para ver todos.</p>
+    </div>
+}
+else if (!hayError)
+{
+    <div class="empty-state">
+        <i class="bi bi-basket3" aria-hidden="true"></i>
+        <p class="empty-state__title">Aún no hay insumos</p>
+        <p class="mb-3">Registra el primero para controlar su stock.</p>
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalFormulario">
+            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Nuevo insumo
+        </button>
+    </div>
+}
+
+<partial name="Partials/_ModalFormulario" />
+<partial name="Partials/_ModalEliminar" model='"insumo"' />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/crud.js" asp-append-version="true"></script>
+}
