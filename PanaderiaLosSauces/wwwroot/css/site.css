@@ -12,6 +12,25 @@ html {
   box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
+.navbar .navbar-brand {
+  margin-right: .5rem;
+}
+
+.navbar .navbar-nav {
+  flex-wrap: wrap;
+}
+
+.navbar .nav-link {
+  padding-left: .5rem;
+  padding-right: .5rem;
+  white-space: nowrap;
+}
+
+.navbar .navbar-text,
+.navbar .btn {
+  white-space: nowrap;
+}
+
 html {
   position: relative;
   min-height: 100%;
