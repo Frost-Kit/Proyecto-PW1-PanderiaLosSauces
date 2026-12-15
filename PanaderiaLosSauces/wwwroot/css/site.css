@@ -998,3 +998,20 @@ footer a {
         font-size: 1.25rem;
     }
 }
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0;
+}
+
+    body > .container {
+        flex: 1;
+    }
+
+footer.footer {
+    position: static;
+    margin-top: auto;
+    white-space: normal;
+}

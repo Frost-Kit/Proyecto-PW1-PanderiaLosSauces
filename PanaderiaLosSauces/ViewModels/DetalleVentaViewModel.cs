@@ -6,22 +6,27 @@ namespace PanaderiaLosSauces.ViewModels;
 public class DetalleVentaViewModel
 {
     [Display(Name = "Venta")]
-    [Range(1, int.MaxValue)]
+    [Range(1, int.MaxValue,
+        ErrorMessage = "La venta no es válida.")]
     public int VentaId { get; set; }
 
     [Display(Name = "Producto")]
-    [Range(1, int.MaxValue)]
+    [Required(ErrorMessage = "Seleccione un producto.")]
+    [Range(1, int.MaxValue,
+        ErrorMessage = "Seleccione un producto válido.")]
     public int ProductoId { get; set; }
 
     [Display(Name = "Lote del producto")]
-    [Range(1, int.MaxValue)]
+    [Required(ErrorMessage = "Seleccione un lote.")]
+    [Range(1, int.MaxValue,
+        ErrorMessage = "Seleccione un lote válido.")]
     public int LoteProductoId { get; set; }
 
-    [Range(1, int.MaxValue)]
+    [Display(Name = "Cantidad")]
+    [Required(ErrorMessage = "Ingrese una cantidad.")]
+    [Range(1, int.MaxValue,
+        ErrorMessage = "La cantidad debe ser mayor a cero.")]
     public int Cantidad { get; set; } = 1;
-
-    public IEnumerable<SelectListItem> Ventas { get; set; }
-        = new List<SelectListItem>();
 
     public IEnumerable<SelectListItem> Productos { get; set; }
         = new List<SelectListItem>();

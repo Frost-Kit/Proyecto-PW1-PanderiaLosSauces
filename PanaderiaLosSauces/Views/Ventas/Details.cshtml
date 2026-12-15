@@ -1,66 +1,202 @@
 ﻿@model PanaderiaLosSauces.Models.Venta
 
 @{
-    ViewData["Title"] = "Detalles de venta";
+    ViewData["Title"] = "Detalle de venta";
 }
 
 <div class="container py-4">
 
-    <h2>Venta N° @Model.Id</h2>
+    <div class="d-flex flex-column flex-md-row
+        justify-content-between align-items-md-center
+        gap-3 mb-4">
 
-    <p>
-        <strong>Cliente:</strong>
-        @Model.Cliente?.Nombre
-        @Model.Cliente?.ApellidoPat
-    </p>
+        <div>
+            <h2>
+                <i class="bi bi-receipt"></i>
+                Venta N° @Model.Id
+            </h2>
 
-    <p>
-        <strong>Personal:</strong>
-        @Model.Personal?.Nombre
-        @Model.Personal?.ApellidoPat
-    </p>
+            <p class="text-muted mb-0">
+                Información y productos de la venta.
+            </p>
+        </div>
 
-    <p>
-        <strong>Fecha:</strong>
-        @Model.FechaVenta.ToString("dd/MM/yyyy")
-    </p>
+        <a asp-controller="DetalleVenta"
+           asp-action="Create"
+           asp-route-ventaId="@Model.Id"
+           class="btn btn-success">
 
-    <a asp-controller="DetalleVenta"
-       asp-action="Create"
-       asp-route-ventaId="@Model.Id"
-       class="btn btn-success mb-3">
+            <i class="bi bi-plus-circle"></i>
+            Agregar producto
 
-        Agregar producto
+        </a>
 
-    </a>
+    </div>
 
-    <table class="table table-bordered">
-        <thead class="table-dark">
-            <tr>
-                <th>Producto</th>
-                <th>Cantidad</th>
-                <th>Precio unitario</th>
-                <th>Subtotal</th>
-            </tr>
-        </thead>
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success
+            alert-dismissible fade show"
+             role="alert">
 
-        <tbody>
-            @foreach (var detalle in Model.DetallesVenta)
-            {
-                <tr>
-                    <td>@detalle.Producto?.Nombre</td>
-                    <td>@detalle.Cantidad</td>
-                    <td>Bs. @detalle.PrecioUnitario.ToString("F2")</td>
-                    <td>Bs. @detalle.Subtotal.ToString("F2")</td>
-                </tr>
-            }
-        </tbody>
-    </table>
+            <i class="bi bi-check-circle-fill"></i>
 
-    <h4>Total: Bs. @Model.Total.ToString("F2")</h4>
+            @TempData["Mensaje"]
 
-    <a asp-action="Index" class="btn btn-secondary">
-        Volver
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+    }
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+            Datos de la venta
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-3">
+
+                <div class="col-12 col-md-4">
+
+                    <strong class="text-primary">
+                        Cliente
+                    </strong>
+
+                    <p class="mb-0">
+                        @Model.Cliente?.Nombre
+                        @Model.Cliente?.ApellidoPat
+                    </p>
+
+                </div>
+
+                <div class="col-12 col-md-4">
+
+                    <strong class="text-primary">
+                        Personal
+                    </strong>
+
+                    <p class="mb-0">
+                        @Model.Personal?.Nombre
+                        @Model.Personal?.ApellidoPat
+                    </p>
+
+                </div>
+
+                <div class="col-12 col-md-4">
+
+                    <strong class="text-primary">
+                        Fecha
+                    </strong>
+
+                    <p class="mb-0">
+                        @Model.FechaVenta.ToString("dd/MM/yyyy")
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+            Productos registrados
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered
+                    table-striped table-hover">
+
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Lote</th>
+                            <th>Cantidad</th>
+                            <th>Precio unitario</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var detalle in Model.DetallesVenta)
+                        {
+                            <tr>
+
+                                <td>
+                                    @detalle.Producto?.Nombre
+                                </td>
+
+                                <td>
+                                    @detalle.LoteProductoId
+                                </td>
+
+                                <td>
+                                    @detalle.Cantidad
+                                </td>
+
+                                <td>
+                                    Bs. @detalle.PrecioUnitario.ToString("F2")
+                                </td>
+
+                                <td>
+                                    Bs. @detalle.Subtotal.ToString("F2")
+                                </td>
+
+                            </tr>
+                        }
+
+                        @if (!Model.DetallesVenta.Any())
+                        {
+                            <tr>
+
+                                <td colspan="5"
+                                    class="text-center text-muted py-4">
+
+                                    Todavía no existen productos
+                                    registrados en esta venta.
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <div class="card-footer text-end">
+
+            <h4 class="mb-0">
+                Total: Bs. @Model.Total.ToString("F2")
+            </h4>
+
+        </div>
+
+    </div>
+
+    <a asp-action="Index"
+       class="btn btn-light mt-3">
+
+        <i class="bi bi-arrow-left"></i>
+        Volver a ventas
+
     </a>
 
 </div>
