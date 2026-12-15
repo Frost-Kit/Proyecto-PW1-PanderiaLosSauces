@@ -1,0 +1,6 @@
+@* Badge de estado. Uso: <partial name="_EstadoBadge" model="item.Estado" />  (acepta byte o int) *@
+@model object
+@{
+    var estado = Convert.ToByte(Model);
+}
+<span class="badge badge-soft badge-dot badge-soft--@Estados.Clase(estado)">@Estados.Texto(estado)</span>

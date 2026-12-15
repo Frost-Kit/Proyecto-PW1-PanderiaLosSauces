@@ -1,0 +1,265 @@
+/* ==================================================
+   cris.css
+   se carga despues de site.css
+   ================================================== */
+
+:root {
+    --cris-texto-suave: #806D60; /* mismo tono que .text-body-secondary en site.css */
+}
+
+/* ==================================================
+   1. ENCABEZADO DE PÁGINA
+   ================================================== */
+
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
+}
+
+    .page-header h1 {
+        margin-bottom: 0.25rem;
+    }
+
+    .page-header p {
+        margin-bottom: 0;
+        color: var(--cris-texto-suave);
+    }
+
+/* ==================================================
+   2. BOTONES SUAVES (acciones de fila / tarjeta)
+   Mismo patrón de variables --bs-btn-* que site.css
+   ================================================== */
+
+.btn-soft-primary {
+    --bs-btn-color: var(--rojo-oscuro);
+    --bs-btn-bg: var(--bs-primary-bg-subtle);
+    --bs-btn-border-color: var(--bs-primary-border-subtle);
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: var(--rojo-oscuro);
+    --bs-btn-hover-border-color: var(--rojo-oscuro);
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-bg: #500C04;
+    --bs-btn-active-border-color: #500C04;
+    --bs-btn-disabled-color: var(--rojo-oscuro);
+    --bs-btn-disabled-bg: var(--bs-primary-bg-subtle);
+    --bs-btn-disabled-border-color: var(--bs-primary-border-subtle);
+    --bs-btn-focus-shadow-rgb: 108, 17, 6;
+}
+
+.btn-soft-danger {
+    --bs-btn-color: #842029;
+    --bs-btn-bg: var(--bs-danger-bg-subtle);
+    --bs-btn-border-color: var(--bs-danger-border-subtle);
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: #B52B27;
+    --bs-btn-hover-border-color: #B52B27;
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-bg: #781A17;
+    --bs-btn-active-border-color: #781A17;
+    --bs-btn-disabled-color: #842029;
+    --bs-btn-disabled-bg: var(--bs-danger-bg-subtle);
+    --bs-btn-disabled-border-color: var(--bs-danger-border-subtle);
+    --bs-btn-focus-shadow-rgb: 181, 43, 39;
+}
+
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+}
+
+/* ==================================================
+   3. BADGES DE ESTADO
+   ================================================== */
+
+.badge-dot {
+    --_bg: var(--bs-info-bg-subtle);
+    --_fg: var(--bs-info-text-emphasis);
+    --_bd: var(--bs-info-border-subtle);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--_bd);
+    border-radius: 999px;
+    background-color: var(--_bg);
+    color: var(--_fg);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+    .badge-dot::before {
+        content: "";
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background-color: currentColor;
+        flex-shrink: 0;
+    }
+
+.badge-soft--success {
+    --_bg: var(--bs-success-bg-subtle);
+    --_fg: var(--bs-success-text-emphasis);
+    --_bd: var(--bs-success-border-subtle);
+}
+
+.badge-soft--warning {
+    --_bg: var(--bs-warning-bg-subtle);
+    --_fg: var(--bs-warning-text-emphasis);
+    --_bd: var(--bs-warning-border-subtle);
+}
+
+.badge-soft--danger {
+    --_bg: var(--bs-danger-bg-subtle);
+    --_fg: var(--bs-danger-text-emphasis);
+    --_bd: var(--bs-danger-border-subtle);
+}
+
+.badge-soft--info {
+    --_bg: var(--bs-info-bg-subtle);
+    --_fg: var(--bs-info-text-emphasis);
+    --_bd: var(--bs-info-border-subtle);
+}
+
+/* ==================================================
+   4. ACCIONES EN TABLA
+   ================================================== */
+
+.table-actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+/* ==================================================
+   5. TARJETAS DE LISTADO (.card-item)
+   Se apoyan en .card de site.css
+   ================================================== */
+
+.card-item {
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+    .card-item:hover {
+        box-shadow: 0 6px 16px rgba(108, 17, 6, 0.14);
+        transform: translateY(-2px);
+    }
+
+.card-item__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+}
+
+.card-item__titulo {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.card-item__desc {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    color: var(--cris-texto-suave);
+}
+
+.card-item__datos {
+    margin: auto 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--bs-border-color);
+    font-size: 0.875rem;
+}
+
+.card-item__dato {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.2rem 0;
+}
+
+    .card-item__dato dt {
+        font-weight: 400;
+        color: var(--cris-texto-suave);
+    }
+
+    .card-item__dato dd {
+        margin: 0;
+        font-weight: 600;
+        text-align: right;
+    }
+
+.card-item .card-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-item {
+        transition: none;
+    }
+
+        .card-item:hover {
+            transform: none;
+        }
+}
+
+/* ==================================================
+   6. ESTADO VACÍO
+   ================================================== */
+
+.empty-state {
+    padding: 3rem 1.5rem;
+    border: 1px dashed var(--durazno);
+    border-radius: var(--bs-border-radius-lg);
+    background-color: #F8EEDC;
+    text-align: center;
+}
+
+    .empty-state > .bi {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-size: 2.5rem;
+        color: var(--terracota);
+    }
+
+.empty-state__title {
+    margin-bottom: 0.25rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--rojo-oscuro);
+}
+
+/* ==================================================
+   7. RESPONSIVO (menor a 1200px = vista de tarjetas)
+   ================================================== */
+
+@media (max-width: 1199.98px) {
+    /* Objetivos táctiles de al menos 40px */
+    .card-item .card-footer .btn {
+        min-height: 2.5rem;
+    }
+
+    .card-item .btn-icon {
+        min-width: 2.5rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .page-header .btn {
+        width: 100%;
+    }
+}

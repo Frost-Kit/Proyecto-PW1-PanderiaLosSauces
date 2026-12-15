@@ -75,6 +75,11 @@
    2. CONFIGURACIÓN GENERAL
    ================================================== */
 
+html {
+    position: relative;
+    min-height: 100%;
+}
+
 body {
     background-color: var(--blanco);
     color: var(--cafe);

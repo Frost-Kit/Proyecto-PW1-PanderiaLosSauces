@@ -4,5 +4,5 @@ namespace PanaderiaLosSauces.Repositories.Interfaces;
 
 public interface IProductoRepository : IRepository<Producto>
 {
-    public Task<IEnumerable<Producto>> GetTodosConCategoriasAsync();
+    public Task<IEnumerable<Producto>> ListarActivosAsync(string? buscar);
 }

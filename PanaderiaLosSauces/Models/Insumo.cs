@@ -6,7 +6,7 @@ public class Insumo
 {
     public int Id { get; set; }
     
-    [Required]
+    [Required, StringLength(50)]
     public string Nombre { get; set; } = string.Empty;
     
     [Required, StringLength(10)]
@@ -22,4 +22,5 @@ public class Insumo
     public virtual Categoria Categoria { get; set; } = null!;
     
     //Metodos
+    public bool BajoStock() => StockActual >= 5;
 }

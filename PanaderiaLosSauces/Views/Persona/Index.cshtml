@@ -1,23 +1,23 @@
-@model IEnumerable<PanaderiaLosSauces.Models.Categoria>
+@model IEnumerable<PanaderiaLosSauces.Models.Persona>
 
 @{
-    ViewData["Title"] = "Categorías";
+    ViewData["Title"] = "Personas";
 }
 
 <div class="container py-4">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h2 class="mb-0">
-            <i class="bi bi-tags me-2"></i>Categorías
+            <i class="bi bi-people me-2"></i>Personas
         </h2>
         <a asp-action="Create" class="btn btn-primary">
-            <i class="bi bi-plus-lg me-1"></i>Nueva categoría
+            <i class="bi bi-plus-lg me-1"></i>Nueva persona
         </a>
     </div>
 
     @if (Model == null || !Model.Any())
     {
         <div class="alert alert-secondary" role="alert">
-            <i class="bi bi-info-circle me-1"></i>No hay categorías registradas.
+            <i class="bi bi-info-circle me-1"></i>No hay personas registradas.
         </div>
     }
     else
@@ -27,8 +27,11 @@
                 <thead class="table-light">
                     <tr>
                         <th>ID</th>
-                        <th>Nombre</th>
-                        <th>Descripción</th>
+                        <th>Documento</th>
+                        <th>Nombre completo</th>
+                        <th>Teléfono</th>
+                        <th>Dirección</th>
+                        <th class="text-end">Cuentas</th>
                         <th>Estado</th>
                     </tr>
                 </thead>
@@ -37,8 +40,11 @@
                     {
                         <tr>
                             <td>@item.Id</td>
-                            <td>@item.Nombre</td>
-                            <td>@(string.IsNullOrWhiteSpace(item.Descripcion) ? "-" : item.Descripcion)</td>
+                            <td>@item.DocumentoIdentidad</td>
+                            <td>@($"{item.Nombre} {item.ApellidoPat} {item.ApellidoMat}".Trim())</td>
+                            <td>@(string.IsNullOrWhiteSpace(item.Telefono) ? "-" : item.Telefono)</td>
+                            <td>@(string.IsNullOrWhiteSpace(item.Direccion) ? "-" : item.Direccion)</td>
+                            <td class="text-end">@item.Cuentas.Count</td>
                             <td>
                                 @switch (item.Estado)
                                 {

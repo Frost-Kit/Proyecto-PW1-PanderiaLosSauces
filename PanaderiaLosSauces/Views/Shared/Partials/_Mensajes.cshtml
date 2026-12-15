@@ -1,0 +1,23 @@
+@* Mensajes flash (TempData). Úsalo con <partial name="_Mensajes" /> o, mejor, una sola vez en _Layout. *@
+@{
+    var exito = TempData["MensajeExito"] as string;
+    var error = TempData["MensajeError"] as string;
+}
+
+@if (!string.IsNullOrWhiteSpace(exito))
+{
+    <div class="alert alert-success alert-dismissible fade show d-flex align-items-center" role="alert">
+        <i class="bi bi-check-circle-fill fs-5 me-2" aria-hidden="true"></i>
+        <div>@exito</div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+
+@if (!string.IsNullOrWhiteSpace(error))
+{
+    <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center" role="alert">
+        <i class="bi bi-exclamation-triangle-fill fs-5 me-2" aria-hidden="true"></i>
+        <div>@error</div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}

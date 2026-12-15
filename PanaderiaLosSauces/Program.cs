@@ -1,7 +1,10 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using PanaderiaLosSauces.Data;
 using PanaderiaLosSauces.Repositories;
 using PanaderiaLosSauces.Repositories.Interfaces;
+using PanaderiaLosSauces.Services;
+using PanaderiaLosSauces.Services.Interfaces;
 
 namespace PanaderiaLosSauces;
 
@@ -13,7 +16,14 @@ public class Program
 
         // Add services to the container.
         builder.Services.AddControllersWithViews();
-        
+
+        builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+            .AddCookie(options =>
+            {
+                options.LoginPath = "/cuentas/login";
+                options.LogoutPath = "/cuentas/logout";
+            });
+
         builder.Services.AddDbContext<PanaderiaLosSaucesDbContext>(options =>
             options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
@@ -33,6 +43,16 @@ public class Program
         builder.Services.AddScoped<ILoteProductoRepository, LoteProductoRepository>();
         builder.Services.AddScoped<IVentaRepository, VentaRepository>();
         builder.Services.AddScoped<IDetalleVentaRepository, DetalleVentaRepository>();
+        
+        // Registrar servicios (los de las entidades/Models)
+        builder.Services.AddScoped<ICategoriaService, CategoriaService>();
+        builder.Services.AddScoped<IInsumoService, InsumoService>();
+        builder.Services.AddScoped<IProductoService, ProductoService>();
+        builder.Services.AddScoped<ICargoRolRepository, CargoRolRepository>();
+        builder.Services.AddScoped<IClienteRepository, ClienteRepository>();
+        builder.Services.AddScoped<ICuentaRepository, CuentaRepository>();
+        builder.Services.AddScoped<IPersonaRepository, PersonaRepository>();
+        builder.Services.AddScoped<IPersonalRepository, PersonalRepository>();
 
         var app = builder.Build();
 
@@ -49,6 +69,7 @@ public class Program
 
         app.UseRouting();
 
+        app.UseAuthentication();
         app.UseAuthorization();
 
         app.MapStaticAssets();

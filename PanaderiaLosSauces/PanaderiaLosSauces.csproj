@@ -15,8 +15,12 @@
     </ItemGroup>
 
     <ItemGroup>
-      <AdditionalFiles Include="Views\Insumo\Create.cshtml" />
       <AdditionalFiles Include="Views\Insumo\Index.cshtml" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <_ContentIncludedByDefault Remove="Views\Proveedores\Categoria\Create.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Proveedores\Categoria\Index.cshtml" />
     </ItemGroup>
 
 </Project>

@@ -132,11 +132,11 @@ public class PanaderiaLosSaucesDbContext(DbContextOptions<PanaderiaLosSaucesDbCo
         );
 
         // 6. Cuentas (Solo PersonaId = 1 es Administrador)
-        // Nota: Reemplaza los PasswordHash si usas BCrypt o Identity PasswordHasher
+        // PasswordHash = SHA-256 de la clave: admin / admin123, pvargas / panadero123, cflores / cajero123
         modelBuilder.Entity<Cuenta>().HasData(
-            new Cuenta { Id = 1, PersonaId = 1, Usuario = "admin", Email = "admin@lossauces.com", PasswordHash = "HASH_ADMIN_123", Estado = 1 },
-            new Cuenta { Id = 2, PersonaId = 2, Usuario = "pvargas", Email = "pablo@lossauces.com", PasswordHash = "HASH_PANADERO_123", Estado = 1 },
-            new Cuenta { Id = 3, PersonaId = 3, Usuario = "cflores", Email = "cristhian@lossauces.com", PasswordHash = "HASH_CAJERO_123", Estado = 1 }
+            new Cuenta { Id = 1, PersonaId = 1, Usuario = "admin", Email = "admin@lossauces.com", PasswordHash = "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9", Estado = 1 },
+            new Cuenta { Id = 2, PersonaId = 2, Usuario = "pvargas", Email = "pablo@lossauces.com", PasswordHash = "14ce7ffc6dd4084768104eea507d37b3f99601b0cbe6a55517f799208fe87c4f", Estado = 1 },
+            new Cuenta { Id = 3, PersonaId = 3, Usuario = "cflores", Email = "cristhian@lossauces.com", PasswordHash = "1ed4353e845e2e537e017c0fac3a0d402d231809b7989e90da15191c1148a93f", Estado = 1 }
         );
 
         // 7. Insumos
