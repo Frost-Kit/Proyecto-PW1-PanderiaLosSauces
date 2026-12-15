@@ -4,7 +4,8 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <script>
-        // Aplica el tema guardado antes de pintar (evita parpadeo y pérdida al navegar)
+        // Para ver si podemos poner el tema oscuro
+        // aplica el tema guardado antes de pintar (evita parpadeo y pérdida al navegar)
         (function () {
             var theme = null;
             try { theme = localStorage.getItem('bs-theme'); } catch (e) { }
@@ -69,7 +70,7 @@
     </main>
 </div>
 
-<footer class="border-top footer text-muted mt-auto py-3">
+<footer class="border-top footer text-muted mt-auto position-static">
     <div class="container">
         &copy; 2026 - PanaderiaLosSauces - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
     </div>
