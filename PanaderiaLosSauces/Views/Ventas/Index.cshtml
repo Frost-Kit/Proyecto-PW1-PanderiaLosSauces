@@ -6,64 +6,138 @@
 
 <div class="container py-4">
 
-    <h2>Registro de ventas</h2>
+    <div class="d-flex flex-column flex-md-row
+        justify-content-between align-items-md-center
+        gap-3 mb-4">
 
-    <a asp-action="Create" class="btn btn-primary mb-3">
-        Nueva venta
-    </a>
+        <div>
+            <h2>
+                <i class="bi bi-cart"></i>
+                Registro de ventas
+            </h2>
 
-    <table class="table table-bordered table-striped">
-        <thead class="table-dark">
-            <tr>
-                <th>ID</th>
-                <th>Fecha</th>
-                <th>Cliente</th>
-                <th>Personal</th>
-                <th>Total</th>
-                <th>Estado</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
+            <p class="text-muted mb-0">
+                Administración de las ventas de la panadería.
+            </p>
+        </div>
 
-        <tbody>
-            @foreach (var venta in Model)
-            {
-                <tr>
-                    <td>@venta.Id</td>
+        <a asp-action="Create"
+           class="btn btn-primary">
 
-                    <td>@venta.FechaVenta.ToString("dd/MM/yyyy")</td>
+            <i class="bi bi-plus-circle"></i>
+            Nueva venta
 
-                    <td>
-                        @venta.Cliente?.Nombre
-                        @venta.Cliente?.ApellidoPat
-                    </td>
+        </a>
 
-                    <td>
-                        @venta.Personal?.Nombre
-                        @venta.Personal?.ApellidoPat
-                    </td>
+    </div>
 
-                    <td>Bs. @venta.Total.ToString("F2")</td>
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success
+            alert-dismissible fade show"
+             role="alert">
 
-                    <td>@venta.Estado</td>
+            <i class="bi bi-check-circle-fill"></i>
 
-                    <td>
-                        <a asp-action="Details"
-                           asp-route-id="@venta.Id"
-                           class="btn btn-info btn-sm">
-                            Ver detalles
-                        </a>
+            @TempData["Mensaje"]
 
-                        <a asp-controller="DetalleVenta"
-                           asp-action="Create"
-                           asp-route-ventaId="@venta.Id"
-                           class="btn btn-success btn-sm">
-                            Agregar producto
-                        </a>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+    }
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered
+                    table-striped table-hover
+                    align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Fecha</th>
+                            <th>Cliente</th>
+                            <th>Personal</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var venta in Model)
+                        {
+                            <tr>
+
+                                <td>@venta.Id</td>
+
+                                <td>
+                                    @venta.FechaVenta.ToString("dd/MM/yyyy")
+                                </td>
+
+                                <td>
+                                    @venta.Cliente?.Nombre
+                                    @venta.Cliente?.ApellidoPat
+                                </td>
+
+                                <td>
+                                    @venta.Personal?.Nombre
+                                    @venta.Personal?.ApellidoPat
+                                </td>
+
+                                <td>
+                                    Bs. @venta.Total.ToString("F2")
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-secondary">
+                                        @venta.Estado
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <a asp-action="Details"
+                                       asp-route-id="@venta.Id"
+                                       class="btn btn-info btn-sm">
+
+                                        <i class="bi bi-eye"></i>
+                                        Ver detalles
+
+                                    </a>
+                                </td>
+
+                            </tr>
+                        }
+
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="7"
+                                    class="text-center text-muted py-4">
+
+                                    No existen ventas registradas.
+
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </div>

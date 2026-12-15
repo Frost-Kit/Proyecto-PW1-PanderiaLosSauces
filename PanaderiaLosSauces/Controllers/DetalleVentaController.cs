@@ -1,5 +1,4 @@
-﻿
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using PanaderiaLosSauces.Models;
 using PanaderiaLosSauces.Repositories.Interfaces;
@@ -14,6 +13,7 @@ public class DetalleVentaController : Controller
     private readonly IRepository<Producto> _productoRepository;
     private readonly IRepository<LoteProducto> _loteRepository;
 
+    // Inyección de dependencias
     public DetalleVentaController(
         IDetalleVentaRepository detalleRepository,
         IVentaRepository ventaRepository,
@@ -26,22 +26,33 @@ public class DetalleVentaController : Controller
         _loteRepository = loteRepository;
     }
 
-    // Mostrar los detalles registrados
-    public async Task<IActionResult> Index()
+    // Redirigir al registro principal de ventas
+    [HttpGet]
+    public IActionResult Index()
     {
-        var detalles = await _detalleRepository
-            .GetAllConRelacionesAsync();
-
-        return View(detalles);
+        return RedirectToAction("Index", "Ventas");
     }
 
-    // Mostrar formulario
+    // GET: Mostrar formulario de detalle
     [HttpGet]
     public async Task<IActionResult> Create(int? ventaId)
     {
+        if (!ventaId.HasValue || ventaId.Value <= 0)
+        {
+            return RedirectToAction("Index", "Ventas");
+        }
+
+        var venta = await _ventaRepository
+            .GetByIdAsync(ventaId.Value);
+
+        if (venta == null)
+        {
+            return NotFound();
+        }
+
         var model = new DetalleVentaViewModel
         {
-            VentaId = ventaId ?? 0
+            VentaId = ventaId.Value
         };
 
         await CargarListasAsync(model);
@@ -49,42 +60,49 @@ public class DetalleVentaController : Controller
         return View(model);
     }
 
-    // Registrar detalle de venta
+    // POST: Registrar detalle de venta
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(DetalleVentaViewModel model)
+    public async Task<IActionResult> Create(
+        DetalleVentaViewModel model)
     {
-        var producto = await _productoRepository
-            .GetByIdAsync(model.ProductoId);
-
         var venta = await _ventaRepository
             .GetByIdAsync(model.VentaId);
 
-        var lote = await _loteRepository
-            .GetByIdAsync(model.LoteProductoId);
-
         if (venta == null)
         {
-            ModelState.AddModelError("VentaId",
-                "La venta no existe.");
-        }
-
-        if (producto == null)
-        {
-            ModelState.AddModelError("ProductoId",
-                "El producto no existe.");
-        }
-
-        if (lote == null || lote.ProductoId != model.ProductoId)
-        {
-            ModelState.AddModelError("LoteProductoId",
-                "El lote no corresponde al producto.");
+            return NotFound();
         }
 
         if (!ModelState.IsValid)
         {
             await CargarListasAsync(model);
+            return View(model);
+        }
 
+        var producto = await _productoRepository
+            .GetByIdAsync(model.ProductoId);
+
+        var lote = await _loteRepository
+            .GetByIdAsync(model.LoteProductoId);
+
+        if (producto == null)
+        {
+            ModelState.AddModelError(
+                "ProductoId", "El producto no existe.");
+        }
+
+        if (lote == null ||
+            lote.ProductoId != model.ProductoId)
+        {
+            ModelState.AddModelError(
+                "LoteProductoId",
+                "El lote no corresponde al producto seleccionado.");
+        }
+
+        if (!ModelState.IsValid)
+        {
+            await CargarListasAsync(model);
             return View(model);
         }
 
@@ -97,34 +115,37 @@ public class DetalleVentaController : Controller
             PrecioUnitario = producto!.PrecioVenta
         };
 
+        // Calcular subtotal
         detalle.CalcularSubtotal();
 
+        // Obtener los detalles anteriores
         var detallesAnteriores = await _detalleRepository
             .GetByVentaIdAsync(model.VentaId);
 
-        venta!.Total = detallesAnteriores.Sum(d => d.Subtotal)
-            + detalle.Subtotal;
+        // Actualizar el total de la venta
+        venta.Total = detallesAnteriores.Sum(d => d.Subtotal)
+                      + detalle.Subtotal;
 
         await _detalleRepository.AddAsync(detalle);
 
         await _detalleRepository.SaveChangesAsync();
 
-        return RedirectToAction("Details", "Ventas",
+        TempData["Mensaje"] =
+            "El producto se agregó correctamente a la venta.";
+
+        return RedirectToAction(
+            "Details",
+            "Ventas",
             new { id = model.VentaId });
     }
 
-    // Cargar las listas del formulario
-    private async Task CargarListasAsync(DetalleVentaViewModel model)
+    // Cargar listas desplegables
+    private async Task CargarListasAsync(
+        DetalleVentaViewModel model)
     {
-        var ventas = await _ventaRepository.GetAllAsync();
         var productos = await _productoRepository.GetAllAsync();
-        var lotes = await _loteRepository.GetAllAsync();
 
-        model.Ventas = ventas.Select(v => new SelectListItem
-        {
-            Value = v.Id.ToString(),
-            Text = "Venta N° " + v.Id
-        });
+        var lotes = await _loteRepository.GetAllAsync();
 
         model.Productos = productos.Select(p => new SelectListItem
         {

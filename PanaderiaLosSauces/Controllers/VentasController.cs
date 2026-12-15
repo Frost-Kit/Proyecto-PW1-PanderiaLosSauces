@@ -12,6 +12,7 @@ public class VentasController : Controller
     private readonly IRepository<Cliente> _clienteRepository;
     private readonly IRepository<Personal> _personalRepository;
 
+    // Inyección de dependencias
     public VentasController(
         IVentaRepository ventaRepository,
         IRepository<Cliente> clienteRepository,
@@ -22,7 +23,8 @@ public class VentasController : Controller
         _personalRepository = personalRepository;
     }
 
-    // Mostrar todas las ventas
+    // GET: Mostrar todas las ventas
+    [HttpGet]
     public async Task<IActionResult> Index()
     {
         var ventas = await _ventaRepository
@@ -31,7 +33,7 @@ public class VentasController : Controller
         return View(ventas);
     }
 
-    // Mostrar formulario
+    // GET: Mostrar formulario
     [HttpGet]
     public async Task<IActionResult> Create()
     {
@@ -42,11 +44,18 @@ public class VentasController : Controller
         return View(model);
     }
 
-    // Registrar una venta
+    // POST: Registrar una venta
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(VentaViewModel model)
+    public async Task<IActionResult> Create(
+        VentaViewModel model)
     {
+        if (!ModelState.IsValid)
+        {
+            await CargarListasAsync(model);
+            return View(model);
+        }
+
         var cliente = await _clienteRepository
             .GetByIdAsync(model.ClienteId);
 
@@ -54,15 +63,20 @@ public class VentasController : Controller
             .GetByIdAsync(model.PersonalId);
 
         if (cliente == null)
-            ModelState.AddModelError("ClienteId", "Cliente no válido.");
+        {
+            ModelState.AddModelError(
+                "ClienteId", "El cliente no existe.");
+        }
 
         if (personal == null)
-            ModelState.AddModelError("PersonalId", "Personal no válido.");
+        {
+            ModelState.AddModelError(
+                "PersonalId", "El empleado no existe.");
+        }
 
         if (!ModelState.IsValid)
         {
             await CargarListasAsync(model);
-
             return View(model);
         }
 
@@ -78,10 +92,14 @@ public class VentasController : Controller
         await _ventaRepository.AddAsync(venta);
         await _ventaRepository.SaveChangesAsync();
 
+        TempData["Mensaje"] =
+            "La venta se registró correctamente.";
+
         return RedirectToAction(nameof(Index));
     }
 
-    // Mostrar una venta con sus detalles
+    // GET: Mostrar los detalles de una venta
+    [HttpGet]
     public async Task<IActionResult> Details(int id)
     {
         var venta = await _ventaRepository
@@ -95,8 +113,9 @@ public class VentasController : Controller
         return View(venta);
     }
 
-    // Cargar los datos de los select
-    private async Task CargarListasAsync(VentaViewModel model)
+    // Cargar listas desplegables
+    private async Task CargarListasAsync(
+        VentaViewModel model)
     {
         var clientes = await _clienteRepository.GetAllAsync();
 

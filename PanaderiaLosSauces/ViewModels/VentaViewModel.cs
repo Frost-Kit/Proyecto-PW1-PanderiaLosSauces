@@ -6,14 +6,21 @@ namespace PanaderiaLosSauces.ViewModels;
 public class VentaViewModel
 {
     [Display(Name = "Cliente")]
-    [Range(1, int.MaxValue)]
+    [Required(ErrorMessage = "Seleccione un cliente.")]
+    [Range(1, int.MaxValue,
+        ErrorMessage = "Seleccione un cliente válido.")]
     public int ClienteId { get; set; }
 
     [Display(Name = "Personal")]
-    [Range(1, int.MaxValue)]
+    [Required(ErrorMessage = "Seleccione un empleado.")]
+    [Range(1, int.MaxValue,
+        ErrorMessage = "Seleccione un empleado válido.")]
     public int PersonalId { get; set; }
 
-    [Range(1, 5)]
+    [Display(Name = "Estado de la venta")]
+    [Required(ErrorMessage = "Ingrese el estado.")]
+    [Range(1, 5,
+        ErrorMessage = "El estado debe estar entre 1 y 5.")]
     public byte Estado { get; set; } = 1;
 
     public IEnumerable<SelectListItem> Clientes { get; set; }
