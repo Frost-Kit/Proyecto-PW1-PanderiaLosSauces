@@ -74,7 +74,9 @@ public class CompraController(
 
         await compraRepository.AddAsync(compra);
         await compraRepository.SaveChangesAsync();
-
+        
+        TempData["Success"] = "Compra registrada correctamente.";
+        
         return RedirectToAction(nameof(Index));
     }
 
@@ -89,7 +91,9 @@ public class CompraController(
         compra.Estado = 0; // Borrado lógico: 0 = Anulada
         compraRepository.Update(compra);
         await compraRepository.SaveChangesAsync();
-
+        
+        TempData["Success"] = $"Compra #{id} anulada correctamente.";
+        
         return RedirectToAction(nameof(Index));
     }
 

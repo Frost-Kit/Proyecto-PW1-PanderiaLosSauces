@@ -1,176 +1,219 @@
 @model PanaderiaLosSauces.ViewModels.CompraViewModel
 
 @{
-    ViewData["Title"] = "Registrar Compra";
+ViewData["Title"] = "Registrar Compra";
 }
 
 <div class="container mt-4">
-    <h2>Registrar Nueva Compra</h2>
-    <hr />
+    <h2 class="mb-3">Registrar Nueva Compra</h2>
 
-    <form asp-action="Create" method="post">
-        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <form asp-action="Create" method="post" id="formCompra">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3" role="alert"></div>
 
         <!-- CABECERA (MAESTRO) -->
-        <div class="card mb-4">
-            <div class="card-header fw-bold">Datos de la Compra</div>
-            <div class="card-body row g-3">
-                <div class="col-md-4">
-                    <label asp-for="ProveedorId" class="form-label">Proveedor</label>
-                    <select asp-for="ProveedorId" asp-items="Model.Proveedores" class="form-select">
-                        <option value="">-- Seleccione un proveedor --</option>
-                    </select>
-                    <span asp-validation-for="ProveedorId" class="text-danger"></span>
-                </div>
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">Datos de la Compra</div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-12 col-md-4">
+                        <label asp-for="ProveedorId" class="form-label">Proveedor</label>
+                        <select asp-for="ProveedorId" asp-items="Model.Proveedores" class="form-select">
+                            <option value="">-- Seleccione un proveedor --</option>
+                        </select>
+                        <span asp-validation-for="ProveedorId" class="text-danger small"></span>
+                    </div>
 
-                <div class="col-md-4">
-                    <label asp-for="PersonalId" class="form-label">Personal Responsable</label>
-                    <select asp-for="PersonalId" asp-items="Model.PersonalLista" class="form-select">
-                        <option value="">-- Seleccione personal --</option>
-                    </select>
-                    <span asp-validation-for="PersonalId" class="text-danger"></span>
-                </div>
+                    <div class="col-12 col-md-4">
+                        <label asp-for="PersonalId" class="form-label">Personal Responsable</label>
+                        <select asp-for="PersonalId" asp-items="Model.PersonalLista" class="form-select">
+                            <option value="">-- Seleccione personal --</option>
+                        </select>
+                        <span asp-validation-for="PersonalId" class="text-danger small"></span>
+                    </div>
 
-                <div class="col-md-4">
-                    <label asp-for="FechaCompra" class="form-label">Fecha de Compra</label>
-                    <input asp-for="FechaCompra" type="date" class="form-control" />
-                    <span asp-validation-for="FechaCompra" class="text-danger"></span>
+                    <div class="col-12 col-md-4">
+                        <label asp-for="FechaCompra" class="form-label">Fecha de Compra</label>
+                        <input asp-for="FechaCompra" type="date" class="form-control" />
+                        <span asp-validation-for="FechaCompra" class="text-danger small"></span>
+                    </div>
                 </div>
             </div>
         </div>
 
         <!-- DETALLES -->
-        <div class="card mb-4">
-            <div class="card-header d-flex justify-content-between align-items-center">
-                <span class="fw-bold">Detalle de Insumos</span>
-                <button type="button" id="btnAgregarFila" class="btn btn-sm btn-outline-primary">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+                <span>Detalle de Insumos</span>
+                <button type="button" id="btnAgregarFila" class="btn btn-sm btn-light">
                     + Agregar Insumo
                 </button>
             </div>
             <div class="card-body">
-                <table class="table table-bordered align-middle" id="tablaDetalles">
-                    <thead class="table-light">
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle mb-0" id="tablaDetalles" style="min-width: 650px;">
+                        <thead class="table-light">
                         <tr>
-                            <th style="width: 40%;">Insumo</th>
+                            <th style="width: 38%;">Insumo</th>
                             <th style="width: 18%;">Cantidad</th>
-                            <th style="width: 18%;">Costo Unitario (Bs.)</th>
+                            <th style="width: 20%;">Costo Unitario (Bs.)</th>
                             <th style="width: 16%;" class="text-end">Subtotal</th>
                             <th style="width: 8%;"></th>
                         </tr>
-                    </thead>
-                    <tbody>
+                        </thead>
+                        <tbody>
                         @for (int i = 0; i < Model.Detalles.Count; i++)
                         {
-                            <tr class="fila-detalle">
-                                <td>
-                                    <select name="Detalles[@i].InsumoId" class="form-select insumo-select" required>
-                                        <option value="">-- Seleccione insumo --</option>
-                                        @foreach (var insumo in Model.Insumos)
-                                        {
-                                            <option value="@insumo.Value"
-                                                    selected="@(insumo.Value == Model.Detalles[i].InsumoId.ToString())">
-                                                @insumo.Text
-                                            </option>
-                                        }
-                                    </select>
-                                </td>
-                                <td>
-                                    <input name="Detalles[@i].Cantidad" type="number" step="0.01" min="0.01"
-                                           value="@Model.Detalles[i].Cantidad"
-                                           class="form-control cantidad-input" required />
-                                </td>
-                                <td>
-                                    <input name="Detalles[@i].CostoUnitario" type="number" step="0.01" min="0.01"
-                                           value="@Model.Detalles[i].CostoUnitario"
-                                           class="form-control costo-input" required />
-                                </td>
-                                <td class="text-end fw-bold subtotal-celda">0.00</td>
-                                <td class="text-center">
-                                    <button type="button" class="btn btn-sm btn-outline-danger btn-eliminar">X</button>
-                                </td>
-                            </tr>
+                        <tr class="fila-detalle">
+                            <td>
+                                <select asp-for="Detalles[i].InsumoId" asp-items="Model.Insumos" class="form-select insumo-select">
+                                    <option value="">-- Seleccione insumo --</option>
+                                </select>
+                                <span asp-validation-for="Detalles[i].InsumoId" class="text-danger small d-block"></span>
+                            </td>
+                            <td>
+                                <input asp-for="Detalles[i].Cantidad" type="number" step="0.01" min="0.01"
+                                       class="form-control cantidad-input" />
+                                <span asp-validation-for="Detalles[i].Cantidad" class="text-danger small d-block"></span>
+                            </td>
+                            <td>
+                                <input asp-for="Detalles[i].CostoUnitario" type="number" step="0.01" min="0.01"
+                                       class="form-control costo-input" placeholder="0.00" />
+                                <span asp-validation-for="Detalles[i].CostoUnitario" class="text-danger small d-block"></span>
+                            </td>
+                            <td class="text-end fw-bold subtotal-celda">0.00</td>
+                            <td class="text-center">
+                                <button type="button" class="btn btn-sm btn-outline-danger btn-eliminar" title="Eliminar fila">X</button>
+                            </td>
+                        </tr>
                         }
-                    </tbody>
-                    <tfoot>
+                        </tbody>
+                        <tfoot>
                         <tr>
-                            <td colspan="3" class="text-end fw-bold fs-5">Total:</td>
+                            <td colspan="3" class="text-end fw-bold fs-5">Total (Bs.):</td>
                             <td class="text-end fw-bold fs-5" id="totalGeneral">0.00</td>
                             <td></td>
                         </tr>
-                    </tfoot>
-                </table>
+                        </tfoot>
+                    </table>
+                </div>
             </div>
         </div>
 
-        <button type="submit" class="btn btn-success">Guardar Compra</button>
-        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 mb-4">
+            <a asp-action="Index" class="btn btn-secondary">Volver</a>
+            <button type="submit" class="btn btn-success">Guardar Compra</button>
+        </div>
     </form>
 </div>
 
-<!-- Plantilla oculta de opciones para las filas nuevas -->
 <template id="plantillaOpcionesInsumos">
     <option value="">-- Seleccione insumo --</option>
     @foreach (var insumo in Model.Insumos)
     {
-        <option value="@insumo.Value">@insumo.Text</option>
+    <option value="@insumo.Value">@insumo.Text</option>
     }
 </template>
 
 @section Scripts {
-    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+@{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
 
-    <script>
-        const tbody = document.querySelector('#tablaDetalles tbody');
-        const btnAgregar = document.getElementById('btnAgregarFila');
-        const plantillaOpciones = document.getElementById('plantillaOpcionesInsumos').innerHTML;
-        const totalGeneralEl = document.getElementById('totalGeneral');
+<script>
+    const tbody = document.querySelector('#tablaDetalles tbody');
+    const btnAgregar = document.getElementById('btnAgregarFila');
+    const plantillaOpciones = document.getElementById('plantillaOpcionesInsumos').innerHTML;
+    const totalGeneralEl = document.getElementById('totalGeneral');
 
-        function recalcularTotales() {
-            let total = 0;
-            tbody.querySelectorAll('.fila-detalle').forEach(fila => {
-                const cantidad = parseFloat(fila.querySelector('.cantidad-input').value) || 0;
-                const costo = parseFloat(fila.querySelector('.costo-input').value) || 0;
-                const subtotal = cantidad * costo;
-                fila.querySelector('.subtotal-celda').textContent = subtotal.toFixed(2);
-                total += subtotal;
-            });
-            totalGeneralEl.textContent = total.toFixed(2);
-        }
-
-        function reindexarFilas() {
-            tbody.querySelectorAll('.fila-detalle').forEach((fila, index) => {
-                fila.querySelector('.insumo-select').name = `Detalles[${index}].InsumoId`;
-                fila.querySelector('.cantidad-input').name = `Detalles[${index}].Cantidad`;
-                fila.querySelector('.costo-input').name = `Detalles[${index}].CostoUnitario`;
-            });
-        }
-
-        btnAgregar.addEventListener('click', () => {
-            const tr = document.createElement('tr');
-            tr.className = 'fila-detalle';
-            tr.innerHTML = `
-                <td><select class="form-select insumo-select" required>${plantillaOpciones}</select></td>
-                <td><input type="number" step="0.01" min="0.01" value="1" class="form-control cantidad-input" required /></td>
-                <td><input type="number" step="0.01" min="0.01" value="0" class="form-control costo-input" required /></td>
-                <td class="text-end fw-bold subtotal-celda">0.00</td>
-                <td class="text-center"><button type="button" class="btn btn-sm btn-outline-danger btn-eliminar">X</button></td>
-            `;
-            tbody.appendChild(tr);
-            reindexarFilas();
+    function recalcularTotales() {
+        let total = 0;
+        tbody.querySelectorAll('.fila-detalle').forEach(fila => {
+            const cantidad = parseFloat(fila.querySelector('.cantidad-input').value) || 0;
+            const costo = parseFloat(fila.querySelector('.costo-input').value) || 0;
+            const subtotal = cantidad * costo;
+            fila.querySelector('.subtotal-celda').textContent = subtotal.toFixed(2);
+            total += subtotal;
         });
+        totalGeneralEl.textContent = total.toFixed(2);
+    }
 
-        tbody.addEventListener('input', recalcularTotales);
+    function refrescarValidacion() {
+        const $form = $('#formCompra');
+        $form.removeData('validator').removeData('unobtrusiveValidation');
+        $.validator.unobtrusive.parse($form);
+    }
 
-        tbody.addEventListener('click', (e) => {
-            if (e.target.classList.contains('btn-eliminar')) {
-                if (tbody.querySelectorAll('.fila-detalle').length > 1) {
-                    e.target.closest('tr').remove();
-                    reindexarFilas();
-                    recalcularTotales();
-                }
+    function reindexarFilas() {
+        tbody.querySelectorAll('.fila-detalle').forEach((fila, index) => {
+            const select = fila.querySelector('.insumo-select');
+            const cantidad = fila.querySelector('.cantidad-input');
+            const costo = fila.querySelector('.costo-input');
+            const spans = fila.querySelectorAll('span[data-valmsg-for]');
+
+            select.name = `Detalles[${index}].InsumoId`;
+            select.id = `Detalles_${index}__InsumoId`;
+
+            cantidad.name = `Detalles[${index}].Cantidad`;
+            cantidad.id = `Detalles_${index}__Cantidad`;
+
+            costo.name = `Detalles[${index}].CostoUnitario`;
+            costo.id = `Detalles_${index}__CostoUnitario`;
+
+            if (spans.length === 3) {
+                spans[0].setAttribute('data-valmsg-for', `Detalles[${index}].InsumoId`);
+                spans[1].setAttribute('data-valmsg-for', `Detalles[${index}].Cantidad`);
+                spans[2].setAttribute('data-valmsg-for', `Detalles[${index}].CostoUnitario`);
             }
         });
+        refrescarValidacion();
+    }
 
-        recalcularTotales();
-    </script>
+    btnAgregar.addEventListener('click', () => {
+        const index = tbody.querySelectorAll('.fila-detalle').length;
+        const tr = document.createElement('tr');
+        tr.className = 'fila-detalle';
+        tr.innerHTML = `
+                <td>
+                    <select name="Detalles[${index}].InsumoId" class="form-select insumo-select"
+                            data-val="true" data-val-required="Selecciona un insumo."
+                            data-val-range="Selecciona un insumo válido." data-val-range-min="1" data-val-range-max="2147483647">
+                        ${plantillaOpciones}
+                    </select>
+                    <span class="text-danger small d-block field-validation-valid" data-valmsg-for="Detalles[${index}].InsumoId" data-valmsg-replace="true"></span>
+                </td>
+                <td>
+                    <input name="Detalles[${index}].Cantidad" type="number" step="0.01" min="0.01" value="1"
+                           class="form-control cantidad-input"
+                           data-val="true" data-val-required="Ingresa la cantidad."
+                           data-val-range="La cantidad debe ser mayor a 0." data-val-range-min="0.01" data-val-range-max="999999.99" />
+                    <span class="text-danger small d-block field-validation-valid" data-valmsg-for="Detalles[${index}].Cantidad" data-valmsg-replace="true"></span>
+                </td>
+                <td>
+                    <input name="Detalles[${index}].CostoUnitario" type="number" step="0.01" min="0.01" value="0"
+                           class="form-control costo-input" placeholder="0.00"
+                           data-val="true" data-val-required="Ingresa el costo unitario."
+                           data-val-range="El costo debe ser mayor a 0." data-val-range-min="0.01" data-val-range-max="99999999.99" />
+                    <span class="text-danger small d-block field-validation-valid" data-valmsg-for="Detalles[${index}].CostoUnitario" data-valmsg-replace="true"></span>
+                </td>
+                <td class="text-end fw-bold subtotal-celda">0.00</td>
+                <td class="text-center">
+                    <button type="button" class="btn btn-sm btn-outline-danger btn-eliminar" title="Eliminar fila">X</button>
+                </td>
+            `;
+        tbody.appendChild(tr);
+        reindexarFilas();
+    });
+
+    tbody.addEventListener('input', recalcularTotales);
+
+    tbody.addEventListener('click', (e) => {
+        if (e.target.classList.contains('btn-eliminar')) {
+            if (tbody.querySelectorAll('.fila-detalle').length > 1) {
+                e.target.closest('tr').remove();
+                reindexarFilas();
+                recalcularTotales();
+            }
+        }
+    });
+
+    recalcularTotales();
+</script>
 }
