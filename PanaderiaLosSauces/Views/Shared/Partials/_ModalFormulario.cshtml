@@ -1,0 +1,9 @@
+@* Contenedor del modal crear/editar. El formulario se carga por AJAX desde la acción "Formulario"
+   del controlador actual y se envía por AJAX (ver wwwroot/js/crud.js).
+   Abrir con: data-bs-toggle="modal" data-bs-target="#modalFormulario" [data-id="..."] *@
+<div class="modal fade" id="modalFormulario" tabindex="-1" aria-labelledby="tituloFormulario" aria-hidden="true"
+     data-form-url="@Url.Action("Formulario")">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content"></div>
+    </div>
+</div>

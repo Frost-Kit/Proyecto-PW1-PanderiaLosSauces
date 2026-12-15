@@ -1,71 +1,118 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using PanaderiaLosSauces.Models;
-using PanaderiaLosSauces.Repositories.Interfaces;
+using Microsoft.EntityFrameworkCore;
+using Npgsql;
+using PanaderiaLosSauces.Services.Interfaces;
 using PanaderiaLosSauces.ViewModels;
 
 namespace PanaderiaLosSauces.Controllers;
 
 [Route("insumos")]
 public class InsumoController(
-    IInsumoRepository insumoRepository,
-    ICategoriaRepository categoriaRepository) : Controller
+    IInsumoService service,
+    ILogger<InsumoController> logger) : Controller
 {
     [HttpGet("")]
     [HttpGet("index")]
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? buscar)
     {
-        var insumos = await insumoRepository.GetTodosConCategoriasAsync();
-        return View(insumos);
+        try { return View(await service.ListarAsync(buscar)); }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Error al listar insumos");
+            TempData["MensajeError"] = ex.GetBaseException() is NpgsqlException or TimeoutException
+                ? "El sistema no está disponible para mostrar los insumos."
+                : "No pudimos cargar la lista de insumos. Intenta nuevamente más tarde.";
+            return View(Array.Empty<InsumoViewModel>());
+        }
     }
 
-    [HttpGet("crear")]
-    public async Task<IActionResult> Create()
+    [HttpGet("formulario")]
+    public async Task<IActionResult> Formulario(int? id)
     {
-        return View(new InsumoViewModel
+        try
         {
-            Categorias = await ObtenerCategoriasSelectListAsync()
-        });
+            var vm = await service.ObtenerFormularioAsync(id);
+            if (id is not null && vm.Id == 0) return NotFound();
+            return PartialView("_InsumoForm", vm);
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Error al cargar formulario de insumo {Id}", id);
+            return StatusCode(500);
+        }
     }
 
     [HttpPost("crear")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(InsumoViewModel model)
+    public async Task<IActionResult> Crear(InsumoViewModel vm)
     {
-        if (!ModelState.IsValid)
+        if (!ModelState.IsValid) return await FormularioInvalido(vm);
+        try
         {
-            return View(model);
+            var resultado = await service.CrearAsync(vm);
+            if (!resultado.Exito)
+            {
+                ModelState.AddModelError(string.Empty, resultado.Mensaje);
+                return await FormularioInvalido(vm);
+            }
+            TempData["MensajeExito"] = resultado.Mensaje;
+            return Ok();
         }
+        catch (Exception ex) { return await ErrorGuardar(ex, vm); }
+    }
 
-        var nuevoInsumo = new Insumo
+    [HttpPost("actualizar")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Actualizar(InsumoViewModel vm)
+    {
+        if (!ModelState.IsValid) return await FormularioInvalido(vm);
+        try
         {
-            Nombre = model.Nombre,
-            UnidadMedida = model.UnidadMedida,
-            StockActual =  model.StockActual,
-            Estado = model.Estado,
-            CategoriaId =  model.CategoriaId
-        };
+            var resultado = await service.ActualizarAsync(vm);
+            if (!resultado.Exito)
+            {
+                ModelState.AddModelError(string.Empty, resultado.Mensaje);
+                return await FormularioInvalido(vm);
+            }
+            TempData["MensajeExito"] = resultado.Mensaje;
+            return Ok();
+        }
+        catch (Exception ex) { return await ErrorGuardar(ex, vm); }
+    }
 
-        await insumoRepository.AddAsync(nuevoInsumo);
-        await insumoRepository.SaveChangesAsync();
-
+    [HttpPost("eliminar")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Eliminar(int id)
+    {
+        try
+        {
+            var resultado = await service.EliminarAsync(id);
+            TempData[resultado.Exito ? "MensajeExito" : "MensajeError"] = resultado.Mensaje;
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Error al eliminar insumo {Id}", id);
+            TempData["MensajeError"] = "No se pudo eliminar el insumo en este momento.";
+        }
         return RedirectToAction(nameof(Index));
     }
-    
-    private async Task<IEnumerable<SelectListItem>> ObtenerCategoriasSelectListAsync()
-    {
-        var categorias = await categoriaRepository.GetAllAsync();
 
-        return
-        [
-            .. categorias
-                .Where(c => c.Estado == 1)
-                .OrderBy(c => c.Nombre)
-                .Select(c => new SelectListItem
-                {
-                    Value = c.Id.ToString(),
-                    Text = c.Nombre
-                })
-        ];
+    private async Task<IActionResult> FormularioInvalido(InsumoViewModel vm)
+    {
+        vm.Categorias = (await service.ObtenerFormularioAsync(vm.Id)).Categorias;
+        Response.StatusCode = StatusCodes.Status422UnprocessableEntity;
+        return PartialView("_InsumoForm", vm);
+    }
+
+    private async Task<IActionResult> ErrorGuardar(Exception ex, InsumoViewModel vm)
+    {
+        logger.LogError(ex, "Error al guardar insumo {Id}", vm.Id);
+        ModelState.AddModelError(string.Empty, ex switch
+        {
+            DbUpdateConcurrencyException => "Otra persona modificó este insumo. Vuelve a abrir el formulario.",
+            DbUpdateException => "No se pudieron guardar los cambios. Revisa la información e inténtalo nuevamente.",
+            _ => "No pudimos guardar los datos en este momento."
+        });
+        return await FormularioInvalido(vm);
     }
 }
