@@ -10,12 +10,12 @@
     static string Buscar(ProductoViewModel p) => $"{p.Nombre} {Categoria(p)} {p.Descripcion} {p.PrecioVenta}".ToLowerInvariant();
 }
 
-<div class="d-flex flex-row align-items-center justify-content-between">
+<div class="page-header">
     <div>
-        <h1 class=""><i class="bi bi-box-seam me-2" aria-hidden="true"></i>Productos</h1>
-        <p class="">Lo que se vende en el mostrador, con su precio y stock.</p>
+        <h1><i class="bi bi-box-seam me-2" aria-hidden="true"></i>Productos</h1>
+        <p>Lo que se vende en el mostrador, con su precio y stock.</p>
     </div>
-    
+
     <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalFormulario">
         <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Nuevo producto
     </button>
@@ -30,28 +30,34 @@
     <div data-listado>
         @* Tarjetas en pantallas menores a xl *@
         <section class="d-xl-none" aria-label="Lista de productos">
-            <div class="row row-cols-1 row-cols-md-2 g-3">
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
                 @foreach (var item in Model!)
                 {
                     <div class="col" data-buscar="@Buscar(item)">
-                        <article class="card h-100">
+                        <article class="card card-item h-100">
                             <div class="card-body d-flex flex-column">
-                                <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
-                                    <h2 class="h5 card-title mb-0">@item.Nombre</h2>
-                                    <span class="badge-dot badge-soft--info">@item.Estado</span>
+                                <div class="card-item__header">
+                                    <h2 class="h5 card-title card-item__titulo">@item.Nombre</h2>
+                                    <partial name="Partials/_EstadoBadge" model="item.Estado" />
                                 </div>
-                                <p class="small text-body-secondary mb-3">@(string.IsNullOrWhiteSpace(item.Descripcion) ? "Sin descripción" : item.Descripcion)</p>
+                                <p class="card-item__desc" title="@item.Descripcion">@(string.IsNullOrWhiteSpace(item.Descripcion) ? "Sin descripción" : item.Descripcion)</p>
 
-                                <dl class="row small mb-0 mt-auto pt-3 border-top">
-                                    <dt class="col-6 fw-normal text-body-secondary">Categoría</dt>
-                                    <dd class="col-6 text-end mb-1">@Categoria(item)</dd>
-                                    <dt class="col-6 fw-normal text-body-secondary">Precio de venta</dt>
-                                    <dd class="col-6 text-end fw-semibold mb-1">@Bs(item.PrecioVenta)</dd>
-                                    <dt class="col-6 fw-normal text-body-secondary">Stock</dt>
-                                    <dd class="col-6 text-end fw-semibold mb-0">@item.StockActual</dd>
+                                <dl class="card-item__datos">
+                                    <div class="card-item__dato">
+                                        <dt>Categoría</dt>
+                                        <dd>@Categoria(item)</dd>
+                                    </div>
+                                    <div class="card-item__dato">
+                                        <dt>Precio de venta</dt>
+                                        <dd>@Bs(item.PrecioVenta)</dd>
+                                    </div>
+                                    <div class="card-item__dato">
+                                        <dt>Stock</dt>
+                                        <dd>@item.StockActual</dd>
+                                    </div>
                                 </dl>
                             </div>
-                            <div class="card-footer d-flex justify-content-end gap-2">
+                            <div class="card-footer">
                                 <button type="button" class="btn btn-sm btn-soft-primary"
                                         data-bs-toggle="modal" data-bs-target="#modalFormulario" data-id="@item.Id">
                                     <i class="bi bi-pencil-square" aria-hidden="true"></i> Editar
@@ -71,7 +77,7 @@
         @* Tabla desde xl *@
         <section class="d-none d-xl-block" aria-label="Tabla de productos">
             <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
+                <table class="table table-hover table-striped align-middle mb-0">
                     <thead>
                         <tr>
                             <th scope="col">ID</th>
@@ -87,14 +93,14 @@
                     <tbody>
                         @foreach (var item in Model!)
                         {
-                                    <tr data-buscar="@Buscar(item)">
+                            <tr data-buscar="@Buscar(item)">
                                 <td class="text-body-secondary">@item.Id</td>
                                 <td class="fw-semibold">@item.Nombre</td>
                                 <td class="text-truncate" style="max-width: 18rem" title="@item.Descripcion">@(string.IsNullOrWhiteSpace(item.Descripcion) ? "—" : item.Descripcion)</td>
                                 <td>@Categoria(item)</td>
                                 <td class="text-end">@Bs(item.PrecioVenta)</td>
                                 <td class="text-end">@item.StockActual</td>
-                                <td><span class="badge-dot badge-soft--info">@item.Estado</span></td>
+                                <td><partial name="Partials/_EstadoBadge" model="item.Estado" /></td>
                                 <td>
                                     <div class="table-actions">
                                         <button type="button" class="btn btn-sm btn-soft-primary"

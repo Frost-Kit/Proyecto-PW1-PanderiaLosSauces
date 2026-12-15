@@ -8,12 +8,12 @@
     static string Buscar(CategoriaViewModel c) => $"{c.Nombre} {c.Descripcion}".ToLowerInvariant();
 }
 
-<div class="d-flex flex-row align-items-center justify-content-between">
+<div class="page-header">
     <div>
-        <h1 class=""><i class="bi bi-tags me-2" aria-hidden="true"></i>Categorías</h1>
-        <p class="">Cómo se agrupan los productos y los insumos.</p>
+        <h1><i class="bi bi-tags me-2" aria-hidden="true"></i>Categorías</h1>
+        <p>Cómo se agrupan los productos y los insumos.</p>
     </div>
-    
+
     <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalFormulario">
         <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Nueva categoría
     </button>
@@ -26,43 +26,77 @@
     <partial name="Partials/_Buscador" model='"Nombre o descripción"' />
 
     <div data-listado>
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-                <thead>
-                    <tr>
-                        <th scope="col" class="d-none d-md-table-cell">ID</th>
-                        <th scope="col">Nombre</th>
-                        <th scope="col">Descripción</th>
-                        <th scope="col">Estado</th>
-                        <th scope="col" class="text-center">Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var item in Model!)
-                    {
-                        <tr data-buscar="@Buscar(item)">
-                            <td class="d-none d-md-table-cell text-body-secondary">@item.Id</td>
-                            <td class="fw-semibold">@item.Nombre</td>
-                            <td class="text-truncate" style="max-width: 24rem" title="@item.Descripcion">@(string.IsNullOrWhiteSpace(item.Descripcion) ? "—" : item.Descripcion)</td>
-                            <td>@item.Estado</td>
-                            <td>
-                                <div class="table-actions">
-                                    <button type="button" class="btn btn-sm btn-soft-primary"
-                                            data-bs-toggle="modal" data-bs-target="#modalFormulario" data-id="@item.Id">
-                                        <i class="bi bi-pencil-square" aria-hidden="true"></i> Editar
-                                    </button>
-                                    <button type="button" class="btn btn-sm btn-soft-danger btn-icon" aria-label="Eliminar @item.Nombre"
-                                            disabled="@(item.Estado == Estados.Eliminado)"
-                                            data-bs-toggle="modal" data-bs-target="#modalEliminar" data-id="@item.Id" data-nombre="@item.Nombre">
-                                        <i class="bi bi-trash3" aria-hidden="true"></i>
-                                    </button>
+        @* Tarjetas en pantallas menores a xl *@
+        <section class="d-xl-none" aria-label="Lista de categorías">
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+                @foreach (var item in Model!)
+                {
+                    <div class="col" data-buscar="@Buscar(item)">
+                        <article class="card card-item h-100">
+                            <div class="card-body">
+                                <div class="card-item__header">
+                                    <h2 class="h5 card-title card-item__titulo">@item.Nombre</h2>
+                                    <partial name="Partials/_EstadoBadge" model="item.Estado" />
                                 </div>
-                            </td>
+                                <p class="card-item__desc mb-0" title="@item.Descripcion">@(string.IsNullOrWhiteSpace(item.Descripcion) ? "Sin descripción" : item.Descripcion)</p>
+                            </div>
+                            <div class="card-footer">
+                                <button type="button" class="btn btn-sm btn-soft-primary"
+                                        data-bs-toggle="modal" data-bs-target="#modalFormulario" data-id="@item.Id">
+                                    <i class="bi bi-pencil-square" aria-hidden="true"></i> Editar
+                                </button>
+                                <button type="button" class="btn btn-sm btn-soft-danger btn-icon" aria-label="Eliminar @item.Nombre"
+                                        disabled="@(item.Estado == Estados.Eliminado)"
+                                        data-bs-toggle="modal" data-bs-target="#modalEliminar" data-id="@item.Id" data-nombre="@item.Nombre">
+                                    <i class="bi bi-trash3" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                }
+            </div>
+        </section>
+
+        @* Tabla desde xl *@
+        <section class="d-none d-xl-block" aria-label="Tabla de categorías">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col">ID</th>
+                            <th scope="col">Nombre</th>
+                            <th scope="col">Descripción</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col" class="text-center">Acciones</th>
                         </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model!)
+                        {
+                            <tr data-buscar="@Buscar(item)">
+                                <td class="text-body-secondary">@item.Id</td>
+                                <td class="fw-semibold">@item.Nombre</td>
+                                <td class="text-truncate" style="max-width: 24rem" title="@item.Descripcion">@(string.IsNullOrWhiteSpace(item.Descripcion) ? "—" : item.Descripcion)</td>
+                                <td><partial name="Partials/_EstadoBadge" model="item.Estado" /></td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button type="button" class="btn btn-sm btn-soft-warning"
+                                                data-bs-toggle="modal" data-bs-target="#modalFormulario" data-id="@item.Id">
+                                            <i class="bi bi-pencil-square" aria-hidden="true"></i> Editar
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-soft-danger btn-icon" aria-label="Eliminar @item.Nombre"
+                                                disabled="@(item.Estado == Estados.Eliminado)"
+                                                data-bs-toggle="modal" data-bs-target="#modalEliminar" data-id="@item.Id" data-nombre="@item.Nombre">
+                                            <i class="bi bi-trash3" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
     </div>
 
     <div class="empty-state" data-sin-resultados hidden>

@@ -27,6 +27,7 @@ public class ProductoViewModel
 
     [Required(ErrorMessage = "Debes seleccionar una categoría.")]
     [Range(1, int.MaxValue, ErrorMessage = "Debes seleccionar una categoría válida.")]
+    [Display(Name = "Categoria")]
     public int CategoriaId { get; set; }
     
     public string NombreCategoria { get; set; } = string.Empty;

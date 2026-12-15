@@ -4,7 +4,7 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <script>
-        // Aplica el tema guardado ANTES de pintar (evita parpadeo y pérdida al navegar)
+        // Aplica el tema guardado antes de pintar (evita parpadeo y pérdida al navegar)
         (function () {
             var theme = null;
             try { theme = localStorage.getItem('bs-theme'); } catch (e) { }
@@ -20,7 +20,7 @@
     @* Aqui se trae la vista parcial de los estilos, para que no se vea muy cargado el layout *@
     <partial name="_Estilos" />
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
 <header>
     <nav class="navbar navbar-expand-sm navbar-toggleable-sm border-bottom box-shadow mb-3">
         <div class="container-fluid">
@@ -63,13 +63,13 @@
         </div>
     </nav>
 </header>
-<div class="container">
+<div class="container flex-grow-1">
     <main role="main" class="pb-3">
         @RenderBody()
     </main>
 </div>
 
-<footer class="border-top footer text-muted">
+<footer class="border-top footer text-muted mt-auto py-3">
     <div class="container">
         &copy; 2026 - PanaderiaLosSauces - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
     </div>
