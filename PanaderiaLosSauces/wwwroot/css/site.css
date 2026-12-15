@@ -1,31 +1,1000 @@
-html {
-  font-size: 14px;
+/* ==================================================
+   1. PALETA DE COLORES Y VARIABLES DE BOOTSTRAP
+   ================================================== */
+
+:root {
+    --naranja: #F57013;
+    --terracota: #A74C26;
+    --durazno: #EDB77B;
+    --amarillo-pastel: #F7E5A7;
+    --verde-salvia: #7EB191;
+    --crema: #F0E2C3;
+    --rojo-oscuro: #6C1106;
+    --blanco: #FFFCF6;
+    --cafe: #493024;
+    /* Colores principales de Bootstrap */
+
+    --bs-primary: #6C1106;
+    --bs-secondary: #A74C26;
+    --bs-success: #7EB191;
+    --bs-danger: #B52B27;
+    --bs-warning: #F7E5A7;
+    --bs-info: #EDB77B;
+    --bs-light: #F0E2C3;
+    --bs-dark: #493024;
+    /* Colores RGB para las utilidades de Bootstrap */
+
+    --bs-primary-rgb: 108, 17, 6;
+    --bs-secondary-rgb: 167, 76, 38;
+    --bs-success-rgb: 126, 177, 145;
+    --bs-danger-rgb: 181, 43, 39;
+    --bs-warning-rgb: 247, 229, 167;
+    --bs-info-rgb: 237, 183, 123;
+    --bs-light-rgb: 240, 226, 195;
+    --bs-dark-rgb: 73, 48, 36;
+    /* Configuración general */
+
+    --bs-body-bg: var(--blanco);
+    --bs-body-color: var(--cafe);
+    --bs-body-color-rgb: 73, 48, 36;
+    --bs-body-bg-rgb: 255, 252, 246;
+    --bs-border-color: var(--durazno);
+    --bs-link-color: var(--terracota);
+    --bs-link-color-rgb: 167, 76, 38;
+    --bs-link-hover-color: var(--rojo-oscuro);
+    --bs-link-hover-color-rgb: 108, 17, 6;
+    --bs-border-radius: 8px;
+    --bs-border-radius-sm: 5px;
+    --bs-border-radius-lg: 14px;
+    --bs-focus-ring-color: rgba(167, 76, 38, 0.25);
+    --bs-primary-bg-subtle: #F3DCD7;
+    --bs-secondary-bg-subtle: #F2DDD1;
+    --bs-success-bg-subtle: #E1EFE5;
+    --bs-danger-bg-subtle: #F8DEDC;
+    --bs-warning-bg-subtle: #FFF4CD;
+    --bs-info-bg-subtle: #FBE5CB;
+    --bs-primary-text-emphasis: #6C1106;
+    --bs-secondary-text-emphasis: #713218;
+    --bs-success-text-emphasis: #28563B;
+    --bs-danger-text-emphasis: #842029;
+    --bs-warning-text-emphasis: #76500C;
+    --bs-info-text-emphasis: #79481C;
+    --bs-primary-border-subtle: #D9AAA1;
+    --bs-secondary-border-subtle: #D7AA94;
+    --bs-success-border-subtle: #7EB191;
+    --bs-danger-border-subtle: #E9A8A3;
+    --bs-warning-border-subtle: #E6CD79;
+    --bs-info-border-subtle: #EDB77B;
+    --bs-form-valid-color: #356B48;
+    --bs-form-valid-border-color: #7EB191;
+    --bs-form-invalid-color: #B52B27;
+    --bs-form-invalid-border-color: #B52B27;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
+/* ==================================================
+   2. CONFIGURACIÓN GENERAL
+   ================================================== */
 
 body {
-  margin-bottom: 60px;
+    background-color: var(--blanco);
+    color: var(--cafe);
+    font-family: 'Segoe UI', Arial, sans-serif;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+h1, h2, h3, h4, h5, h6 {
+    color: var(--rojo-oscuro);
+    font-weight: 600;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+a {
+    transition: color 0.2s ease;
+}
+
+hr {
+    border-color: var(--terracota);
+    opacity: 0.25;
+}
+
+::selection {
+    background-color: var(--durazno);
+    color: var(--rojo-oscuro);
+}
+
+/* ==================================================
+   3. BOTONES
+   ================================================== */
+
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+/* Botón principal */
+
+.btn-primary {
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-bg: var(--rojo-oscuro);
+    --bs-btn-border-color: var(--rojo-oscuro);
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: #8C2112;
+    --bs-btn-hover-border-color: #8C2112;
+    --bs-btn-active-bg: #500C04;
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-border-color: #500C04;
+    --bs-btn-disabled-bg: var(--rojo-oscuro);
+    --bs-btn-disabled-border-color: var(--rojo-oscuro);
+    --bs-btn-disabled-color: #FFFFFF;
+    --bs-btn-focus-shadow-rgb: 108, 17, 6;
+}
+
+/* Botón secundario */
+
+.btn-secondary {
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-bg: var(--terracota);
+    --bs-btn-border-color: var(--terracota);
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: #873A1B;
+    --bs-btn-hover-border-color: #873A1B;
+    --bs-btn-active-bg: #713218;
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-border-color: #713218;
+    --bs-btn-disabled-bg: var(--terracota);
+    --bs-btn-disabled-border-color: var(--terracota);
+    --bs-btn-disabled-color: #FFFFFF;
+    --bs-btn-focus-shadow-rgb: 167, 76, 38;
+}
+
+/* Botón guardar o confirmar */
+
+.btn-success {
+    --bs-btn-color: #193C27;
+    --bs-btn-bg: var(--verde-salvia);
+    --bs-btn-border-color: var(--verde-salvia);
+    --bs-btn-hover-color: #102A1A;
+    --bs-btn-hover-bg: #659A79;
+    --bs-btn-hover-border-color: #659A79;
+    --bs-btn-active-bg: #568967;
+    --bs-btn-active-color: #102A1A;
+    --bs-btn-active-border-color: #568967;
+    --bs-btn-disabled-bg: var(--verde-salvia);
+    --bs-btn-disabled-border-color: var(--verde-salvia);
+    --bs-btn-disabled-color: #193C27;
+    --bs-btn-focus-shadow-rgb: 126, 177, 145;
+}
+
+/* Botón eliminar */
+
+.btn-danger {
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-bg: #B52B27;
+    --bs-btn-border-color: #B52B27;
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: #92201D;
+    --bs-btn-hover-border-color: #92201D;
+    --bs-btn-active-bg: #781A17;
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-border-color: #781A17;
+    --bs-btn-disabled-bg: #B52B27;
+    --bs-btn-disabled-border-color: #B52B27;
+    --bs-btn-disabled-color: #FFFFFF;
+    --bs-btn-focus-shadow-rgb: 181, 43, 39;
+}
+
+/* Botón editar o advertencia */
+
+.btn-warning {
+    --bs-btn-color: var(--cafe);
+    --bs-btn-bg: var(--amarillo-pastel);
+    --bs-btn-border-color: #E6CD79;
+    --bs-btn-hover-color: var(--cafe);
+    --bs-btn-hover-bg: #F0D98B;
+    --bs-btn-hover-border-color: #E6CD79;
+    --bs-btn-active-bg: #E6CD79;
+    --bs-btn-active-color: var(--cafe);
+    --bs-btn-active-border-color: #E6CD79;
+    --bs-btn-disabled-bg: var(--amarillo-pastel);
+    --bs-btn-disabled-border-color: #E6CD79;
+    --bs-btn-disabled-color: var(--cafe);
+    --bs-btn-focus-shadow-rgb: 247, 229, 167;
+}
+
+/* Botón información */
+
+.btn-info {
+    --bs-btn-color: var(--cafe);
+    --bs-btn-bg: var(--durazno);
+    --bs-btn-border-color: var(--durazno);
+    --bs-btn-hover-color: var(--cafe);
+    --bs-btn-hover-bg: #DDA164;
+    --bs-btn-hover-border-color: #DDA164;
+    --bs-btn-active-bg: #CF9255;
+    --bs-btn-active-color: var(--cafe);
+    --bs-btn-active-border-color: #CF9255;
+    --bs-btn-disabled-bg: var(--durazno);
+    --bs-btn-disabled-border-color: var(--durazno);
+    --bs-btn-disabled-color: var(--cafe);
+    --bs-btn-focus-shadow-rgb: 237, 183, 123;
+}
+
+/* Botón claro */
+
+.btn-light {
+    --bs-btn-color: var(--rojo-oscuro);
+    --bs-btn-bg: var(--crema);
+    --bs-btn-border-color: var(--crema);
+    --bs-btn-hover-color: var(--rojo-oscuro);
+    --bs-btn-hover-bg: var(--durazno);
+    --bs-btn-hover-border-color: var(--durazno);
+    --bs-btn-active-bg: #DDBD92;
+    --bs-btn-active-color: var(--rojo-oscuro);
+    --bs-btn-active-border-color: #DDBD92;
+    --bs-btn-disabled-bg: var(--crema);
+    --bs-btn-disabled-border-color: var(--crema);
+    --bs-btn-disabled-color: var(--rojo-oscuro);
+    --bs-btn-focus-shadow-rgb: 240, 226, 195;
+}
+
+/* Botón oscuro */
+
+.btn-dark {
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-bg: var(--cafe);
+    --bs-btn-border-color: var(--cafe);
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: #352018;
+    --bs-btn-hover-border-color: #352018;
+    --bs-btn-active-bg: #261610;
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-border-color: #261610;
+    --bs-btn-disabled-bg: var(--cafe);
+    --bs-btn-disabled-border-color: var(--cafe);
+    --bs-btn-disabled-color: #FFFFFF;
+    --bs-btn-focus-shadow-rgb: 73, 48, 36;
+}
+
+.btn-link {
+    --bs-btn-color: var(--terracota);
+    --bs-btn-hover-color: var(--rojo-oscuro);
+    --bs-btn-active-color: var(--rojo-oscuro);
+}
+
+/* ==================================================
+   4. BOTONES OUTLINE
+   ================================================== */
+
+.btn-outline-primary {
+    --color-outline: var(--rojo-oscuro);
+    --color-texto-hover: #FFFFFF;
+}
+
+.btn-outline-secondary {
+    --color-outline: var(--terracota);
+    --color-texto-hover: #FFFFFF;
+}
+
+.btn-outline-success {
+    --color-outline: #356B48;
+    --color-texto-hover: #FFFFFF;
+}
+
+.btn-outline-danger {
+    --color-outline: #B52B27;
+    --color-texto-hover: #FFFFFF;
+}
+
+.btn-outline-warning {
+    --color-outline: #94701F;
+    --color-texto-hover: #FFFFFF;
+}
+
+.btn-outline-info {
+    --color-outline: #A5682E;
+    --color-texto-hover: #FFFFFF;
+}
+
+.btn-outline-light {
+    --color-outline: var(--crema);
+    --color-texto-hover: var(--cafe);
+}
+
+.btn-outline-dark {
+    --color-outline: var(--cafe);
+    --color-texto-hover: #FFFFFF;
+}
+
+.btn-outline-primary,
+.btn-outline-secondary,
+.btn-outline-success,
+.btn-outline-danger,
+.btn-outline-warning,
+.btn-outline-info,
+.btn-outline-light,
+.btn-outline-dark {
+    --bs-btn-color: var(--color-outline);
+    --bs-btn-border-color: var(--color-outline);
+    --bs-btn-hover-color: var(--color-texto-hover);
+    --bs-btn-hover-bg: var(--color-outline);
+    --bs-btn-hover-border-color: var(--color-outline);
+    --bs-btn-active-bg: var(--color-outline);
+    --bs-btn-active-border-color: var(--color-outline);
+    --bs-btn-active-color: var(--color-texto-hover);
+    --bs-btn-disabled-color: var(--color-outline);
+    --bs-btn-disabled-border-color: var(--color-outline);
+    --bs-btn-focus-shadow-rgb: 167, 76, 38;
+}
+
+/* ==================================================
+   5. NAVBAR
+   ================================================== */
+
+.navbar {
+    background-color: var(--rojo-oscuro) !important;
+    --bs-navbar-color: var(--crema);
+    --bs-navbar-hover-color: var(--durazno);
+    --bs-navbar-active-color: var(--amarillo-pastel);
+    --bs-navbar-brand-color: var(--crema);
+    --bs-navbar-brand-hover-color: var(--durazno);
+    --bs-navbar-toggler-border-color: var(--crema);
+    box-shadow: 0 3px 8px rgba(108, 17, 6, 0.15);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--crema) !important;
+}
+
+.navbar .nav-link {
+    color: var(--crema) !important;
+    border-radius: 6px;
+}
+
+    .navbar .nav-link:hover,
+    .navbar .nav-link.active {
+        color: var(--amarillo-pastel) !important;
+        background-color: rgba(255, 255, 255, 0.10);
+    }
+
+.navbar-toggler {
+    border-color: var(--crema);
+}
+
+.navbar-toggler-icon {
+    filter: brightness(0) invert(1);
+}
+
+/* ==================================================
+   6. FORMULARIOS
+   ================================================== */
+
+.form-label,
+.col-form-label {
+    color: var(--rojo-oscuro);
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.form-control,
+.form-select {
+    background-color: #FFFFFF;
+    color: var(--cafe);
+    border: 1px solid var(--durazno);
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.form-select {
+    padding-right: 2.25rem;
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        background-color: #FFFFFF;
+        color: var(--cafe);
+        border-color: var(--terracota);
+        box-shadow: 0 0 0 0.2rem rgba(167, 76, 38, 0.15);
+    }
+
+.form-control::placeholder {
+    color: #9A8477;
+}
+
+.form-control:disabled,
+.form-select:disabled {
+    background-color: #EFE9DF;
+}
+
+.form-text {
+    color: #806D60;
+}
+
+.input-group-text {
+    background-color: var(--crema);
+    border-color: var(--durazno);
+    color: var(--rojo-oscuro);
+}
+
+.form-check-input {
+    border-color: var(--terracota);
+}
+
+    .form-check-input:checked {
+        background-color: var(--terracota);
+        border-color: var(--terracota);
+    }
+
+    .form-check-input:focus {
+        border-color: var(--terracota);
+        box-shadow: 0 0 0 0.2rem rgba(167, 76, 38, 0.15);
+    }
+
+    .form-check-input:indeterminate {
+        background-color: var(--terracota);
+        border-color: var(--terracota);
+    }
+
+.form-range::-webkit-slider-thumb {
+    background-color: var(--terracota);
+}
+
+.form-range::-moz-range-thumb {
+    background-color: var(--terracota);
+}
+
+/* Validaciones de ASP.NET y Bootstrap */
+
+.text-danger,
+.field-validation-error,
+.validation-summary-errors,
+.invalid-feedback {
+    color: #B52B27 !important;
+}
+
+.input-validation-error,
+.form-control.is-invalid,
+.form-select.is-invalid,
+.was-validated .form-control:invalid,
+.was-validated .form-select:invalid {
+    border-color: #B52B27;
+}
+
+    .input-validation-error:focus,
+    .form-control.is-invalid:focus,
+    .form-select.is-invalid:focus {
+        border-color: #B52B27;
+        box-shadow: 0 0 0 0.2rem rgba(181, 43, 39, 0.15);
+    }
+
+.form-control.is-valid,
+.form-select.is-valid {
+    border-color: var(--verde-salvia);
+}
+
+.valid-feedback {
+    color: #356B48;
+}
+
+/* ==================================================
+   7. TARJETAS - CARDS
+   ================================================== */
+
+.card {
+    --bs-card-bg: var(--blanco);
+    --bs-card-border-color: var(--durazno);
+    --bs-card-border-radius: 12px;
+    --bs-card-cap-bg: var(--crema);
+    box-shadow: 0 3px 10px rgba(108, 17, 6, 0.08);
+}
+
+.card-header {
+    background-color: var(--rojo-oscuro);
+    color: var(--crema);
+    font-weight: 600;
+    padding: 15px 20px;
+}
+
+    .card-header h1,
+    .card-header h2,
+    .card-header h3,
+    .card-header h4,
+    .card-header h5,
+    .card-header h6 {
+        color: var(--crema);
+    }
+
+.card-title {
+    color: var(--rojo-oscuro);
+}
+
+.card-subtitle {
+    color: var(--terracota);
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.card-footer {
+    background-color: var(--crema);
+    border-color: var(--durazno);
+}
+
+/* ==================================================
+   8. TABLAS
+   ================================================== */
+
+.table {
+    --bs-table-color: var(--cafe);
+    --bs-table-bg: var(--blanco);
+    --bs-table-border-color: var(--durazno);
+    --bs-table-striped-bg: #F8EEDC;
+    --bs-table-striped-color: var(--cafe);
+    --bs-table-hover-bg: #F5DFC1;
+    --bs-table-hover-color: var(--cafe);
+    --bs-table-active-bg: #EDCDA6;
+    --bs-table-active-color: var(--cafe);
+    vertical-align: middle;
+}
+
+    .table thead {
+        --bs-table-color: var(--crema);
+        --bs-table-bg: var(--rojo-oscuro);
+        --bs-table-border-color: #8D3928;
+    }
+
+        .table thead th {
+            padding: 12px;
+            font-weight: 600;
+        }
+
+    .table td {
+        padding: 12px;
+    }
+
+.table-dark {
+    --bs-table-color: var(--crema);
+    --bs-table-bg: var(--rojo-oscuro);
+    --bs-table-border-color: #8D3928;
+}
+
+.table-light {
+    --bs-table-color: var(--cafe);
+    --bs-table-bg: var(--crema);
+    --bs-table-border-color: var(--durazno);
+}
+
+.table-primary {
+    --bs-table-bg: #F3DCD7;
+    --bs-table-color: var(--rojo-oscuro);
+}
+
+.table-secondary {
+    --bs-table-bg: #F2DDD1;
+    --bs-table-color: var(--cafe);
+}
+
+.table-success {
+    --bs-table-bg: #E1EFE5;
+    --bs-table-color: #28563B;
+}
+
+.table-warning {
+    --bs-table-bg: var(--amarillo-pastel);
+    --bs-table-color: var(--cafe);
+}
+
+.table-info {
+    --bs-table-bg: #FBE5CB;
+    --bs-table-color: var(--cafe);
+}
+
+.table-danger {
+    --bs-table-bg: #F8DEDC;
+    --bs-table-color: #842029;
+}
+
+/* ==================================================
+   9. ALERTAS
+   ================================================== */
+
+.alert {
+    border-radius: 10px;
+}
+
+.alert-primary {
+    --bs-alert-bg: #F3DCD7;
+    --bs-alert-color: var(--rojo-oscuro);
+    --bs-alert-border-color: #D9AAA1;
+}
+
+.alert-secondary {
+    --bs-alert-bg: #F2DDD1;
+    --bs-alert-color: #713218;
+    --bs-alert-border-color: var(--terracota);
+}
+
+.alert-success {
+    --bs-alert-bg: #E1EFE5;
+    --bs-alert-color: #28563B;
+    --bs-alert-border-color: var(--verde-salvia);
+}
+
+.alert-warning {
+    --bs-alert-bg: var(--amarillo-pastel);
+    --bs-alert-color: #76500C;
+    --bs-alert-border-color: #E6CD79;
+}
+
+.alert-danger {
+    --bs-alert-bg: #F8DEDC;
+    --bs-alert-color: #842029;
+    --bs-alert-border-color: #E9A8A3;
+}
+
+.alert-info {
+    --bs-alert-bg: #FBE5CB;
+    --bs-alert-color: #79481C;
+    --bs-alert-border-color: var(--durazno);
+}
+
+.alert-light {
+    --bs-alert-bg: var(--blanco);
+    --bs-alert-color: var(--cafe);
+    --bs-alert-border-color: var(--durazno);
+}
+
+.alert-dark {
+    --bs-alert-bg: #E5D7CF;
+    --bs-alert-color: var(--cafe);
+    --bs-alert-border-color: #B49C8E;
+}
+
+/* ==================================================
+   10. MODALES
+   ================================================== */
+
+.modal-content {
+    background-color: var(--blanco);
+    border: 1px solid var(--durazno);
+    border-radius: 12px;
+}
+
+.modal-header {
+    background-color: var(--rojo-oscuro);
+    color: var(--crema);
+    border-bottom-color: var(--durazno);
+}
+
+.modal-title {
+    color: var(--crema);
+}
+
+.modal-header .btn-close {
+    filter: brightness(0) invert(1);
+}
+
+.modal-footer {
+    background-color: var(--crema);
+    border-top-color: var(--durazno);
+}
+
+/* ==================================================
+   11. MENÚS DESPLEGABLES - DROPDOWN
+   ================================================== */
+
+.dropdown-menu {
+    --bs-dropdown-bg: var(--blanco);
+    --bs-dropdown-color: var(--cafe);
+    --bs-dropdown-border-color: var(--durazno);
+    --bs-dropdown-link-color: var(--cafe);
+    --bs-dropdown-link-hover-color: var(--rojo-oscuro);
+    --bs-dropdown-link-hover-bg: var(--crema);
+    --bs-dropdown-link-active-bg: var(--terracota);
+    --bs-dropdown-link-active-color: #FFFFFF;
+    --bs-dropdown-divider-bg: var(--durazno);
+    --bs-dropdown-header-color: var(--terracota);
+    box-shadow: 0 4px 12px rgba(108, 17, 6, 0.12);
+}
+
+/* ==================================================
+   12. PAGINACIÓN
+   ================================================== */
+
+.pagination {
+    --bs-pagination-color: var(--rojo-oscuro);
+    --bs-pagination-bg: var(--blanco);
+    --bs-pagination-border-color: var(--durazno);
+    --bs-pagination-hover-color: var(--rojo-oscuro);
+    --bs-pagination-hover-bg: var(--crema);
+    --bs-pagination-hover-border-color: var(--durazno);
+    --bs-pagination-active-color: #FFFFFF;
+    --bs-pagination-active-bg: var(--rojo-oscuro);
+    --bs-pagination-active-border-color: var(--rojo-oscuro);
+    --bs-pagination-disabled-bg: #EFE9DF;
+    --bs-pagination-disabled-border-color: var(--durazno);
+    --bs-pagination-focus-box-shadow: 0 0 0 0.2rem rgba(167, 76, 38, 0.15);
+}
+
+/* ==================================================
+   13. BADGES Y ETIQUETAS
+   ================================================== */
+
+.badge {
+    font-weight: 600;
+    padding: 7px 10px;
+    border-radius: 6px;
+}
+
+    .badge.bg-success,
+    .badge.bg-warning,
+    .badge.bg-info,
+    .badge.bg-light {
+        color: var(--cafe) !important;
+    }
+
+.text-bg-success,
+.text-bg-warning,
+.text-bg-info,
+.text-bg-light {
+    color: var(--cafe) !important;
+}
+
+/* ==================================================
+   14. ACORDEONES
+   ================================================== */
+
+.accordion {
+    --bs-accordion-color: var(--cafe);
+    --bs-accordion-bg: var(--blanco);
+    --bs-accordion-border-color: var(--durazno);
+    --bs-accordion-btn-color: var(--rojo-oscuro);
+    --bs-accordion-btn-bg: var(--blanco);
+    --bs-accordion-active-color: var(--rojo-oscuro);
+    --bs-accordion-active-bg: var(--crema);
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 0.2rem rgba(167, 76, 38, 0.15);
+}
+
+/* ==================================================
+   15. LIST GROUP
+   ================================================== */
+
+.list-group {
+    --bs-list-group-color: var(--cafe);
+    --bs-list-group-bg: var(--blanco);
+    --bs-list-group-border-color: var(--durazno);
+    --bs-list-group-action-hover-bg: var(--crema);
+    --bs-list-group-action-hover-color: var(--rojo-oscuro);
+    --bs-list-group-active-bg: var(--rojo-oscuro);
+    --bs-list-group-active-color: #FFFFFF;
+    --bs-list-group-active-border-color: var(--rojo-oscuro);
+    --bs-list-group-action-active-bg: var(--durazno);
+    --bs-list-group-action-active-color: var(--cafe);
+}
+
+/* ==================================================
+   16. PESTAÑAS Y NAV PILLS
+   ================================================== */
+
+.nav {
+    --bs-nav-link-color: var(--terracota);
+    --bs-nav-link-hover-color: var(--rojo-oscuro);
+}
+
+.nav-tabs {
+    --bs-nav-tabs-border-color: var(--durazno);
+    --bs-nav-tabs-link-active-bg: var(--crema);
+    --bs-nav-tabs-link-active-color: var(--rojo-oscuro);
+    --bs-nav-tabs-link-active-border-color: var(--durazno) var(--durazno) var(--crema);
+    --bs-nav-tabs-link-hover-border-color: var(--durazno);
+}
+
+.nav-pills {
+    --bs-nav-pills-link-active-bg: var(--rojo-oscuro);
+    --bs-nav-pills-link-active-color: #FFFFFF;
+}
+
+/* ==================================================
+   17. BARRAS DE PROGRESO
+   ================================================== */
+
+.progress {
+    --bs-progress-bg: var(--crema);
+    --bs-progress-bar-bg: var(--terracota);
+    --bs-progress-bar-color: #FFFFFF;
+    --bs-progress-height: 1rem;
+    border-radius: 10px;
+}
+
+/* ==================================================
+   18. BREADCRUMBS
+   ================================================== */
+
+.breadcrumb {
+    --bs-breadcrumb-divider-color: var(--terracota);
+    --bs-breadcrumb-item-active-color: var(--rojo-oscuro);
+    background-color: var(--crema);
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+/* ==================================================
+   19. OFFCANVAS
+   ================================================== */
+
+.offcanvas {
+    --bs-offcanvas-bg: var(--blanco);
+    --bs-offcanvas-color: var(--cafe);
+    --bs-offcanvas-border-color: var(--durazno);
+}
+
+.offcanvas-header {
+    background-color: var(--rojo-oscuro);
+    color: var(--crema);
+}
+
+.offcanvas-title {
+    color: var(--crema);
+}
+
+.offcanvas-header .btn-close {
+    filter: brightness(0) invert(1);
+}
+
+/* ==================================================
+   20. TOOLTIPS Y POPOVERS
+   ================================================== */
+
+.tooltip {
+    --bs-tooltip-bg: var(--cafe);
+    --bs-tooltip-color: var(--crema);
+}
+
+.popover {
+    --bs-popover-bg: var(--blanco);
+    --bs-popover-border-color: var(--durazno);
+    --bs-popover-header-bg: var(--rojo-oscuro);
+    --bs-popover-header-color: var(--crema);
+    --bs-popover-body-color: var(--cafe);
+}
+
+/* ==================================================
+   21. TOASTS
+   ================================================== */
+
+.toast {
+    --bs-toast-bg: var(--blanco);
+    --bs-toast-color: var(--cafe);
+    --bs-toast-border-color: var(--durazno);
+    --bs-toast-header-bg: var(--crema);
+    --bs-toast-header-color: var(--rojo-oscuro);
+    --bs-toast-header-border-color: var(--durazno);
+}
+
+/* ==================================================
+   22. CARRUSEL
+   ================================================== */
+
+.carousel-caption {
+    background-color: rgba(108, 17, 6, 0.75);
+    color: var(--crema);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+    .carousel-caption h1,
+    .carousel-caption h2,
+    .carousel-caption h3,
+    .carousel-caption h4,
+    .carousel-caption h5 {
+        color: var(--crema);
+    }
+
+.carousel-indicators [data-bs-target] {
+    background-color: var(--durazno);
+}
+
+/* ==================================================
+   23. SPINNERS Y PLACEHOLDERS
+   ================================================== */
+
+.spinner-border,
+.spinner-grow {
+    color: var(--terracota);
+}
+
+.placeholder {
+    background-color: var(--durazno);
+}
+
+/* ==================================================
+   24. UTILIDADES
+   ================================================== */
+
+.bg-body-secondary {
+    background-color: var(--crema) !important;
+}
+
+.bg-body-tertiary {
+    background-color: #F8EEDC !important;
+}
+
+.text-muted,
+.text-body-secondary {
+    color: #806D60 !important;
+}
+
+.shadow-sm {
+    box-shadow: 0 2px 6px rgba(108, 17, 6, 0.08) !important;
+}
+
+.shadow {
+    box-shadow: 0 5px 15px rgba(108, 17, 6, 0.12) !important;
+}
+
+.shadow-lg {
+    box-shadow: 0 10px 25px rgba(108, 17, 6, 0.18) !important;
+}
+
+.btn:focus-visible,
+.btn:active:focus-visible {
+    box-shadow: 0 0 0 0.2rem rgba(167, 76, 38, 0.25);
+}
+
+/* ==================================================
+   25. FOOTER
+   ================================================== */
+
+footer.footer {
+    background-color: var(--crema);
+    color: var(--rojo-oscuro) !important;
+    border-top: 1px solid var(--durazno) !important;
+}
+
+footer a {
+    color: var(--terracota);
+}
+
+    footer a:hover {
+        color: var(--rojo-oscuro);
+    }
+
+/* ==================================================
+   26. DISEÑO RESPONSIVO
+   ================================================== */
+
+@media (max-width: 767.98px) {
+    .card-body {
+        padding: 15px;
+    }
+
+    .card-header {
+        padding: 12px 15px;
+    }
+
+    .table td,
+    .table th {
+        padding: 8px;
+    }
+
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+
+    .modal-dialog {
+        margin: 10px;
+    }
+
+    h1 {
+        font-size: 1.75rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    h3 {
+        font-size: 1.25rem;
+    }
 }
