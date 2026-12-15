@@ -228,7 +228,7 @@ namespace PanaderiaLosSauces.Migrations
                             Id = 1,
                             Email = "admin@lossauces.com",
                             Estado = (byte)1,
-                            PasswordHash = "HASH_ADMIN_123",
+                            PasswordHash = "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
                             PersonaId = 1,
                             Usuario = "admin"
                         },
@@ -237,7 +237,7 @@ namespace PanaderiaLosSauces.Migrations
                             Id = 2,
                             Email = "pablo@lossauces.com",
                             Estado = (byte)1,
-                            PasswordHash = "HASH_PANADERO_123",
+                            PasswordHash = "14ce7ffc6dd4084768104eea507d37b3f99601b0cbe6a55517f799208fe87c4f",
                             PersonaId = 2,
                             Usuario = "pvargas"
                         },
@@ -246,7 +246,7 @@ namespace PanaderiaLosSauces.Migrations
                             Id = 3,
                             Email = "cristhian@lossauces.com",
                             Estado = (byte)1,
-                            PasswordHash = "HASH_CAJERO_123",
+                            PasswordHash = "1ed4353e845e2e537e017c0fac3a0d402d231809b7989e90da15191c1148a93f",
                             PersonaId = 3,
                             Usuario = "cflores"
                         });

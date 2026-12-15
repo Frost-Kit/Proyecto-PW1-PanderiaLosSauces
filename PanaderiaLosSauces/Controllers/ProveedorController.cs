@@ -14,6 +14,7 @@ public class ProveedoresController : Controller
     }
 
     // GET: /Proveedores
+    [HttpGet]
     public async Task<IActionResult> Index()
     {
         var proveedores = await _proveedorRepo.GetActivosAsync();
@@ -21,6 +22,7 @@ public class ProveedoresController : Controller
     }
 
     // GET: /Proveedores/Create
+    [HttpGet]
     public IActionResult Create()
     {
         return View();
@@ -37,6 +39,7 @@ public class ProveedoresController : Controller
         await _proveedorRepo.AddAsync(proveedor);
         await _proveedorRepo.SaveChangesAsync();
 
+        TempData["Success"] = $"Proveedor \"{proveedor.Nombre}\" registrado correctamente.";
         return RedirectToAction(nameof(Index));
     }
 }

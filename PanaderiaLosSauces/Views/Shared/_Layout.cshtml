@@ -53,6 +53,47 @@
                     <li class="nav-item">
                         <a class="nav-link" asp-controller="DetalleVenta" asp-action="Index">Detalles de ventas</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Persona" asp-action="Index">Personas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Cliente" asp-action="Index">Clientes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Personal" asp-action="Index">Personal</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="CargoRol" asp-action="Index">Cargos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Cuenta" asp-action="Index">Cuentas</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <li class="nav-item d-flex align-items-center me-3">
+                            <span class="navbar-text">
+                                <i class="bi bi-person-circle me-1"></i>@User.FindFirst("NombreCompleto")?.Value
+                                <span class="badge bg-secondary ms-1">@User.FindFirst(ClaimTypes.Role)?.Value</span>
+                            </span>
+                        </li>
+                        <li class="nav-item">
+                            <form asp-controller="Cuenta" asp-action="Logout" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-box-arrow-right me-1"></i>Cerrar sesión
+                                </button>
+                            </form>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Cuenta" asp-action="Login">
+                                <i class="bi bi-box-arrow-in-right me-1"></i>Iniciar sesión
+                            </a>
+                        </li>
+                    }
                 </ul>
             </div>
             <button id="themeToggleBtn"

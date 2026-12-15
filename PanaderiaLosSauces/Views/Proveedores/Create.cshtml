@@ -5,39 +5,53 @@
 }
 
 <div class="container mt-4">
-    <h2>Registrar Nuevo Proveedor</h2>
-    <hr />
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h4 class="mb-0">Registrar Nuevo Proveedor</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 
-    <form asp-action="Create" method="post" class="col-md-6">
-        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label asp-for="Nombre" class="form-label">Nombre del Proveedor</label>
+                                <input asp-for="Nombre" class="form-control" placeholder="Ej: Molino San Luis S.R.L." />
+                                <span asp-validation-for="Nombre" class="text-danger small"></span>
+                            </div>
 
-        <div class="mb-3">
-            <label asp-for="Nombre" class="form-label"></label>
-            <input asp-for="Nombre" class="form-control" />
-            <span asp-validation-for="Nombre" class="text-danger"></span>
+                            <div class="col-12">
+                                <label asp-for="Direccion" class="form-label">Dirección</label>
+                                <input asp-for="Direccion" class="form-control" placeholder="Ej: Av. Las Américas #450" />
+                                <span asp-validation-for="Direccion" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label asp-for="NombreContacto" class="form-label">Nombre de Contacto</label>
+                                <input asp-for="NombreContacto" class="form-control" placeholder="Ej: Carlos Méndez" />
+                                <span asp-validation-for="NombreContacto" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label asp-for="TelefonoContacto" class="form-label">Teléfono de Contacto</label>
+                                <input asp-for="TelefonoContacto" type="tel" class="form-control" placeholder="Ej: 71234567" />
+                                <span asp-validation-for="TelefonoContacto" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <hr class="my-4" />
+
+                        <div class="d-flex flex-column flex-sm-row justify-content-between gap-2">
+                            <a asp-action="Index" class="btn btn-secondary">Volver</a>
+                            <button type="submit" class="btn btn-success">Guardar Registro</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
-
-        <div class="mb-3">
-            <label asp-for="Direccion" class="form-label">Dirección</label>
-            <input asp-for="Direccion" class="form-control" />
-            <span asp-validation-for="Direccion" class="text-danger"></span>
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="NombreContacto" class="form-label">Nombre de Contacto</label>
-            <input asp-for="NombreContacto" class="form-control" />
-            <span asp-validation-for="NombreContacto" class="text-danger"></span>
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="TelefonoContacto" class="form-label">Teléfono de Contacto</label>
-            <input asp-for="TelefonoContacto" class="form-control" />
-            <span asp-validation-for="TelefonoContacto" class="text-danger"></span>
-        </div>
-
-        <button type="submit" class="btn btn-success">Guardar</button>
-        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
-    </form>
+    </div>
 </div>
 
 @section Scripts {

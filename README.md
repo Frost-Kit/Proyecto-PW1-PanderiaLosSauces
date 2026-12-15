@@ -88,6 +88,20 @@ dotnet run --project PanaderiaLosSauces/PanaderiaLosSauces.csproj
 
 También puedes abrir el proyecto desde tu IDE y ejecutarlo normalmente.
 
+## 🔐 Autenticación y módulos de Persona 1
+
+El sistema incluye inicio de sesión por cookies con contraseñas almacenadas como hash SHA-256 (`Cuenta.VerificarAcceso()`). La pantalla de acceso está en `/cuentas/login` y el botón **Cerrar sesión** aparece en la barra de navegación cuando hay una sesión activa.
+
+Cuentas de prueba incluidas en el seed:
+
+| Usuario  | Contraseña   | Rol           |
+|----------|--------------|---------------|
+| `admin`  | `admin123`   | Administrador |
+| `pvargas`| `panadero123`| Panadero      |
+| `cflores`| `cajero123`  | Cajero        |
+
+Módulos disponibles: **Cargos** (`/cargos`), **Personas** (`/personas`), **Clientes** (`/clientes`), **Personal** (`/personal`) y **Cuentas** (`/cuentas`), cada uno con su listado y formulario de creación.
+
 ## 📁 Estructura del proyecto
 
 ```text
@@ -96,6 +110,7 @@ PanaderiaLosSauces/
 │   ├── Controllers/
 │   ├── Data/
 │   ├── Models/
+│   ├── Repositories/                    # Patrón Repository (interfaces e implementaciones)
 │   ├── sql/                             # Para agregar datos de prueba rapido
 │   ├── ViewModels/
 │   ├── Views/

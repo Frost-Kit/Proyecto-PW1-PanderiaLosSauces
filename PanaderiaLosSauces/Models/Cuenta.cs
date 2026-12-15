@@ -1,4 +1,6 @@
 using System.ComponentModel.DataAnnotations;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace PanaderiaLosSauces.Models
 {
@@ -23,7 +25,16 @@ namespace PanaderiaLosSauces.Models
 
         public bool VerificarAcceso(string clave)
         {
-            return Estado == 1 && !string.IsNullOrEmpty(clave) && !string.IsNullOrEmpty(PasswordHash);
+            if (Estado != 1 || string.IsNullOrWhiteSpace(clave) || string.IsNullOrWhiteSpace(PasswordHash))
+                return false;
+
+            return string.Equals(HashearClave(clave), PasswordHash.Trim(), StringComparison.OrdinalIgnoreCase);
+        }
+
+        public static string HashearClave(string clave)
+        {
+            var bytes = SHA256.HashData(Encoding.UTF8.GetBytes(clave));
+            return Convert.ToHexString(bytes).ToLowerInvariant();
         }
     }
 }
