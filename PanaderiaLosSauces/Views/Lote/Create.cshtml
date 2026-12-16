@@ -1,0 +1,77 @@
+@model Lote
+
+@{
+    ViewData["Title"] = "Nuevo lote";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            <div class="mb-4">
+                <h1><i class="bi bi-boxes me-2" aria-hidden="true"></i>Registrar lote</h1>
+                <p class="text-body-secondary mb-0">Completa los datos del lote de producción o de insumo.</p>
+            </div>
+            <form asp-action="Create" method="post" class="card p-3 p-md-4 shadow-sm">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="row g-3">
+            <div class="col-12 col-md-6">
+                <label asp-for="CodigoLote" class="form-label">Código del lote</label>
+                <input asp-for="CodigoLote" class="form-control" maxlength="20" autocomplete="off" required />
+                <span asp-validation-for="CodigoLote" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-6">
+                <label asp-for="TipoLote" class="form-label">Tipo de lote</label>
+                <select asp-for="TipoLote" class="form-select" required>
+                    <option value="">Selecciona un tipo</option>
+                    <option value="Producto">Producto</option>
+                    <option value="Insumo">Insumo</option>
+                </select>
+                <span asp-validation-for="TipoLote" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-6">
+                <label asp-for="FechaProduccion" class="form-label">Fecha de producción</label>
+                <input asp-for="FechaProduccion" type="date" class="form-control" required
+                       data-val="true" data-val-required="La fecha de producción es obligatoria." />
+                <span asp-validation-for="FechaProduccion" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-6">
+                <label asp-for="FechaVencimiento" class="form-label">Fecha de vencimiento</label>
+                <input asp-for="FechaVencimiento" type="date" class="form-control" required
+                       data-val="true" data-val-required="La fecha de vencimiento es obligatoria." />
+                <span asp-validation-for="FechaVencimiento" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-4">
+                <label asp-for="CantidadInicial" class="form-label">Cantidad inicial</label>
+                <input asp-for="CantidadInicial" type="number" step="0.01" min="0" inputmode="decimal" class="form-control" required />
+                <span asp-validation-for="CantidadInicial" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-4">
+                <label asp-for="CantidadActual" class="form-label">Cantidad actual</label>
+                <input asp-for="CantidadActual" type="number" step="0.01" min="0" inputmode="decimal" class="form-control" required />
+                <span asp-validation-for="CantidadActual" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-4">
+                <label asp-for="CostoUnitario" class="form-label">Costo unitario</label>
+                <input asp-for="CostoUnitario" type="number" step="0.01" min="0" inputmode="decimal" class="form-control" required />
+                <span asp-validation-for="CostoUnitario" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-6">
+                <label asp-for="Estado" class="form-label">Estado</label>
+                <select asp-for="Estado" asp-items="EstadoOpciones.Items" class="form-select"></select>
+                <span asp-validation-for="Estado" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 mt-4">
+            <a asp-action="Index" class="btn btn-outline-secondary order-2 order-sm-1">Volver a lotes</a>
+            <button type="submit" class="btn btn-primary order-1 order-sm-2">
+                <i class="bi bi-check-lg me-1" aria-hidden="true"></i>Guardar lote
+            </button>
+        </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
