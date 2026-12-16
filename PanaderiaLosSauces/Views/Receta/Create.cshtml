@@ -1,0 +1,49 @@
+@model Receta
+
+@{
+    ViewData["Title"] = "Nueva receta";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            <div class="mb-4">
+                <h1><i class="bi bi-journal-plus me-2" aria-hidden="true"></i>Registrar receta</h1>
+                <p class="text-body-secondary mb-0">Asocia las indicaciones de preparación con un producto.</p>
+            </div>
+            <form asp-action="Create" method="post" class="card p-3 p-md-4 shadow-sm">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="row g-3">
+            <div class="col-12 col-md-6">
+                <label asp-for="ProductoId" class="form-label">Producto</label>
+                <select asp-for="ProductoId" asp-items="ViewBag.Productos" class="form-select">
+                    <option value="0">Selecciona un producto</option>
+                </select>
+                <span asp-validation-for="ProductoId" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="Indicaciones" class="form-label">Indicaciones</label>
+                <textarea asp-for="Indicaciones" class="form-control" rows="5" maxlength="70" required></textarea>
+                <div class="form-text">Máximo 70 caracteres.</div>
+                <span asp-validation-for="Indicaciones" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-6">
+                <label asp-for="Estado" class="form-label">Estado</label>
+                <select asp-for="Estado" asp-items="EstadoOpciones.Items" class="form-select"></select>
+                <span asp-validation-for="Estado" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 mt-4">
+            <a asp-action="Index" class="btn btn-outline-secondary order-2 order-sm-1">Volver a recetas</a>
+            <button type="submit" class="btn btn-primary order-1 order-sm-2">
+                <i class="bi bi-check-lg me-1" aria-hidden="true"></i>Guardar receta
+            </button>
+        </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
