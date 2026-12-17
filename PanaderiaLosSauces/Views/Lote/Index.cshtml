@@ -1,4 +1,4 @@
-@model IEnumerable<Lote>
+@model IEnumerable<LoteViewModel>
 
 @{
     ViewData["Title"] = "Lotes";
@@ -10,6 +10,7 @@
         <h1><i class="bi bi-boxes me-2" aria-hidden="true"></i>Lotes</h1>
         <p>Control de producción, vencimientos y cantidades disponibles.</p>
     </div>
+
     <a asp-action="Create" class="btn btn-primary">
         <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Nuevo lote
     </a>
@@ -46,12 +47,12 @@ else
                         <div class="card-body d-flex flex-column">
                             <div class="card-item__header">
                                 <h2 class="h5 card-title card-item__titulo">@lote.CodigoLote</h2>
-                                <span class="badge text-bg-secondary">@Estados.Texto(lote.Estado)</span>
+                                <partial name="Partials/_EstadoBadge" model="lote.Estado" />
                             </div>
                             <dl class="card-item__datos">
                                 <div class="card-item__dato"><dt>Tipo</dt><dd>@lote.TipoLote</dd></div>
-                                <div class="card-item__dato"><dt>Producción</dt><dd>@lote.FechaProduccion.ToString("d")</dd></div>
-                                <div class="card-item__dato"><dt>Vencimiento</dt><dd>@lote.FechaVencimiento.ToString("d")</dd></div>
+                                <div class="card-item__dato"><dt>Producción</dt><dd>@lote.FechaProduccion?.ToString("d")</dd></div>
+                                <div class="card-item__dato"><dt>Vencimiento</dt><dd>@lote.FechaVencimiento?.ToString("d")</dd></div>
                                 <div class="card-item__dato"><dt>Cantidad</dt><dd>@lote.CantidadActual / @lote.CantidadInicial</dd></div>
                                 <div class="card-item__dato"><dt>Costo unitario</dt><dd>@lote.CostoUnitario.ToString("N2")</dd></div>
                             </dl>
@@ -93,11 +94,11 @@ else
                         <tr>
                             <td class="fw-semibold">@lote.CodigoLote</td>
                             <td>@lote.TipoLote</td>
-                            <td>@lote.FechaProduccion.ToString("d")</td>
-                            <td>@lote.FechaVencimiento.ToString("d")</td>
+                            <td>@lote.FechaProduccion?.ToString("d")</td>
+                            <td>@lote.FechaVencimiento?.ToString("d")</td>
                             <td class="text-end">@lote.CantidadActual / @lote.CantidadInicial</td>
                             <td class="text-end">@lote.CostoUnitario.ToString("N2")</td>
-                            <td><span class="badge text-bg-secondary">@Estados.Texto(lote.Estado)</span></td>
+                            <td><partial name="Partials/_EstadoBadge" model="lote.Estado" /></td>
                             <td>
                                 <div class="table-actions">
                                     <a asp-action="Edit" asp-route-id="@lote.Id" class="btn btn-sm btn-soft-primary">
