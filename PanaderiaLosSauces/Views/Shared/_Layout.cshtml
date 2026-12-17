@@ -1,11 +1,48 @@
-﻿<!DOCTYPE html>
+﻿@using System.Security.Claims
+@{
+    var controllerActual = ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty;
+    var accionActual = ViewContext.RouteData.Values["action"]?.ToString() ?? string.Empty;
+
+    bool EsControlador(string controlador) =>
+        string.Equals(controllerActual, controlador, StringComparison.OrdinalIgnoreCase);
+
+    var esInicio = EsControlador("Home")
+        && string.Equals(accionActual, "Index", StringComparison.OrdinalIgnoreCase);
+
+    var tituloOriginal = ViewData["Title"] as string;
+    var tituloPagina = (controllerActual, accionActual) switch
+    {
+        ("Home", "Index") => "Inicio",
+        ("Home", "Privacy") => "Privacidad",
+        ("Cuenta", "Login") => "Iniciar sesión",
+        _ when !string.IsNullOrWhiteSpace(tituloOriginal) => tituloOriginal!,
+        _ => "Panel de gestión"
+    };
+
+    var autenticado = User.Identity?.IsAuthenticated == true;
+    var nombreUsuario = User.FindFirst("NombreCompleto")?.Value
+        ?? User.Identity?.Name
+        ?? "Usuario";
+    var rolUsuario = User.FindFirst(ClaimTypes.Role)?.Value ?? "Usuario";
+    var correoUsuario = User.FindFirst(ClaimTypes.Email)?.Value;
+
+    var partesNombre = nombreUsuario.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+    var iniciales = partesNombre.Length switch
+    {
+        0 => "US",
+        1 => partesNombre[0][..1].ToUpperInvariant(),
+        _ => $"{partesNombre[0][0]}{partesNombre[^1][0]}".ToUpperInvariant()
+    };
+}
+
+<!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#3B0B06" />
     <script>
-        // Para ver si podemos poner el tema oscuro
-        // aplica el tema guardado antes de pintar (evita parpadeo y pérdida al navegar)
+        // Aplica el tema guardado antes de pintar (evita parpadeo y pérdida al navegar).
         (function () {
             var theme = null;
             try { theme = localStorage.getItem('bs-theme'); } catch (e) { }
@@ -15,116 +52,281 @@
             document.documentElement.setAttribute('data-bs-theme', theme);
         })();
     </script>
-    <title>@ViewData["Title"] - PanaderiaLosSauces</title>
-    <script type="importmap"></script>
-    
-    @* Aqui se trae la vista parcial de los estilos, para que no se vea muy cargado el layout *@
+    <title>@tituloPagina · Panadería Los Sauces</title>
+
+    @* Vista parcial con las hojas de estilo globales *@
     <partial name="_Estilos" />
 </head>
-<body class="d-flex flex-column min-vh-100">
-<header>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm border-bottom box-shadow mb-3">
-        <div class="container-fluid">
-            <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">PanaderiaLosSauces</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                <ul class="navbar-nav flex-grow-1">
-                    <li class="nav-item">
-                        <a class="nav-link" asp-controller="Proveedores" asp-action="Index">Proveedores</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" asp-controller="Compra" asp-action="Index">Compras</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" asp-controller="Categoria" asp-action="Index">Categorias</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" asp-controller="Insumo" asp-action="Index">Insumos</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" asp-controller="Producto" asp-action="Index">Productos</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" asp-controller="Lote" asp-action="Index">Lotes</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" asp-controller="Receta" asp-action="Index">Recetas</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" asp-controller="Ventas" asp-action="Index">Ventas</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" asp-controller="DetalleVenta" asp-action="Index">Detalles de ventas</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" asp-controller="Persona" asp-action="Index">Personas</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" asp-controller="Cliente" asp-action="Index">Clientes</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" asp-controller="Personal" asp-action="Index">Personal</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" asp-controller="CargoRol" asp-action="Index">Cargos</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" asp-controller="Cuenta" asp-action="Index">Cuentas</a>
-                    </li>
-                </ul>
-                <ul class="navbar-nav">
-                    @if (User.Identity?.IsAuthenticated == true)
+<body class="app-body">
+    <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+    <div class="app-shell">
+        <aside class="offcanvas-lg offcanvas-start app-sidebar" id="appSidebar" tabindex="-1" aria-label="Menú principal">
+            <div class="offcanvas-body">
+                <div class="app-sidebar__brand">
+                    <a class="app-brand" asp-area="" asp-controller="Home" asp-action="Index" aria-label="Panadería Los Sauces, ir al inicio">
+                        <span class="app-brand__mark" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                <path d="M16 28V8" />
+                                <path d="M16 12c-3.1 0-5.2-2.1-5.2-5.2 3.1 0 5.2 2.1 5.2 5.2Z" />
+                                <path d="M16 12c3.1 0 5.2-2.1 5.2-5.2-3.1 0-5.2 2.1-5.2 5.2Z" />
+                                <path d="M16 17.5c-3.1 0-5.2-2.1-5.2-5.2 3.1 0 5.2 2.1 5.2 5.2Z" />
+                                <path d="M16 17.5c3.1 0 5.2-2.1 5.2-5.2-3.1 0-5.2 2.1-5.2 5.2Z" />
+                                <path d="M16 23c-3.1 0-5.2-2.1-5.2-5.2 3.1 0 5.2 2.1 5.2 5.2Z" />
+                                <path d="M16 23c3.1 0 5.2-2.1 5.2-5.2-3.1 0-5.2 2.1-5.2 5.2Z" />
+                            </svg>
+                        </span>
+                        <span class="app-brand__text">
+                            <span class="app-brand__name">Los Sauces</span>
+                            <span class="app-brand__sub">Panadería</span>
+                        </span>
+                    </a>
+                    <button type="button" class="btn-close btn-close-white d-lg-none app-sidebar__close"
+                            data-bs-dismiss="offcanvas" data-bs-target="#appSidebar" aria-label="Cerrar menú"></button>
+                </div>
+
+                <nav class="app-nav" aria-label="Secciones del sistema">
+                    <div class="app-nav__group">
+                        <p class="app-nav__heading">General</p>
+                        <ul class="nav flex-column app-nav__list">
+                            <li class="nav-item">
+                                <a class="nav-link app-nav__link @(esInicio ? "active" : null)"
+                                   asp-area="" asp-controller="Home" asp-action="Index"
+                                   aria-current="@(esInicio ? "page" : null)">
+                                    <i class="bi bi-house-door" aria-hidden="true"></i>
+                                    <span>Inicio</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="app-nav__group">
+                        <p class="app-nav__heading">Operación</p>
+                        <ul class="nav flex-column app-nav__list">
+                            <li class="nav-item">
+                                <a class="nav-link app-nav__link @(EsControlador("Ventas") ? "active" : null)"
+                                   asp-controller="Ventas" asp-action="Index"
+                                   aria-current="@(EsControlador("Ventas") ? "page" : null)">
+                                    <i class="bi bi-cart3" aria-hidden="true"></i>
+                                    <span>Ventas</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link app-nav__link @(EsControlador("Cliente") ? "active" : null)"
+                                   asp-controller="Cliente" asp-action="Index"
+                                   aria-current="@(EsControlador("Cliente") ? "page" : null)">
+                                    <i class="bi bi-people" aria-hidden="true"></i>
+                                    <span>Clientes</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="app-nav__group">
+                        <p class="app-nav__heading">Inventario y producción</p>
+                        <ul class="nav flex-column app-nav__list">
+                            <li class="nav-item">
+                                <a class="nav-link app-nav__link @(EsControlador("Producto") ? "active" : null)"
+                                   asp-controller="Producto" asp-action="Index"
+                                   aria-current="@(EsControlador("Producto") ? "page" : null)">
+                                    <i class="bi bi-box-seam" aria-hidden="true"></i>
+                                    <span>Productos</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link app-nav__link @(EsControlador("Insumo") ? "active" : null)"
+                                   asp-controller="Insumo" asp-action="Index"
+                                   aria-current="@(EsControlador("Insumo") ? "page" : null)">
+                                    <i class="bi bi-basket3" aria-hidden="true"></i>
+                                    <span>Insumos</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link app-nav__link @(EsControlador("Lote") ? "active" : null)"
+                                   asp-controller="Lote" asp-action="Index"
+                                   aria-current="@(EsControlador("Lote") ? "page" : null)">
+                                    <i class="bi bi-boxes" aria-hidden="true"></i>
+                                    <span>Lotes</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link app-nav__link @(EsControlador("Receta") ? "active" : null)"
+                                   asp-controller="Receta" asp-action="Index"
+                                   aria-current="@(EsControlador("Receta") ? "page" : null)">
+                                    <i class="bi bi-journal-text" aria-hidden="true"></i>
+                                    <span>Recetas</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link app-nav__link @(EsControlador("Categoria") ? "active" : null)"
+                                   asp-controller="Categoria" asp-action="Index"
+                                   aria-current="@(EsControlador("Categoria") ? "page" : null)">
+                                    <i class="bi bi-tags" aria-hidden="true"></i>
+                                    <span>Categorías</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="app-nav__group">
+                        <p class="app-nav__heading">Compras</p>
+                        <ul class="nav flex-column app-nav__list">
+                            <li class="nav-item">
+                                <a class="nav-link app-nav__link @(EsControlador("Compra") ? "active" : null)"
+                                   asp-controller="Compra" asp-action="Index"
+                                   aria-current="@(EsControlador("Compra") ? "page" : null)">
+                                    <i class="bi bi-bag-check" aria-hidden="true"></i>
+                                    <span>Compras</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link app-nav__link @(EsControlador("Proveedores") ? "active" : null)"
+                                   asp-controller="Proveedores" asp-action="Index"
+                                   aria-current="@(EsControlador("Proveedores") ? "page" : null)">
+                                    <i class="bi bi-truck" aria-hidden="true"></i>
+                                    <span>Proveedores</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="app-nav__group">
+                        <p class="app-nav__heading">Personas</p>
+                        <ul class="nav flex-column app-nav__list">
+                            <li class="nav-item">
+                                <a class="nav-link app-nav__link @(EsControlador("Personal") ? "active" : null)"
+                                   asp-controller="Personal" asp-action="Index"
+                                   aria-current="@(EsControlador("Personal") ? "page" : null)">
+                                    <i class="bi bi-person-badge" aria-hidden="true"></i>
+                                    <span>Personal</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link app-nav__link @(EsControlador("Persona") ? "active" : null)"
+                                   asp-controller="Persona" asp-action="Index"
+                                   aria-current="@(EsControlador("Persona") ? "page" : null)">
+                                    <i class="bi bi-person-vcard" aria-hidden="true"></i>
+                                    <span>Personas</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link app-nav__link @(EsControlador("CargoRol") ? "active" : null)"
+                                   asp-controller="CargoRol" asp-action="Index"
+                                   aria-current="@(EsControlador("CargoRol") ? "page" : null)">
+                                    <i class="bi bi-briefcase" aria-hidden="true"></i>
+                                    <span>Cargos y roles</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="app-nav__group">
+                        <p class="app-nav__heading">Administración</p>
+                        <ul class="nav flex-column app-nav__list">
+                            <li class="nav-item">
+                                <a class="nav-link app-nav__link @(EsControlador("Cuenta") && !string.Equals(accionActual, "Login", StringComparison.OrdinalIgnoreCase) ? "active" : null)"
+                                   asp-controller="Cuenta" asp-action="Index"
+                                   aria-current="@(EsControlador("Cuenta") && !string.Equals(accionActual, "Login", StringComparison.OrdinalIgnoreCase) ? "page" : null)">
+                                    <i class="bi bi-person-lock" aria-hidden="true"></i>
+                                    <span>Cuentas</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </aside>
+
+        <div class="app-main">
+            <header class="app-topbar">
+                <div class="app-topbar__left">
+                    <button class="btn app-icon-btn d-lg-none" type="button"
+                            data-bs-toggle="offcanvas" data-bs-target="#appSidebar"
+                            aria-controls="appSidebar" aria-label="Abrir menú">
+                        <i class="bi bi-list" aria-hidden="true"></i>
+                    </button>
+
+                    <nav class="app-breadcrumb" aria-label="Ubicación">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item">
+                                <a asp-area="" asp-controller="Home" asp-action="Index">
+                                    <i class="bi bi-house-door" aria-hidden="true"></i>
+                                    <span class="visually-hidden">Inicio</span>
+                                </a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">
+                                <span class="app-breadcrumb__current">@tituloPagina</span>
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+
+                <div class="app-topbar__actions">
+                    <button id="themeToggleBtn" type="button" class="btn app-icon-btn"
+                            title="Cambiar tema" aria-label="Cambiar tema">
+                        <i id="themeIcon" class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+                    </button>
+
+                    @if (autenticado)
                     {
-                        <li class="nav-item d-flex align-items-center me-3">
-                            <span class="navbar-text">
-                                <i class="bi bi-person-circle me-1"></i>@User.FindFirst("NombreCompleto")?.Value
-                                <span class="badge bg-secondary ms-1">@User.FindFirst(ClaimTypes.Role)?.Value</span>
-                            </span>
-                        </li>
-                        <li class="nav-item">
-                            <form asp-controller="Cuenta" asp-action="Logout" method="post" class="d-inline">
-                                <button type="submit" class="btn btn-outline-danger btn-sm">
-                                    <i class="bi bi-box-arrow-right me-1"></i>Cerrar sesión
-                                </button>
-                            </form>
-                        </li>
+                        <div class="dropdown">
+                            <button class="btn app-user-btn dropdown-toggle" type="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                <span class="app-avatar" aria-hidden="true">@iniciales</span>
+                                <span class="app-user-btn__meta d-none d-sm-flex">
+                                    <span class="app-user-btn__name">@nombreUsuario</span>
+                                    <span class="app-user-btn__role">@rolUsuario</span>
+                                </span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end app-user-menu">
+                                <li class="dropdown-header">
+                                    <span class="app-user-menu__name">@nombreUsuario</span>
+                                    <span class="app-user-menu__role">@rolUsuario</span>
+                                    @if (!string.IsNullOrWhiteSpace(correoUsuario))
+                                    {
+                                        <span class="app-user-menu__email">@correoUsuario</span>
+                                    }
+                                </li>
+                                <li><hr class="dropdown-divider" /></li>
+                                <li>
+                                    <form asp-controller="Cuenta" asp-action="Logout" method="post" class="m-0">
+                                        <button type="submit" class="dropdown-item app-user-menu__logout">
+                                            <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+                                            Cerrar sesión
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
                     }
                     else
                     {
-                        <li class="nav-item">
-                            <a class="nav-link" asp-controller="Cuenta" asp-action="Login">
-                                <i class="bi bi-box-arrow-in-right me-1"></i>Iniciar sesión
-                            </a>
-                        </li>
+                        <a class="btn btn-primary btn-sm app-login-link" asp-controller="Cuenta" asp-action="Login">
+                            <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
+                            <span class="d-none d-sm-inline">Iniciar sesión</span>
+                            <span class="d-sm-none">Entrar</span>
+                        </a>
                     }
-                </ul>
-            </div>
-            <button id="themeToggleBtn"
-                    type="button"
-                    class="btn btn-outline-secondary btn-sm"
-                    aria-label="Cambiar tema">
-                <i id="themeIcon" class="bi bi-moon-stars-fill"></i>
-            </button>
-        </div>
-    </nav>
-</header>
-<div class="container flex-grow-1">
-    <main role="main" class="pb-3">
-        @RenderBody()
-    </main>
-</div>
+                </div>
+            </header>
 
-<footer class="border-top footer text-muted mt-auto py-3">
-    <div class="container">
-        &copy; 2026 - PanaderiaLosSauces - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            <main id="contenido" role="main" class="app-content">
+                @RenderBody()
+            </main>
+
+            <footer class="app-footer">
+                <div class="app-footer__inner">
+                    <span>&copy; @DateTime.Now.Year Panadería Los Sauces</span>
+                    <span class="app-footer__sep" aria-hidden="true">·</span>
+                    <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacidad</a>
+                </div>
+            </footer>
+        </div>
     </div>
-</footer>
-<script src="~/lib/jquery/dist/jquery.min.js"></script>
-<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-<script src="~/js/site.js" asp-append-version="true"></script>
-@await RenderSectionAsync("Scripts", required: false)
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

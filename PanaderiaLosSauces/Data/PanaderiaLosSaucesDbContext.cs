@@ -67,11 +67,28 @@ public class PanaderiaLosSaucesDbContext(DbContextOptions<PanaderiaLosSaucesDbCo
         // =========================================================================
 
         // 1. CargoRoles
-        modelBuilder.Entity<CargoRol>().HasData(
-            new CargoRol { Id = 1, Nombre = "Administrador", Descripcion = "Control total del sistema y finanzas", Estado = 1 },
-            new CargoRol { Id = 2, Nombre = "Panadero", Descripcion = "Encargado de producción, recetas y lotes", Estado = 1 },
-            new CargoRol { Id = 3, Nombre = "Cajero", Descripcion = "Atención al cliente y registro de ventas", Estado = 1 }
-        );
+        modelBuilder.Entity<CargoRol>(entity =>
+        {
+            entity.HasIndex(e => e.Nombre)
+                .IsUnique().HasDatabaseName("ix_cargoRol_nombre_Unique");
+            
+            entity.HasData(
+                new CargoRol
+                {
+                    Id = 1, Nombre = "Administrador", Descripcion = "Control total del sistema y finanzas",
+                    Estado = 1
+                },
+                new CargoRol
+                {
+                    Id = 2, Nombre = "Panadero", Descripcion = "Encargado de producción, recetas y lotes",
+                    Estado = 1
+                },
+                new CargoRol
+                {
+                    Id = 3, Nombre = "Cajero", Descripcion = "Atención al cliente y registro de ventas", Estado = 1
+                }
+            );
+        });
 
         // 2. Categorias
         modelBuilder.Entity<Categoria>().HasData(

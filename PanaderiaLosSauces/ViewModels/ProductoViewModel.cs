@@ -15,10 +15,12 @@ public class ProductoViewModel
     public string? Descripcion { get; set; }
 
     [Required(ErrorMessage = "El precio de venta es obligatorio.")]
-    [Range(0.01, double.MaxValue, ErrorMessage = "El precio debe ser mayor a 0.")]
+    [Range(0.01, 9999999999999999.99, ErrorMessage = "Precio ingresado fuera de rango.")]
+    [Display(Name = "Precio de venta")]
     public decimal PrecioVenta { get; set; }
 
     [Range(0, int.MaxValue, ErrorMessage = "El stock no puede ser negativo.")]
+    [Display(Name = "Stock Inicial")]
     public int StockActual { get; set; }
 
     [Required(ErrorMessage = "El estado es obligatorio.")]

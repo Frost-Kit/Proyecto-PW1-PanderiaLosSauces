@@ -43,6 +43,9 @@ public class ProductoService(IProductoRepository productoRepository, ICategoriaR
         if (!await CategoriaValidaAsync(vm.CategoriaId))
             return Fallo("Selecciona una categoría activa válida.");
 
+        if(vm.PrecioVenta < 0 && vm.PrecioVenta > int.MaxValue)
+            return Fallo("Precio fuera de rango");
+
         var producto = new Producto();
         Aplicar(producto, vm);
         await productoRepository.AddAsync(producto);

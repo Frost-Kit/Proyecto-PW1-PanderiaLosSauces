@@ -1,0 +1,287 @@
+/* ==========================================================================
+   Panadería Los Sauces · Utilidades y patrones de las vistas
+   Clases compartidas por las pantallas existentes (page-header, botones
+   suaves, badges de estado, tarjetas de listado, estado vacío y buscador).
+   ========================================================================== */
+
+/* ---------- Botones suaves (acciones de fila / tarjeta) ---------- */
+.btn-soft-primary,
+.btn-soft-secondary,
+.btn-soft-success,
+.btn-soft-danger,
+.btn-soft-warning,
+.btn-soft-info,
+.btn-soft-light,
+.btn-soft-dark {
+    --_bg: var(--primary-bg-subtle);
+    --_fg: var(--primary-text-emphasis);
+    --_bd: var(--primary-border-subtle);
+
+    --bs-btn-color: var(--_fg);
+    --bs-btn-bg: var(--_bg);
+    --bs-btn-border-color: var(--_bd);
+    --bs-btn-hover-color: var(--state-on-emphasis);
+    --bs-btn-hover-bg: var(--_fg);
+    --bs-btn-hover-border-color: var(--_fg);
+    --bs-btn-active-color: var(--state-on-emphasis);
+    --bs-btn-active-bg: var(--_fg);
+    --bs-btn-active-border-color: var(--_fg);
+    --bs-btn-disabled-color: var(--_fg);
+    --bs-btn-disabled-bg: var(--_bg);
+    --bs-btn-disabled-border-color: var(--_bd);
+    --bs-btn-focus-shadow-rgb: 167, 76, 38;
+}
+
+.btn-soft-secondary {
+    --_bg: var(--secondary-bg-subtle);
+    --_fg: var(--secondary-text-emphasis);
+    --_bd: var(--secondary-border-subtle);
+}
+
+.btn-soft-success {
+    --_bg: var(--success-bg-subtle);
+    --_fg: var(--success-text-emphasis);
+    --_bd: var(--success-border-subtle);
+}
+
+.btn-soft-danger {
+    --_bg: var(--danger-bg-subtle);
+    --_fg: var(--danger-text-emphasis);
+    --_bd: var(--danger-border-subtle);
+}
+
+.btn-soft-warning {
+    --_bg: var(--warning-bg-subtle);
+    --_fg: var(--warning-text-emphasis);
+    --_bd: var(--warning-border-subtle);
+}
+
+.btn-soft-info {
+    --_bg: var(--info-bg-subtle);
+    --_fg: var(--info-text-emphasis);
+    --_bd: var(--info-border-subtle);
+}
+
+.btn-soft-light,
+.btn-soft-dark {
+    --_bg: var(--neutral-bg-subtle);
+    --_fg: var(--neutral-text-emphasis);
+    --_bd: var(--neutral-border-subtle);
+}
+
+.btn-icon {
+    flex: 0 0 auto;
+    min-width: 2rem;
+    padding-inline: 0.45rem;
+}
+
+.btn-sm.btn-icon {
+    min-width: 1.85rem;
+}
+
+/* ---------- Badges de estado (punto + versión suave) ---------- */
+.badge-soft,
+.badge.badge-soft {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.32rem 0.62rem;
+    border: 1px solid var(--_bd, var(--neutral-border-subtle));
+    border-radius: var(--radius-pill);
+    background-color: var(--_bg, var(--neutral-bg-subtle));
+    color: var(--_fg, var(--neutral-text-emphasis));
+    font-size: 0.74rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+
+.badge-dot::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.badge-soft--primary {
+    --_bg: var(--primary-bg-subtle);
+    --_fg: var(--primary-text-emphasis);
+    --_bd: var(--primary-border-subtle);
+}
+
+.badge-soft--secondary {
+    --_bg: var(--secondary-bg-subtle);
+    --_fg: var(--secondary-text-emphasis);
+    --_bd: var(--secondary-border-subtle);
+}
+
+.badge-soft--success {
+    --_bg: var(--success-bg-subtle);
+    --_fg: var(--success-text-emphasis);
+    --_bd: var(--success-border-subtle);
+}
+
+.badge-soft--warning {
+    --_bg: var(--warning-bg-subtle);
+    --_fg: var(--warning-text-emphasis);
+    --_bd: var(--warning-border-subtle);
+}
+
+.badge-soft--danger {
+    --_bg: var(--danger-bg-subtle);
+    --_fg: var(--danger-text-emphasis);
+    --_bd: var(--danger-border-subtle);
+}
+
+.badge-soft--info {
+    --_bg: var(--info-bg-subtle);
+    --_fg: var(--info-text-emphasis);
+    --_bd: var(--info-border-subtle);
+}
+
+.badge-soft--neutral {
+    --_bg: var(--neutral-bg-subtle);
+    --_fg: var(--neutral-text-emphasis);
+    --_bd: var(--neutral-border-subtle);
+}
+
+/* ---------- Acciones en tabla ---------- */
+.table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+/* ---------- Tarjetas de listado (.card-item) ---------- */
+.card-item {
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.card-item:hover {
+    border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-sm);
+}
+
+.card-item__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-bottom: 0.45rem;
+}
+
+.card-item__titulo {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.card-item__desc {
+    display: -webkit-box;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    color: var(--color-ink-muted);
+    font-size: 0.84rem;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+.card-item__datos {
+    margin: auto 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.84rem;
+}
+
+.card-item__dato {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.2rem 0;
+}
+
+.card-item__dato dt {
+    color: var(--color-ink-muted);
+    font-weight: 500;
+}
+
+.card-item__dato dd {
+    margin: 0;
+    color: var(--color-ink);
+    font-weight: 600;
+    text-align: right;
+}
+
+.card-item .card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+/* ---------- Estado vacío ---------- */
+.empty-state {
+    padding: clamp(2rem, 5vw, 3.25rem) 1.5rem;
+    border: 1px dashed var(--color-border-strong);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+    text-align: center;
+}
+
+.empty-state > .bi {
+    display: inline-block;
+    margin-bottom: 0.6rem;
+    color: var(--color-accent);
+    font-size: 2.2rem;
+    line-height: 1;
+}
+
+.empty-state__title {
+    margin-bottom: 0.3rem;
+    color: var(--color-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.empty-state p {
+    color: var(--color-ink-muted);
+}
+
+.empty-state p:last-child {
+    margin-bottom: 0;
+}
+
+/* ---------- Ajustes responsivos de las vistas ---------- */
+@media (max-width: 1199.98px) {
+    .card-item .card-footer .btn {
+        min-height: 2.5rem;
+    }
+
+    .card-item .btn-icon {
+        min-width: 2.5rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .page-header {
+        margin-bottom: 1rem;
+    }
+
+    .card-header {
+        padding: 0.8rem 1rem;
+    }
+
+    .card-body {
+        padding: 1rem;
+    }
+
+    .table > :not(caption) > * > * {
+        padding: 0.55rem 0.6rem;
+    }
+}

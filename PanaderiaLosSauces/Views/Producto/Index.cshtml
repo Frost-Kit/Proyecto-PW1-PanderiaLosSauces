@@ -6,7 +6,7 @@
     var hayError = !string.IsNullOrWhiteSpace(TempData.Peek("MensajeError") as string);
 
     static string Categoria(ProductoViewModel p) => p.NombreCategoria ?? "Sin categoría";
-    static string Bs(IFormattable valor) => $"Bs. {valor.ToString("N2", null)}";
+    static string Bs(IFormattable valor) => $"{valor.ToString("N2", null)}";
     static string Buscar(ProductoViewModel p) => $"{p.Nombre} {Categoria(p)} {p.Descripcion} {p.PrecioVenta}".ToLowerInvariant();
 }
 
@@ -29,7 +29,7 @@
 
     <div data-listado>
         @* Tarjetas en pantallas menores a xl *@
-        <section class="d-xl-none" aria-label="Lista de productos">
+        <section class="d-xxl-none" aria-label="Lista de productos">
             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
                 @foreach (var item in Model!)
                 {
@@ -75,16 +75,16 @@
         </section>
 
         @* Tabla desde xl *@
-        <section class="d-none d-xl-block" aria-label="Tabla de productos">
+        <section class="d-none d-xxl-block" aria-label="Tabla de productos">
             <div class="table-responsive">
-                <table class="table table-hover table-striped align-middle mb-0">
-                    <thead>
+                <table class="table table-hover table-striped table-bordered align-middle mb-0">
+                    <thead class="table-light">
                         <tr>
                             <th scope="col">ID</th>
                             <th scope="col">Nombre</th>
                             <th scope="col">Descripción</th>
                             <th scope="col">Categoría</th>
-                            <th scope="col" class="text-end">Precio de venta</th>
+                            <th scope="col" class="text-end">Precio de venta (Bs)</th>
                             <th scope="col" class="text-end">Stock</th>
                             <th scope="col">Estado</th>
                             <th scope="col" class="text-center">Acciones</th>

@@ -1,0 +1,242 @@
+/* ==========================================================================
+   Panadería Los Sauces · Base y fundamentos
+   Tipografía, enlaces, foco, selección, código, scroll y accesibilidad.
+   ========================================================================== */
+
+html {
+    min-height: 100%;
+    min-width: 300px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body.app-body {
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* ---------- Tipografía ---------- */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    color: var(--color-heading);
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+}
+
+h1, .h1 { font-size: clamp(1.55rem, 2.6vw, 1.85rem); }
+h2, .h2 { font-size: clamp(1.3rem, 2.2vw, 1.55rem); }
+h3, .h3 { font-size: 1.25rem; }
+h4, .h4 { font-size: 1.1rem; }
+h5, .h5 { font-size: 1rem; }
+h6, .h6 { font-size: 0.9rem; }
+
+p {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.lead {
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--color-ink-soft);
+}
+
+.display-1, .display-2, .display-3,
+.display-4, .display-5, .display-6 {
+    color: var(--color-heading);
+    font-weight: 700;
+    letter-spacing: -0.028em;
+}
+
+.display-4 { font-size: clamp(2rem, 5vw, 2.75rem); }
+
+small, .small { font-size: 0.8125rem; }
+
+strong, b { font-weight: 700; }
+
+mark, .mark {
+    padding: 0.08em 0.28em;
+    border-radius: 5px;
+    background-color: var(--amarillo-pastel);
+    color: var(--cafe);
+}
+
+blockquote {
+    margin: 0 0 1rem;
+    padding: 0.85rem 1.1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-muted);
+    color: var(--color-ink-soft);
+    font-style: italic;
+}
+
+blockquote > :last-child { margin-bottom: 0; }
+
+.blockquote-footer {
+    margin-top: 0.45rem;
+    color: var(--color-ink-muted);
+    font-size: 0.8125rem;
+}
+
+/* ---------- Enlaces ---------- */
+a {
+    color: var(--color-link);
+    text-decoration-color: var(--color-link-underline);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    transition: color 0.16s ease, text-decoration-color 0.16s ease;
+}
+
+a:hover {
+    color: var(--color-link-hover);
+    text-decoration-color: currentColor;
+}
+
+.btn,
+.nav-link,
+.navbar-brand,
+.dropdown-item,
+.page-link,
+.list-group-item,
+.card-header a,
+.app-brand,
+.app-footer a {
+    text-decoration: none;
+}
+
+/* ---------- Selección, foco y scroll ---------- */
+::selection {
+    background-color: var(--color-selection-bg);
+    color: var(--color-selection-fg);
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+}
+
+.btn:focus-visible,
+.page-link:focus-visible,
+.nav-link:focus-visible {
+    outline: 0;
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border: 2px solid var(--scrollbar-track);
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-accent);
+}
+
+/* ---------- Código, teclado y líneas ---------- */
+code, kbd, samp, pre {
+    font-family: var(--font-mono);
+}
+
+code {
+    padding: 0.14em 0.4em;
+    border-radius: 6px;
+    background-color: var(--code-bg);
+    color: var(--code-fg);
+    font-size: 0.875em;
+    overflow-wrap: anywhere;
+}
+
+kbd {
+    padding: 0.18em 0.45em;
+    border-radius: 6px;
+    background-color: var(--cafe);
+    color: var(--blanco);
+    font-size: 0.8em;
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.22);
+}
+
+pre {
+    margin-bottom: 1rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    overflow: auto;
+}
+
+pre code {
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 0.85rem;
+}
+
+hr {
+    border-color: var(--color-border-strong);
+    opacity: 0.55;
+}
+
+/* ---------- Imágenes y medios ---------- */
+img, svg, video, canvas {
+    max-width: 100%;
+}
+
+figure {
+    margin: 0 0 1rem;
+}
+
+/* ---------- Enlace para saltar al contenido ---------- */
+.skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 1200;
+    padding: 0.55rem 0.9rem;
+    border-radius: var(--radius-md);
+    background-color: var(--color-brand);
+    color: var(--color-on-brand);
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-md);
+    transform: translateY(-160%);
+    transition: transform 0.18s ease;
+}
+
+.skip-link:focus {
+    color: var(--color-on-brand);
+    transform: translateY(0);
+}
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
