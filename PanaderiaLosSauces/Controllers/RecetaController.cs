@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using PanaderiaLosSauces.Models;
 using PanaderiaLosSauces.Repositories.Interfaces;
+using PanaderiaLosSauces.ViewModels;
 
 namespace PanaderiaLosSauces.Controllers;
 
@@ -18,28 +19,30 @@ public class RecetaController(
     {
         var recetas = await recetaRepository.GetAllAsync();
         var productos = await productoRepository.GetAllAsync();
-        ViewBag.NombresProducto = productos.ToDictionary(producto => producto.Id, producto => producto.Nombre);
-        return View(recetas);
+        var nombresProducto = productos.ToDictionary(producto => producto.Id, producto => producto.Nombre);
+        return View(recetas.Select(receta => MapearListado(receta, nombresProducto)).ToList());
     }
 
     [HttpGet("crear")]
     public async Task<IActionResult> Create()
     {
-        await CargarProductos();
-        return View(new Receta());
+        var vm = new RecetaViewModel();
+        await CargarProductos(vm);
+        return View(vm);
     }
 
     [HttpPost("crear")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(Receta receta)
+    public async Task<IActionResult> Create(RecetaViewModel vm)
     {
-        await ValidarProducto(receta.ProductoId);
+        await ValidarProducto(vm.ProductoId);
         if (!ModelState.IsValid)
         {
-            await CargarProductos(receta.ProductoId);
-            return View(receta);
+            await CargarProductos(vm);
+            return View(vm);
         }
 
+        var receta = MapearEntidad(vm);
         await recetaRepository.AddAsync(receta);
         await recetaRepository.SaveChangesAsync();
         TempData["MensajeExito"] = "La receta se registró correctamente.";
@@ -52,29 +55,30 @@ public class RecetaController(
         var receta = await recetaRepository.GetByIdAsync(id);
         if (receta is null) return NotFound();
 
-        await CargarProductos(receta.ProductoId);
-        return View(receta);
+        var vm = MapearFormulario(receta);
+        await CargarProductos(vm);
+        return View(vm);
     }
 
     [HttpPost("editar/{id:int}")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, Receta receta)
+    public async Task<IActionResult> Edit(int id, RecetaViewModel vm)
     {
-        if (id != receta.Id) return BadRequest();
+        if (id != vm.Id) return BadRequest();
 
-        await ValidarProducto(receta.ProductoId);
+        await ValidarProducto(vm.ProductoId);
         if (!ModelState.IsValid)
         {
-            await CargarProductos(receta.ProductoId);
-            return View(receta);
+            await CargarProductos(vm);
+            return View(vm);
         }
 
         var recetaExistente = await recetaRepository.GetByIdAsync(id);
         if (recetaExistente is null) return NotFound();
 
-        recetaExistente.ProductoId = receta.ProductoId;
-        recetaExistente.Indicaciones = receta.Indicaciones;
-        recetaExistente.Estado = receta.Estado;
+        recetaExistente.ProductoId = vm.ProductoId;
+        recetaExistente.Indicaciones = vm.Indicaciones.Trim();
+        recetaExistente.Estado = vm.Estado;
         await recetaRepository.SaveChangesAsync();
         TempData["MensajeExito"] = "La receta se actualizó correctamente.";
         return RedirectToAction(nameof(Index));
@@ -106,12 +110,40 @@ public class RecetaController(
     {
         var productos = await productoRepository.GetAllAsync();
         if (!productos.Any(producto => producto.Id == productoId))
-            ModelState.AddModelError(nameof(Receta.ProductoId), "Selecciona un producto válido.");
+            ModelState.AddModelError(nameof(RecetaViewModel.ProductoId), "Selecciona un producto válido.");
     }
 
-    private async Task CargarProductos(int? seleccionado = null)
+    private async Task CargarProductos(RecetaViewModel vm)
     {
         var productos = await productoRepository.GetAllAsync();
-        ViewBag.Productos = new SelectList(productos, nameof(Producto.Id), nameof(Producto.Nombre), seleccionado);
+        vm.Productos = new SelectList(productos, nameof(Producto.Id), nameof(Producto.Nombre), vm.ProductoId);
     }
+
+    private static RecetaViewModel MapearFormulario(Receta receta) => new()
+    {
+        Id = receta.Id,
+        ProductoId = receta.ProductoId,
+        Indicaciones = receta.Indicaciones,
+        Estado = receta.Estado
+    };
+
+    private static RecetaViewModel MapearListado(
+        Receta receta,
+        IReadOnlyDictionary<int, string> nombresProducto) => new()
+    {
+        Id = receta.Id,
+        ProductoId = receta.ProductoId,
+        NombreProducto = nombresProducto.TryGetValue(receta.ProductoId, out var nombre)
+            ? nombre
+            : $"Producto #{receta.ProductoId}",
+        Indicaciones = receta.Indicaciones,
+        Estado = receta.Estado
+    };
+
+    private static Receta MapearEntidad(RecetaViewModel vm) => new()
+    {
+        ProductoId = vm.ProductoId,
+        Indicaciones = vm.Indicaciones.Trim(),
+        Estado = vm.Estado
+    };
 }

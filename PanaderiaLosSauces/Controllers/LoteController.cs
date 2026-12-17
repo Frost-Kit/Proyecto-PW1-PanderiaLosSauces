@@ -15,22 +15,24 @@ public class LoteController(
     [HttpGet("index")]
     public async Task<IActionResult> Index()
     {
-        return View(await loteRepository.GetAllAsync());
+        var lotes = await loteRepository.GetAllAsync();
+        return View(lotes.Select(MapearListado).ToList());
     }
 
     [HttpGet("crear")]
     public IActionResult Create()
     {
-        return View(new Lote());
+        return View(new LoteViewModel());
     }
 
     [HttpPost("crear")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(Lote lote)
+    public async Task<IActionResult> Create(LoteViewModel vm)
     {
-        ValidarLote(lote);
-        if (!ModelState.IsValid) return View(lote);
+        ValidarLote(vm);
+        if (!ModelState.IsValid) return View(vm);
 
+        var lote = MapearEntidad(vm);
         await loteRepository.AddAsync(lote);
         await loteRepository.SaveChangesAsync();
         TempData["MensajeExito"] = $"El lote {lote.CodigoLote} se registró correctamente.";
@@ -41,31 +43,31 @@ public class LoteController(
     public async Task<IActionResult> Edit(int id)
     {
         var lote = await loteRepository.GetByIdAsync(id);
-        return lote is null ? NotFound() : View(lote);
+        return lote is null ? NotFound() : View(MapearFormulario(lote));
     }
 
     [HttpPost("editar/{id:int}")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, Lote lote)
+    public async Task<IActionResult> Edit(int id, LoteViewModel vm)
     {
-        if (id != lote.Id) return BadRequest();
+        if (id != vm.Id) return BadRequest();
 
-        ValidarLote(lote);
-        if (!ModelState.IsValid) return View(lote);
+        ValidarLote(vm);
+        if (!ModelState.IsValid) return View(vm);
 
         var loteExistente = await loteRepository.GetByIdAsync(id);
         if (loteExistente is null) return NotFound();
 
-        loteExistente.CodigoLote = lote.CodigoLote;
-        loteExistente.TipoLote = lote.TipoLote;
-        loteExistente.FechaProduccion = lote.FechaProduccion;
-        loteExistente.FechaVencimiento = lote.FechaVencimiento;
-        loteExistente.CantidadInicial = lote.CantidadInicial;
-        loteExistente.CantidadActual = lote.CantidadActual;
-        loteExistente.CostoUnitario = lote.CostoUnitario;
-        loteExistente.Estado = lote.Estado;
+        loteExistente.CodigoLote = vm.CodigoLote.Trim();
+        loteExistente.TipoLote = vm.TipoLote;
+        loteExistente.FechaProduccion = vm.FechaProduccion!.Value;
+        loteExistente.FechaVencimiento = vm.FechaVencimiento!.Value;
+        loteExistente.CantidadInicial = vm.CantidadInicial;
+        loteExistente.CantidadActual = vm.CantidadActual;
+        loteExistente.CostoUnitario = vm.CostoUnitario;
+        loteExistente.Estado = vm.Estado;
         await loteRepository.SaveChangesAsync();
-        TempData["MensajeExito"] = $"El lote {lote.CodigoLote} se actualizó correctamente.";
+        TempData["MensajeExito"] = $"El lote {vm.CodigoLote.Trim()} se actualizó correctamente.";
         return RedirectToAction(nameof(Index));
     }
 
@@ -91,17 +93,36 @@ public class LoteController(
         return RedirectToAction(nameof(Index));
     }
 
-    private void ValidarLote(Lote lote)
+    private void ValidarLote(LoteViewModel vm)
     {
-        if (lote.FechaProduccion == default)
-            ModelState.AddModelError(nameof(lote.FechaProduccion), "La fecha de producción es obligatoria.");
-
-        if (lote.FechaVencimiento == default)
-            ModelState.AddModelError(nameof(lote.FechaVencimiento), "La fecha de vencimiento es obligatoria.");
-        else if (lote.FechaProduccion != default && lote.FechaVencimiento <= lote.FechaProduccion)
-            ModelState.AddModelError(nameof(lote.FechaVencimiento), "El vencimiento debe ser posterior a la producción.");
-
-        if (lote.TipoLote is not ("Producto" or "Insumo"))
-            ModelState.AddModelError(nameof(lote.TipoLote), "Selecciona un tipo de lote válido.");
+        if (vm.TipoLote is not ("Producto" or "Insumo"))
+            ModelState.AddModelError(nameof(vm.TipoLote), "Selecciona un tipo de lote válido.");
     }
+
+    private static LoteViewModel MapearFormulario(Lote lote) => new()
+    {
+        Id = lote.Id,
+        CodigoLote = lote.CodigoLote,
+        TipoLote = lote.TipoLote,
+        FechaProduccion = lote.FechaProduccion,
+        FechaVencimiento = lote.FechaVencimiento,
+        CantidadInicial = lote.CantidadInicial,
+        CantidadActual = lote.CantidadActual,
+        CostoUnitario = lote.CostoUnitario,
+        Estado = lote.Estado
+    };
+
+    private static LoteViewModel MapearListado(Lote lote) => MapearFormulario(lote);
+
+    private static Lote MapearEntidad(LoteViewModel vm) => new()
+    {
+        CodigoLote = vm.CodigoLote.Trim(),
+        TipoLote = vm.TipoLote,
+        FechaProduccion = vm.FechaProduccion!.Value,
+        FechaVencimiento = vm.FechaVencimiento!.Value,
+        CantidadInicial = vm.CantidadInicial,
+        CantidadActual = vm.CantidadActual,
+        CostoUnitario = vm.CostoUnitario,
+        Estado = vm.Estado
+    };
 }
