@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using PanaderiaLosSauces.Models;
 using PanaderiaLosSauces.Repositories.Interfaces;
@@ -5,8 +7,11 @@ using PanaderiaLosSauces.ViewModels;
 
 namespace PanaderiaLosSauces.Controllers;
 
+[Authorize(Roles = "Administrador,Sistemas")]
 [Route("cargos")]
-public class CargoRolController(ICargoRolRepository cargoRolRepository) : Controller
+public class CargoRolController(
+    ICargoRolRepository cargoRolRepository,
+    RoleManager<IdentityRole<int>> roleManager) : Controller
 {
     [HttpGet("")]
     [HttpGet("index")]
@@ -46,6 +51,15 @@ public class CargoRolController(ICargoRolRepository cargoRolRepository) : Contro
 
         await cargoRolRepository.AddAsync(nuevoCargo);
         await cargoRolRepository.SaveChangesAsync();
+
+        if (nuevoCargo.Estado == 1 && !await roleManager.RoleExistsAsync(nuevoCargo.Nombre))
+        {
+            var roleResult = await roleManager.CreateAsync(new IdentityRole<int> { Name = nuevoCargo.Nombre });
+            if (!roleResult.Succeeded)
+            {
+                TempData["Advertencia"] = "El cargo se guardó, pero no se pudo sincronizar el rol en Identity.";
+            }
+        }
 
         return RedirectToAction(nameof(Index));
     }

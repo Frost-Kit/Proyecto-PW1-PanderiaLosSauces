@@ -1,6 +1,9 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PanaderiaLosSauces.Data;
+using PanaderiaLosSauces.Extensions;
+using PanaderiaLosSauces.Models;
 using PanaderiaLosSauces.Repositories;
 using PanaderiaLosSauces.Repositories.Interfaces;
 using PanaderiaLosSauces.Services;
@@ -10,19 +13,13 @@ namespace PanaderiaLosSauces;
 
 public class Program
 {
-    public static void Main(string[] args)
+    public static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
 
         // Add services to the container.
         builder.Services.AddControllersWithViews();
-
-        builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-            .AddCookie(options =>
-            {
-                options.LoginPath = "/cuentas/login";
-                options.LogoutPath = "/cuentas/logout";
-            });
+        //builder.Services.AddRazorPages();
 
         builder.Services.AddDbContext<PanaderiaLosSaucesDbContext>(options =>
             options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
@@ -43,16 +40,42 @@ public class Program
         builder.Services.AddScoped<ILoteProductoRepository, LoteProductoRepository>();
         builder.Services.AddScoped<IVentaRepository, VentaRepository>();
         builder.Services.AddScoped<IDetalleVentaRepository, DetalleVentaRepository>();
+        builder.Services.AddScoped<ICargoRolRepository, CargoRolRepository>();
+        builder.Services.AddScoped<IClienteRepository, ClienteRepository>();
+        builder.Services.AddScoped<IPersonaRepository, PersonaRepository>();
+        builder.Services.AddScoped<IPersonalRepository, PersonalRepository>();
         
         // Registrar servicios (los de las entidades/Models)
         builder.Services.AddScoped<ICategoriaService, CategoriaService>();
         builder.Services.AddScoped<IInsumoService, InsumoService>();
         builder.Services.AddScoped<IProductoService, ProductoService>();
-        builder.Services.AddScoped<ICargoRolRepository, CargoRolRepository>();
-        builder.Services.AddScoped<IClienteRepository, ClienteRepository>();
-        builder.Services.AddScoped<ICuentaRepository, CuentaRepository>();
-        builder.Services.AddScoped<IPersonaRepository, PersonaRepository>();
-        builder.Services.AddScoped<IPersonalRepository, PersonalRepository>();
+        builder.Services.AddScoped<IGestionCuentaService, GestionCuentaService>();
+        
+        // Identity
+        builder.Services
+            .AddIdentity<UsuarioAplicacion, IdentityRole<int>>(options =>
+            {
+                // ajustar segun sea necesario
+                options.Password.RequiredLength = 6;
+                options.Password.RequireNonAlphanumeric = false;
+                options.Password.RequireUppercase = false;
+
+                options.User.RequireUniqueEmail = true;
+                options.Lockout.MaxFailedAccessAttempts = 5;
+                options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(10);
+            })
+            .AddEntityFrameworkStores<PanaderiaLosSaucesDbContext>()
+            .AddDefaultTokenProviders()
+            .AddClaimsPrincipalFactory<UsuarioClaimsPrincipalFactory>();
+
+        builder.Services.ConfigureApplicationCookie(options =>
+        {
+            options.LoginPath = "/cuentas/login";
+            options.LogoutPath = "/cuentas/logout";
+            options.AccessDeniedPath = "/cuentas/acceso-denegado";
+            options.ExpireTimeSpan = TimeSpan.FromHours(8);
+            options.SlidingExpiration = true;
+        });
 
         var app = builder.Build();
 
@@ -64,6 +87,8 @@ public class Program
         {
             app.UseHsts();
         }
+        
+        await SeedingInicial.SeedIdentityAsync(app.Services);
 
         app.UseHttpsRedirection();
 
@@ -73,7 +98,8 @@ public class Program
         app.UseAuthorization();
 
         app.MapStaticAssets();
-
+        //app.MapRazorPages();
+        
         app.MapControllerRoute(
             name: "default",
             pattern: "{controller=Home}/{action=Index}/{id?}")
@@ -81,4 +107,6 @@ public class Program
 
         app.Run();
     }
+    
+    
 }

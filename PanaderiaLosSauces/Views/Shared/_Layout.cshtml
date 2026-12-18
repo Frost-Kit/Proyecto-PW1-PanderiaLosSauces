@@ -86,153 +86,175 @@
                 </div>
 
                 <nav class="app-nav" aria-label="Secciones del sistema">
-                    <div class="app-nav__group">
-                        <p class="app-nav__heading">General</p>
-                        <ul class="nav flex-column app-nav__list">
-                            <li class="nav-item">
-                                <a class="nav-link app-nav__link @(esInicio ? "active" : null)"
-                                   asp-area="" asp-controller="Home" asp-action="Index"
-                                   aria-current="@(esInicio ? "page" : null)">
-                                    <i class="bi bi-house-door" aria-hidden="true"></i>
-                                    <span>Inicio</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <div class="app-nav__group">
+                            <p class="app-nav__heading">General</p>
+                            <ul class="nav flex-column app-nav__list">
+                                <li class="nav-item">
+                                    <a class="nav-link app-nav__link @(esInicio ? "active" : null)"
+                                       asp-area="" asp-controller="Home" asp-action="Index"
+                                       aria-current="@(esInicio ? "page" : null)">
+                                        <i class="bi bi-house-door" aria-hidden="true"></i>
+                                        <span>Inicio</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
 
-                    <div class="app-nav__group">
-                        <p class="app-nav__heading">Operación</p>
-                        <ul class="nav flex-column app-nav__list">
-                            <li class="nav-item">
-                                <a class="nav-link app-nav__link @(EsControlador("Ventas") ? "active" : null)"
-                                   asp-controller="Ventas" asp-action="Index"
-                                   aria-current="@(EsControlador("Ventas") ? "page" : null)">
-                                    <i class="bi bi-cart3" aria-hidden="true"></i>
-                                    <span>Ventas</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link app-nav__link @(EsControlador("Cliente") ? "active" : null)"
-                                   asp-controller="Cliente" asp-action="Index"
-                                   aria-current="@(EsControlador("Cliente") ? "page" : null)">
-                                    <i class="bi bi-people" aria-hidden="true"></i>
-                                    <span>Clientes</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
+                        @if (User.IsInRole("Administrador") || User.IsInRole("Cajero"))
+                        {
+                            <div class="app-nav__group">
+                                <p class="app-nav__heading">Operación</p>
+                                <ul class="nav flex-column app-nav__list">
+                                    <li class="nav-item">
+                                        <a class="nav-link app-nav__link @(EsControlador("Ventas") ? "active" : null)"
+                                           asp-controller="Ventas" asp-action="Index"
+                                           aria-current="@(EsControlador("Ventas") ? "page" : null)">
+                                            <i class="bi bi-cart3" aria-hidden="true"></i>
+                                            <span>Ventas</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link app-nav__link @(EsControlador("Cliente") ? "active" : null)"
+                                           asp-controller="Cliente" asp-action="Index"
+                                           aria-current="@(EsControlador("Cliente") ? "page" : null)">
+                                            <i class="bi bi-people" aria-hidden="true"></i>
+                                            <span>Clientes</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        }
 
-                    <div class="app-nav__group">
-                        <p class="app-nav__heading">Inventario y producción</p>
-                        <ul class="nav flex-column app-nav__list">
-                            <li class="nav-item">
-                                <a class="nav-link app-nav__link @(EsControlador("Producto") ? "active" : null)"
-                                   asp-controller="Producto" asp-action="Index"
-                                   aria-current="@(EsControlador("Producto") ? "page" : null)">
-                                    <i class="bi bi-box-seam" aria-hidden="true"></i>
-                                    <span>Productos</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link app-nav__link @(EsControlador("Insumo") ? "active" : null)"
-                                   asp-controller="Insumo" asp-action="Index"
-                                   aria-current="@(EsControlador("Insumo") ? "page" : null)">
-                                    <i class="bi bi-basket3" aria-hidden="true"></i>
-                                    <span>Insumos</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link app-nav__link @(EsControlador("Lote") ? "active" : null)"
-                                   asp-controller="Lote" asp-action="Index"
-                                   aria-current="@(EsControlador("Lote") ? "page" : null)">
-                                    <i class="bi bi-boxes" aria-hidden="true"></i>
-                                    <span>Lotes</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link app-nav__link @(EsControlador("Receta") ? "active" : null)"
-                                   asp-controller="Receta" asp-action="Index"
-                                   aria-current="@(EsControlador("Receta") ? "page" : null)">
-                                    <i class="bi bi-journal-text" aria-hidden="true"></i>
-                                    <span>Recetas</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link app-nav__link @(EsControlador("Categoria") ? "active" : null)"
-                                   asp-controller="Categoria" asp-action="Index"
-                                   aria-current="@(EsControlador("Categoria") ? "page" : null)">
-                                    <i class="bi bi-tags" aria-hidden="true"></i>
-                                    <span>Categorías</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
+                        @if (User.IsInRole("Administrador") || User.IsInRole("Panadero"))
+                        {
+                             <div class="app-nav__group">
+                                <p class="app-nav__heading">Inventario y producción</p>
+                                <ul class="nav flex-column app-nav__list">
+                                    <li class="nav-item">
+                                        <a class="nav-link app-nav__link @(EsControlador("Producto") ? "active" : null)"
+                                           asp-controller="Producto" asp-action="Index"
+                                           aria-current="@(EsControlador("Producto") ? "page" : null)">
+                                            <i class="bi bi-box-seam" aria-hidden="true"></i>
+                                            <span>Productos</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link app-nav__link @(EsControlador("Insumo") ? "active" : null)"
+                                           asp-controller="Insumo" asp-action="Index"
+                                           aria-current="@(EsControlador("Insumo") ? "page" : null)">
+                                            <i class="bi bi-basket3" aria-hidden="true"></i>
+                                            <span>Insumos</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link app-nav__link @(EsControlador("Lote") ? "active" : null)"
+                                           asp-controller="Lote" asp-action="Index"
+                                           aria-current="@(EsControlador("Lote") ? "page" : null)">
+                                            <i class="bi bi-boxes" aria-hidden="true"></i>
+                                            <span>Lotes</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link app-nav__link @(EsControlador("Receta") ? "active" : null)"
+                                           asp-controller="Receta" asp-action="Index"
+                                           aria-current="@(EsControlador("Receta") ? "page" : null)">
+                                            <i class="bi bi-journal-text" aria-hidden="true"></i>
+                                            <span>Recetas</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link app-nav__link @(EsControlador("Categoria") ? "active" : null)"
+                                           asp-controller="Categoria" asp-action="Index"
+                                           aria-current="@(EsControlador("Categoria") ? "page" : null)">
+                                            <i class="bi bi-tags" aria-hidden="true"></i>
+                                            <span>Categorías</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        }
 
-                    <div class="app-nav__group">
-                        <p class="app-nav__heading">Compras</p>
-                        <ul class="nav flex-column app-nav__list">
-                            <li class="nav-item">
-                                <a class="nav-link app-nav__link @(EsControlador("Compra") ? "active" : null)"
-                                   asp-controller="Compra" asp-action="Index"
-                                   aria-current="@(EsControlador("Compra") ? "page" : null)">
-                                    <i class="bi bi-bag-check" aria-hidden="true"></i>
-                                    <span>Compras</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link app-nav__link @(EsControlador("Proveedores") ? "active" : null)"
-                                   asp-controller="Proveedores" asp-action="Index"
-                                   aria-current="@(EsControlador("Proveedores") ? "page" : null)">
-                                    <i class="bi bi-truck" aria-hidden="true"></i>
-                                    <span>Proveedores</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
+                        @if (User.IsInRole("Administrador") || User.IsInRole("Sistemas"))
+                        {
+                            <div class="app-nav__group">
+                                <p class="app-nav__heading">Compras</p>
+                                <ul class="nav flex-column app-nav__list">
+                                    <li class="nav-item">
+                                        <a class="nav-link app-nav__link @(EsControlador("Compra") ? "active" : null)"
+                                           asp-controller="Compra" asp-action="Index"
+                                           aria-current="@(EsControlador("Compra") ? "page" : null)">
+                                            <i class="bi bi-bag-check" aria-hidden="true"></i>
+                                            <span>Compras</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link app-nav__link @(EsControlador("Proveedores") ? "active" : null)"
+                                           asp-controller="Proveedores" asp-action="Index"
+                                           aria-current="@(EsControlador("Proveedores") ? "page" : null)">
+                                            <i class="bi bi-truck" aria-hidden="true"></i>
+                                            <span>Proveedores</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        }
 
-                    <div class="app-nav__group">
-                        <p class="app-nav__heading">Personas</p>
-                        <ul class="nav flex-column app-nav__list">
-                            <li class="nav-item">
-                                <a class="nav-link app-nav__link @(EsControlador("Personal") ? "active" : null)"
-                                   asp-controller="Personal" asp-action="Index"
-                                   aria-current="@(EsControlador("Personal") ? "page" : null)">
-                                    <i class="bi bi-person-badge" aria-hidden="true"></i>
-                                    <span>Personal</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link app-nav__link @(EsControlador("Persona") ? "active" : null)"
-                                   asp-controller="Persona" asp-action="Index"
-                                   aria-current="@(EsControlador("Persona") ? "page" : null)">
-                                    <i class="bi bi-person-vcard" aria-hidden="true"></i>
-                                    <span>Personas</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link app-nav__link @(EsControlador("CargoRol") ? "active" : null)"
-                                   asp-controller="CargoRol" asp-action="Index"
-                                   aria-current="@(EsControlador("CargoRol") ? "page" : null)">
-                                    <i class="bi bi-briefcase" aria-hidden="true"></i>
-                                    <span>Cargos y roles</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
+                        @if (User.IsInRole("Administrador") || User.IsInRole("RRHH"))
+                        {
+                            <div class="app-nav__group">
+                                <p class="app-nav__heading">Personas</p>
+                                <ul class="nav flex-column app-nav__list">
+                                    <li class="nav-item">
+                                        <a class="nav-link app-nav__link @(EsControlador("Personal") ? "active" : null)"
+                                           asp-controller="Personal" asp-action="Index"
+                                           aria-current="@(EsControlador("Personal") ? "page" : null)">
+                                            <i class="bi bi-person-badge" aria-hidden="true"></i>
+                                            <span>Personal</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link app-nav__link @(EsControlador("Persona") ? "active" : null)"
+                                           asp-controller="Persona" asp-action="Index"
+                                           aria-current="@(EsControlador("Persona") ? "page" : null)">
+                                            <i class="bi bi-person-vcard" aria-hidden="true"></i>
+                                            <span>Personas</span>
+                                        </a>
+                                    </li>
+                                    @if (User.IsInRole("Administrador"))
+                                    {
+                                        <li class="nav-item">
+                                            <a class="nav-link app-nav__link @(EsControlador("CargoRol") ? "active" : null)"
+                                               asp-controller="CargoRol" asp-action="Index"
+                                               aria-current="@(EsControlador("CargoRol") ? "page" : null)">
+                                                <i class="bi bi-briefcase" aria-hidden="true"></i>
+                                                <span>Cargos y roles</span>
+                                            </a>
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+                        }
 
-                    <div class="app-nav__group">
-                        <p class="app-nav__heading">Administración</p>
-                        <ul class="nav flex-column app-nav__list">
-                            <li class="nav-item">
-                                <a class="nav-link app-nav__link @(EsControlador("Cuenta") && !string.Equals(accionActual, "Login", StringComparison.OrdinalIgnoreCase) ? "active" : null)"
-                                   asp-controller="Cuenta" asp-action="Index"
-                                   aria-current="@(EsControlador("Cuenta") && !string.Equals(accionActual, "Login", StringComparison.OrdinalIgnoreCase) ? "page" : null)">
-                                    <i class="bi bi-person-lock" aria-hidden="true"></i>
-                                    <span>Cuentas</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
+                        @if (User.IsInRole("Administrador") || User.IsInRole("Sistemas"))
+                        {
+                            <div class="app-nav__group">
+                                <p class="app-nav__heading">Administración</p>
+                                <ul class="nav flex-column app-nav__list">
+                                    <li class="nav-item">
+                                        <a class="nav-link app-nav__link @(EsControlador("Cuenta") && !string.Equals(accionActual, "Login", StringComparison.OrdinalIgnoreCase) ? "active" : null)"
+                                           asp-controller="Cuenta" asp-action="Index"
+                                           aria-current="@(EsControlador("Cuenta") && !string.Equals(accionActual, "Login", StringComparison.OrdinalIgnoreCase) ? "page" : null)">
+                                            <i class="bi bi-person-lock" aria-hidden="true"></i>
+                                            <span>Cuentas</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        }
+                    }
+                    
                 </nav>
             </div>
         </aside>

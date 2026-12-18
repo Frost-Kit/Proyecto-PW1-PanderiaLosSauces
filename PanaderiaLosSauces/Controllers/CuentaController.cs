@@ -1,148 +1,97 @@
-using System.Security.Claims;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using PanaderiaLosSauces.Models;
-using PanaderiaLosSauces.Repositories.Interfaces;
+using PanaderiaLosSauces.Services.Interfaces;
 using PanaderiaLosSauces.ViewModels;
 
 namespace PanaderiaLosSauces.Controllers;
 
+// Denegar por defecto: solo Administrador/Sistemas, salvo lo marcado con [AllowAnonymous].
+[Authorize(Roles = "Administrador,Sistemas")]
 [Route("cuentas")]
 public class CuentaController(
-    ICuentaRepository cuentaRepository,
-    IPersonaRepository personaRepository,
-    ICargoRolRepository cargoRolRepository) : Controller
+    IGestionCuentaService cuentas,
+    SignInManager<UsuarioAplicacion> signInManager) : Controller
 {
     [HttpGet("")]
     [HttpGet("index")]
-    public async Task<IActionResult> Index()
-    {
-        var cuentas = await cuentaRepository.GetTodasConPersonaAsync();
-        return View(cuentas);
-    }
+    public async Task<IActionResult> Index() => View(await cuentas.ListarAsync());
 
     [HttpGet("crear")]
     public async Task<IActionResult> Create()
     {
-        return View(new CuentaViewModel
-        {
-            Personas = await ObtenerPersonasSelectListAsync()
-        });
+        var model = new CuentaViewModel();
+        await cuentas.CargarListasAsync(model);
+        return View(model);
     }
 
     [HttpPost("crear")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(CuentaViewModel model)
     {
-        var usuario = model.Usuario.Trim();
-        if (await cuentaRepository.ExisteUsuarioAsync(usuario))
+        if (ModelState.IsValid)
         {
-            ModelState.AddModelError(nameof(model.Usuario), "Ya existe una cuenta con ese usuario.");
+            var resultado = await cuentas.CrearCuentaAsync(model);
+            if (resultado.Exito) return RedirectToAction(nameof(Index));
+
+            AgregarErrores(resultado);
         }
 
-        if (await personaRepository.GetByIdAsync(model.PersonaId) is null)
-        {
-            ModelState.AddModelError(nameof(model.PersonaId), "La persona seleccionada no existe.");
-        }
-
-        if (!ModelState.IsValid)
-        {
-            model.Personas = await ObtenerPersonasSelectListAsync();
-            return View(model);
-        }
-
-        var nuevaCuenta = new Cuenta
-        {
-            PersonaId = model.PersonaId,
-            Usuario = usuario,
-            Email = model.Email.Trim(),
-            PasswordHash = Cuenta.HashearClave(model.Clave),
-            Estado = model.Estado
-        };
-
-        await cuentaRepository.AddAsync(nuevaCuenta);
-        await cuentaRepository.SaveChangesAsync();
-
-        return RedirectToAction(nameof(Index));
+        await cuentas.CargarListasAsync(model);
+        return View(model);
     }
 
+    [AllowAnonymous]
     [HttpGet("login")]
-    public IActionResult Login()
+    public IActionResult Login(string? returnUrl = null)
     {
         if (User.Identity?.IsAuthenticated == true)
-        {
             return RedirectToAction("Index", "Home");
-        }
 
-        return View(new LoginViewModel());
+        return View(new LoginViewModel { ReturnUrl = returnUrl });
     }
 
+    [AllowAnonymous]
     [HttpPost("login")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Login(LoginViewModel model)
     {
-        if (!ModelState.IsValid)
+        if (!ModelState.IsValid) return View(model);
+
+        var resultado = await cuentas.IniciarSesionAsync(model);
+        if (!resultado.Exito)
         {
+            ModelState.AddModelError(string.Empty, resultado.Mensaje);
             return View(model);
         }
 
-        var cuenta = await cuentaRepository.GetPorUsuarioAsync(model.Usuario.Trim());
-        if (cuenta is null || !cuenta.VerificarAcceso(model.Clave))
-        {
-            ModelState.AddModelError(string.Empty, "Usuario o contraseña incorrectos.");
-            return View(model);
-        }
-
-        var nombreCompleto = cuenta.Persona is not null
-            ? $"{cuenta.Persona.Nombre} {cuenta.Persona.ApellidoPat}".Trim()
-            : cuenta.Usuario;
-
-        var rol = "Usuario";
-        if (cuenta.Persona is Personal personal)
-        {
-            var cargo = await cargoRolRepository.GetByIdAsync(personal.CargoRolId);
-            rol = cargo?.Nombre ?? "Personal";
-        }
-
-        var claims = new List<Claim>
-        {
-            new(ClaimTypes.NameIdentifier, cuenta.Id.ToString()),
-            new(ClaimTypes.Name, cuenta.Usuario),
-            new(ClaimTypes.Email, cuenta.Email),
-            new(ClaimTypes.Role, rol),
-            new("NombreCompleto", nombreCompleto)
-        };
-
-        var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-        await HttpContext.SignInAsync(
-            CookieAuthenticationDefaults.AuthenticationScheme,
-            new ClaimsPrincipal(identity),
-            new AuthenticationProperties { IsPersistent = model.Recordarme });
-
-        return RedirectToAction("Index", "Home");
+        return Url.IsLocalUrl(model.ReturnUrl)
+            ? LocalRedirect(model.ReturnUrl!)
+            : RedirectToAction("Index", "Home");
     }
 
+    // AllowAnonymous a propósito: un [Authorize] a nivel de acción se SUMA al de la clase
+    // (exigiría también el rol). Cerrar sesión sin estar autenticado es inofensivo.
+    [AllowAnonymous]
     [HttpPost("logout")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Logout()
     {
-        await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+        await signInManager.SignOutAsync();
         return RedirectToAction("Index", "Home");
     }
 
-    private async Task<IEnumerable<SelectListItem>> ObtenerPersonasSelectListAsync()
-    {
-        var personas = await personaRepository.GetTodasConCuentasAsync();
+    [AllowAnonymous]
+    [HttpGet("acceso-denegado")]
+    public IActionResult AccessDenied() => View();
 
-        return
-        [
-            .. personas.Select(p => new SelectListItem
-            {
-                Value = p.Id.ToString(),
-                Text = p.FormatearIdentidad()
-            })
-        ];
+    private void AgregarErrores(OperacionViewModel resultado)
+    {
+        foreach (var (campo, error) in resultado.ErroresCampo)
+            ModelState.AddModelError(campo, error);
+
+        if (resultado.ErroresCampo.Count == 0 && resultado.Mensaje.Length > 0)
+            ModelState.AddModelError(string.Empty, resultado.Mensaje);
     }
 }

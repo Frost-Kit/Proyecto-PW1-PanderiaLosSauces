@@ -1,15 +1,16 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using PanaderiaLosSauces.Models;
 
 namespace PanaderiaLosSauces.Data;
 
-public class PanaderiaLosSaucesDbContext(DbContextOptions<PanaderiaLosSaucesDbContext> options) : DbContext(options)
+public class PanaderiaLosSaucesDbContext(DbContextOptions<PanaderiaLosSaucesDbContext> options) : IdentityDbContext<UsuarioAplicacion, IdentityRole<int>, int>(options)
 {
     // DbSets
     public DbSet<CargoRol> CargoRoles { get; set; }
     public DbSet<Categoria> Categorias { get; set; }
     public DbSet<Cliente> Clientes { get; set; }
-    public DbSet<Cuenta> Cuentas { get; set; }
     public DbSet<DetalleReceta> DetallesReceta { get; set; }
     public DbSet<DetalleVenta> DetallesVenta { get; set; }
     public DbSet<Insumo> Insumos { get; set; }
@@ -85,7 +86,15 @@ public class PanaderiaLosSaucesDbContext(DbContextOptions<PanaderiaLosSaucesDbCo
                 },
                 new CargoRol
                 {
-                    Id = 3, Nombre = "Cajero", Descripcion = "Atención al cliente y registro de ventas", Estado = 1
+                    Id = 3, Nombre = "Sistemas", Descripcion = "lo que hace sistemas", Estado = 1
+                },
+                new CargoRol
+                {
+                    Id = 4, Nombre = "RRHH", Descripcion = "Los panas de recursos humanos", Estado = 1
+                },
+                new CargoRol
+                {
+                    Id = 5, Nombre = "Cajero", Descripcion = "Atención al cliente y registro de ventas", Estado = 1
                 }
             );
         });
@@ -123,6 +132,18 @@ public class PanaderiaLosSaucesDbContext(DbContextOptions<PanaderiaLosSaucesDbCo
                 Id = 3, Nombre = "Jael", ApellidoPat = "Pérez", ApellidoMat = "Gaite",
                 DocumentoIdentidad = "71001003", Telefono = "72900003", Direccion = "Calle Sucre #303",
                 Estado = 1, CargoRolId = 3, Turno = "Tarde", FechaInicio = new DateOnly(2025, 6, 15), FechaFin = null
+            },
+            new Personal
+            {
+                Id = 4, Nombre = "Emily", ApellidoPat = "Condori", ApellidoMat = "Aguilar",
+                DocumentoIdentidad = "71001013", Telefono = "72912383", Direccion = "Calle 6 de agosto #313",
+                Estado = 1, CargoRolId = 4, Turno = "Tarde", FechaInicio = new DateOnly(2025, 7, 23), FechaFin = null
+            },
+            new Personal
+            {
+                Id = 5, Nombre = "Jonathan", ApellidoPat = "De La Riva", ApellidoMat = "Mier",
+                DocumentoIdentidad = "71001014", Telefono = "729123153", Direccion = "Calle 'Por alla' #23",
+                Estado = 1, CargoRolId = 5, Turno = "Tarde", FechaInicio = new DateOnly(2025, 8, 5), FechaFin = null
             }
         );
 
@@ -130,75 +151,67 @@ public class PanaderiaLosSaucesDbContext(DbContextOptions<PanaderiaLosSaucesDbCo
         modelBuilder.Entity<Cliente>().HasData(
             new Cliente
             {
-                Id = 4, Nombre = "Lucía", ApellidoPat = "Fernández", ApellidoMat = "Díaz",
+                Id = 6, Nombre = "Lucía", ApellidoPat = "Fernández", ApellidoMat = "Díaz",
                 DocumentoIdentidad = "82002001", Telefono = "72900004", Direccion = "Barrio Senac #15",
                 Estado = 1, NotasPedido = "Prefiere pan integral sin semillas", PuntosFidelidad = 120
             },
             new Cliente
             {
-                Id = 5, Nombre = "Jorge", ApellidoPat = "Castillo", ApellidoMat = "Sosa",
+                Id = 7, Nombre = "Jorge", ApellidoPat = "Castillo", ApellidoMat = "Sosa",
                 DocumentoIdentidad = "82002002", Telefono = "72900005", Direccion = "Barrio San Roque #42",
                 Estado = 1, NotasPedido = "Compra al por mayor los fines de semana", PuntosFidelidad = 250
             },
             new Cliente
             {
-                Id = 6, Nombre = "Elena", ApellidoPat = "Morales", ApellidoMat = "Paz",
+                Id = 8, Nombre = "Elena", ApellidoPat = "Morales", ApellidoMat = "Paz",
                 DocumentoIdentidad = "82002003", Telefono = "72900006", Direccion = "Av. Integración #78",
                 Estado = 1, NotasPedido = "Factura a nombre de Café Central", PuntosFidelidad = 85
             }
         );
-
-        // 6. Cuentas (Solo PersonaId = 1 es Administrador)
-        // PasswordHash = SHA-256 de la clave: admin / admin123, pvargas / panadero123, cflores / cajero123
-        modelBuilder.Entity<Cuenta>().HasData(
-            new Cuenta { Id = 1, PersonaId = 1, Usuario = "admin", Email = "admin@lossauces.com", PasswordHash = "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9", Estado = 1 },
-            new Cuenta { Id = 2, PersonaId = 2, Usuario = "pvargas", Email = "pablo@lossauces.com", PasswordHash = "14ce7ffc6dd4084768104eea507d37b3f99601b0cbe6a55517f799208fe87c4f", Estado = 1 },
-            new Cuenta { Id = 3, PersonaId = 3, Usuario = "cflores", Email = "cristhian@lossauces.com", PasswordHash = "1ed4353e845e2e537e017c0fac3a0d402d231809b7989e90da15191c1148a93f", Estado = 1 }
-        );
-
-        // 7. Insumos
+        
+        // 6. Insumos
         modelBuilder.Entity<Insumo>().HasData(
             new Insumo { Id = 1, Nombre = "Harina de Trigo 000", UnidadMedida = "kg", StockActual = 150, Estado = 1, CategoriaId = 3 },
             new Insumo { Id = 2, Nombre = "Mantequilla sin sal", UnidadMedida = "kg", StockActual = 40, Estado = 1, CategoriaId = 3 },
             new Insumo { Id = 3, Nombre = "Azúcar Blanca", UnidadMedida = "kg", StockActual = 80, Estado = 1, CategoriaId = 3 }
         );
 
-        // 8. Productos
+        // 7. Productos
         modelBuilder.Entity<Producto>().HasData(
             new Producto { Id = 1, Nombre = "Pan Marraqueta", Descripcion = "Pan crujiente tradicional", PrecioVenta = 1.00m, StockActual = 100, Estado = 1, CategoriaId = 1 },
             new Producto { Id = 2, Nombre = "Pan Integral", Descripcion = "Pan saludable de harina integral", PrecioVenta = 2.50m, StockActual = 50, Estado = 1, CategoriaId = 1 },
             new Producto { Id = 3, Nombre = "Empanada de Queso", Descripcion = "Empanada horneada rellena de queso", PrecioVenta = 5.00m, StockActual = 40, Estado = 1, CategoriaId = 2 }
         );
 
-        // 9. Recetas
+        // 8. Recetas
         modelBuilder.Entity<Receta>().HasData(
             new Receta { Id = 1, ProductoId = 1, Indicaciones = "Amasar 15 min, fermentar 2h y hornear a 200C", Estado = 1 },
             new Receta { Id = 2, ProductoId = 2, Indicaciones = "Mezclar secos, reposar 1h y hornear a 190C", Estado = 1 },
             new Receta { Id = 3, ProductoId = 3, Indicaciones = "Estirar masa, rellenar con queso y hornear 20 min", Estado = 1 }
         );
 
-        // 10. DetallesReceta
+        // 9. DetallesReceta
         modelBuilder.Entity<DetalleReceta>().HasData(
             new DetalleReceta { Id = 1, RecetaId = 1, InsumoId = 1, CantidadRequerida = 0.50m },
             new DetalleReceta { Id = 2, RecetaId = 2, InsumoId = 1, CantidadRequerida = 0.60m },
             new DetalleReceta { Id = 3, RecetaId = 3, InsumoId = 2, CantidadRequerida = 0.15m }
         );
 
-        // 11. Compras
+        // 10. Compras
         modelBuilder.Entity<Compra>().HasData(
             new Compra { Id = 1, FechaCompra = new DateTime(2026, 12, 1, 10, 0, 0, DateTimeKind.Utc), Total = 450.00m, ProveedorId = 1, PersonalId = 1, UsuarioId = "admin", Estado = 1 },
             new Compra { Id = 2, FechaCompra = new DateTime(2026, 12, 2, 11, 30, 0, DateTimeKind.Utc), Total = 320.00m, ProveedorId = 2, PersonalId = 1, UsuarioId = "admin", Estado = 1 },
-            new Compra { Id = 3, FechaCompra = new DateTime(2026, 12, 3, 9, 15, 0, DateTimeKind.Utc), Total = 280.00m, ProveedorId = 3, PersonalId = 2, UsuarioId = "mvargas", Estado = 1 }
+            new Compra { Id = 3, FechaCompra = new DateTime(2026, 12, 3, 9, 15, 0, DateTimeKind.Utc), Total = 280.00m, ProveedorId = 3, PersonalId = 1, UsuarioId = "admin", Estado = 1 }
         );
 
-        // 12. DetallesCompra
+        // 11. DetallesCompra
         modelBuilder.Entity<DetalleCompra>().HasData(
             new DetalleCompra { Id = 1, CompraId = 1, InsumoId = 1, Cantidad = 50.00m, CostoUnitario = 9.00m },
             new DetalleCompra { Id = 2, CompraId = 2, InsumoId = 2, Cantidad = 10.00m, CostoUnitario = 32.00m },
             new DetalleCompra { Id = 3, CompraId = 3, InsumoId = 3, Cantidad = 40.00m, CostoUnitario = 7.00m }
         );
 
-        // 13. Lotes
+        // 12. Lotes
         modelBuilder.Entity<Lote>().HasData(
             new Lote
             {
@@ -223,28 +236,28 @@ public class PanaderiaLosSaucesDbContext(DbContextOptions<PanaderiaLosSaucesDbCo
             }
         );
 
-        // 14. LotesInsumo
+        // 13. LotesInsumo
         modelBuilder.Entity<LoteInsumo>().HasData(
             new LoteInsumo { Id = 1, InsumoId = 1, DetalleCompraId = 1 },
             new LoteInsumo { Id = 2, InsumoId = 2, DetalleCompraId = 2 },
             new LoteInsumo { Id = 3, InsumoId = 3, DetalleCompraId = 3 }
         );
 
-        // 15. LotesProducto
+        // 14. LotesProducto
         modelBuilder.Entity<LoteProducto>().HasData(
             new LoteProducto { Id = 1, ProductoId = 1 },
             new LoteProducto { Id = 2, ProductoId = 2 },
             new LoteProducto { Id = 3, ProductoId = 3 }
         );
 
-        // 16. Ventas
+        // 15. Ventas
         modelBuilder.Entity<Venta>().HasData(
-            new Venta { Id = 1, FechaVenta = new DateTime(2026, 12, 8, 14, 0, 0, DateTimeKind.Utc), Total = 10.00m, ClienteId = 4, PersonalId = 3, UsuarioId = "smendez", Estado = 1 },
-            new Venta { Id = 2, FechaVenta = new DateTime(2026, 12, 8, 15, 30, 0, DateTimeKind.Utc), Total = 25.00m, ClienteId = 5, PersonalId = 3, UsuarioId = "smendez", Estado = 1 },
-            new Venta { Id = 3, FechaVenta = new DateTime(2026, 12, 8, 16, 45, 0, DateTimeKind.Utc), Total = 15.00m, ClienteId = 6, PersonalId = 1, UsuarioId = "admin", Estado = 1 }
+            new Venta { Id = 1, FechaVenta = new DateTime(2026, 12, 8, 14, 0, 0, DateTimeKind.Utc), Total = 10.00m, ClienteId = 6, PersonalId = 1, UsuarioId = "admin", Estado = 1 },
+            new Venta { Id = 2, FechaVenta = new DateTime(2026, 12, 8, 15, 30, 0, DateTimeKind.Utc), Total = 25.00m, ClienteId = 7, PersonalId = 1, UsuarioId = "admin", Estado = 1 },
+            new Venta { Id = 3, FechaVenta = new DateTime(2026, 12, 8, 16, 45, 0, DateTimeKind.Utc), Total = 15.00m, ClienteId = 8, PersonalId = 1, UsuarioId = "admin", Estado = 1 }
         );
 
-        // 17. DetallesVenta
+        // 16. DetallesVenta
         modelBuilder.Entity<DetalleVenta>().HasData(
             new DetalleVenta { Id = 1, VentaId = 1, ProductoId = 1, LoteProductoId = 1, Cantidad = 10, PrecioUnitario = 1.00m, Subtotal = 10.00m },
             new DetalleVenta { Id = 2, VentaId = 2, ProductoId = 2, LoteProductoId = 2, Cantidad = 10, PrecioUnitario = 2.50m, Subtotal = 25.00m },

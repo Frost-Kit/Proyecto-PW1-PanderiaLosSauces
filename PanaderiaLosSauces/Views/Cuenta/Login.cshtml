@@ -14,7 +14,8 @@
                     </h4>
                 </div>
                 <div class="card-body">
-                    <form asp-action="Login" method="post">
+                    <form asp-controller="Cuenta" asp-action="Login" method="post">
+                        <input type="hidden" asp-for="ReturnUrl" />
                         <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 
                         <div class="mb-3">
@@ -41,11 +42,13 @@
 
                     <div class="alert alert-info mt-4 mb-0" role="alert">
                         <div class="fw-bold mb-1">
-                            <i class="bi bi-info-circle me-1"></i>Cuentas de prueba
+                            <i class="bi bi-info-circle me-1"></i>Cuentas de prueba (ocultar esto en produccion!)
                         </div>
-                        <div><code>admin</code> / <code>admin123</code> (Administrador)</div>
-                        <div><code>pvargas</code> / <code>panadero123</code> (Panadero)</div>
-                        <div><code>cflores</code> / <code>cajero123</code> (Cajero)</div>
+                        <div><code>admin</code> / <code>Admin123!</code> (Administrador)</div>
+                        <div><code>cflores</code> / <code>Panadero123!</code> (Panadero)</div>
+                        <div><code>jgaite</code> / <code>Sistemas123!</code> (Sistemas)</div>
+                        <div><code>econdori</code> / <code>Rrhh123!</code> (RRHH)</div>
+                        <div><code>jdelariva</code> / <code>Cajero123!</code> (Cajero)</div>
                     </div>
                 </div>
             </div>

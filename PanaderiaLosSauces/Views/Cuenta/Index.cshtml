@@ -1,4 +1,4 @@
-@model IEnumerable<PanaderiaLosSauces.Models.Cuenta>
+@model IEnumerable<PanaderiaLosSauces.ViewModels.CuentaListadoViewModel>
 
 @{
     ViewData["Title"] = "Cuentas";
@@ -30,6 +30,7 @@
                         <th>Usuario</th>
                         <th>Email</th>
                         <th>Persona</th>
+                        <th>Roles</th>
                         <th>Estado</th>
                     </tr>
                 </thead>
@@ -40,18 +41,19 @@
                             <td>@item.Id</td>
                             <td>@item.Usuario</td>
                             <td>@item.Email</td>
-                            <td>@(item.Persona is not null ? $"{item.Persona.Nombre} {item.Persona.ApellidoPat}".Trim() : "-")</td>
+                            <td>@item.PersonaNombre</td>
+                            <td>@item.Roles</td>
                             <td>
                                 @switch (item.Estado)
                                 {
                                     case 1:
-                                        <span class="badge bg-success">Activo</span>
+                                        <span class="badge bg-success">@item.EstadoTexto</span>
                                         break;
                                     case 2:
-                                        <span class="badge bg-secondary">Inactivo</span>
+                                        <span class="badge bg-secondary">@item.EstadoTexto</span>
                                         break;
                                     default:
-                                        <span class="badge bg-info text-dark">Estado @item.Estado</span>
+                                        <span class="badge bg-info text-dark">@item.EstadoTexto</span>
                                         break;
                                 }
                             </td>
