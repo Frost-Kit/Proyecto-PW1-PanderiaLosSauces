@@ -5,11 +5,8 @@ namespace PanaderiaLosSauces.ViewModels;
 
 public class CuentaViewModel
 {
-    public int Id { get; set; }
-
-    [Required(ErrorMessage = "Debes seleccionar una persona.")]
     [Range(1, int.MaxValue, ErrorMessage = "Debes seleccionar una persona válida.")]
-    public int PersonaId { get; set; }
+    public int? PersonaId { get; set; }
 
     [Required(ErrorMessage = "El usuario es obligatorio.")]
     [StringLength(50, ErrorMessage = "El usuario no puede superar los 50 caracteres.")]
@@ -29,5 +26,11 @@ public class CuentaViewModel
     [Range(1, 5, ErrorMessage = "El estado debe estar entre 1 y 5.")]
     public byte Estado { get; set; } = 1;
 
-    public IEnumerable<SelectListItem> Personas { get; set; } = Enumerable.Empty<SelectListItem>();
+    [Required(ErrorMessage = "Debes seleccionar un rol.")]
+    [StringLength(80, ErrorMessage = "El rol no puede superar los 80 caracteres.")]
+    public string Rol { get; set; } = string.Empty;
+
+    public IEnumerable<SelectListItem> Personas { get; set; } = [];
+
+    public IEnumerable<SelectListItem> Roles { get; set; } = [];
 }

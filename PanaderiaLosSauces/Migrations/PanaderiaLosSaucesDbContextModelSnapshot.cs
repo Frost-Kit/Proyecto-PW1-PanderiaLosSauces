@@ -17,10 +17,142 @@ namespace PanaderiaLosSauces.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole<int>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<string>("NormalizedName")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedName")
+                        .IsUnique()
+                        .HasDatabaseName("RoleNameIndex");
+
+                    b.ToTable("AspNetRoles", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("text");
+
+                    b.Property<int>("RoleId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("AspNetRoleClaims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<int>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("text");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserClaims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<int>", b =>
+                {
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ProviderKey")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ProviderDisplayName")
+                        .HasColumnType("text");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("LoginProvider", "ProviderKey");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserLogins", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<int>", b =>
+                {
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("RoleId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("UserId", "RoleId");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("AspNetUserRoles", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<int>", b =>
+                {
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Value")
+                        .HasColumnType("text");
+
+                    b.HasKey("UserId", "LoginProvider", "Name");
+
+                    b.ToTable("AspNetUserTokens", (string)null);
+                });
 
             modelBuilder.Entity("PanaderiaLosSauces.Models.CargoRol", b =>
                 {
@@ -45,6 +177,10 @@ namespace PanaderiaLosSauces.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Nombre")
+                        .IsUnique()
+                        .HasDatabaseName("ix_cargoRol_nombre_Unique");
+
                     b.ToTable("CargoRoles");
 
                     b.HasData(
@@ -65,6 +201,20 @@ namespace PanaderiaLosSauces.Migrations
                         new
                         {
                             Id = 3,
+                            Descripcion = "lo que hace sistemas",
+                            Estado = (byte)1,
+                            Nombre = "Sistemas"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Descripcion = "Los panas de recursos humanos",
+                            Estado = (byte)1,
+                            Nombre = "RRHH"
+                        },
+                        new
+                        {
+                            Id = 5,
                             Descripcion = "Atención al cliente y registro de ventas",
                             Estado = (byte)1,
                             Nombre = "Cajero"
@@ -181,74 +331,10 @@ namespace PanaderiaLosSauces.Migrations
                             Id = 3,
                             Estado = (byte)1,
                             FechaCompra = new DateTime(2026, 12, 3, 9, 15, 0, 0, DateTimeKind.Utc),
-                            PersonalId = 2,
+                            PersonalId = 1,
                             ProveedorId = 3,
                             Total = 280.00m,
-                            UsuarioId = "mvargas"
-                        });
-                });
-
-            modelBuilder.Entity("PanaderiaLosSauces.Models.Cuenta", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasMaxLength(80)
-                        .HasColumnType("character varying(80)");
-
-                    b.Property<byte>("Estado")
-                        .HasColumnType("smallint");
-
-                    b.Property<string>("PasswordHash")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<int>("PersonaId")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("Usuario")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("PersonaId");
-
-                    b.ToTable("Cuentas");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Email = "admin@lossauces.com",
-                            Estado = (byte)1,
-                            PasswordHash = "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
-                            PersonaId = 1,
-                            Usuario = "admin"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Email = "pablo@lossauces.com",
-                            Estado = (byte)1,
-                            PasswordHash = "14ce7ffc6dd4084768104eea507d37b3f99601b0cbe6a55517f799208fe87c4f",
-                            PersonaId = 2,
-                            Usuario = "pvargas"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Email = "cristhian@lossauces.com",
-                            Estado = (byte)1,
-                            PasswordHash = "1ed4353e845e2e537e017c0fac3a0d402d231809b7989e90da15191c1148a93f",
-                            PersonaId = 3,
-                            Usuario = "cflores"
+                            UsuarioId = "admin"
                         });
                 });
 
@@ -442,7 +528,8 @@ namespace PanaderiaLosSauces.Migrations
 
                     b.Property<string>("Nombre")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
 
                     b.Property<int>("StockActual")
                         .HasColumnType("integer");
@@ -878,6 +965,81 @@ namespace PanaderiaLosSauces.Migrations
                         });
                 });
 
+            modelBuilder.Entity("PanaderiaLosSauces.Models.UsuarioAplicacion", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AccessFailedCount")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<bool>("EmailConfirmed")
+                        .HasColumnType("boolean");
+
+                    b.Property<byte>("Estado")
+                        .HasColumnType("smallint");
+
+                    b.Property<bool>("LockoutEnabled")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTimeOffset?>("LockoutEnd")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("NormalizedEmail")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<string>("NormalizedUserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<string>("PasswordHash")
+                        .HasColumnType("text");
+
+                    b.Property<int?>("PersonaId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("PhoneNumberConfirmed")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("SecurityStamp")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("TwoFactorEnabled")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("UserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedEmail")
+                        .HasDatabaseName("EmailIndex");
+
+                    b.HasIndex("NormalizedUserName")
+                        .IsUnique()
+                        .HasDatabaseName("UserNameIndex");
+
+                    b.HasIndex("PersonaId");
+
+                    b.ToTable("AspNetUsers", (string)null);
+                });
+
             modelBuilder.Entity("PanaderiaLosSauces.Models.Venta", b =>
                 {
                     b.Property<int>("Id")
@@ -918,27 +1080,27 @@ namespace PanaderiaLosSauces.Migrations
                         new
                         {
                             Id = 1,
-                            ClienteId = 4,
+                            ClienteId = 6,
                             Estado = (byte)1,
                             FechaVenta = new DateTime(2026, 12, 8, 14, 0, 0, 0, DateTimeKind.Utc),
-                            PersonalId = 3,
+                            PersonalId = 1,
                             Total = 10.00m,
-                            UsuarioId = "smendez"
+                            UsuarioId = "admin"
                         },
                         new
                         {
                             Id = 2,
-                            ClienteId = 5,
+                            ClienteId = 7,
                             Estado = (byte)1,
                             FechaVenta = new DateTime(2026, 12, 8, 15, 30, 0, 0, DateTimeKind.Utc),
-                            PersonalId = 3,
+                            PersonalId = 1,
                             Total = 25.00m,
-                            UsuarioId = "smendez"
+                            UsuarioId = "admin"
                         },
                         new
                         {
                             Id = 3,
-                            ClienteId = 6,
+                            ClienteId = 8,
                             Estado = (byte)1,
                             FechaVenta = new DateTime(2026, 12, 8, 16, 45, 0, 0, DateTimeKind.Utc),
                             PersonalId = 1,
@@ -967,7 +1129,7 @@ namespace PanaderiaLosSauces.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 4,
+                            Id = 6,
                             ApellidoMat = "Díaz",
                             ApellidoPat = "Fernández",
                             Direccion = "Barrio Senac #15",
@@ -981,7 +1143,7 @@ namespace PanaderiaLosSauces.Migrations
                         },
                         new
                         {
-                            Id = 5,
+                            Id = 7,
                             ApellidoMat = "Sosa",
                             ApellidoPat = "Castillo",
                             Direccion = "Barrio San Roque #42",
@@ -995,7 +1157,7 @@ namespace PanaderiaLosSauces.Migrations
                         },
                         new
                         {
-                            Id = 6,
+                            Id = 8,
                             ApellidoMat = "Paz",
                             ApellidoPat = "Morales",
                             Direccion = "Av. Integración #78",
@@ -1085,7 +1247,88 @@ namespace PanaderiaLosSauces.Migrations
                             FechaInicio = new DateOnly(2025, 6, 15),
                             PersonaId = 0,
                             Turno = "Tarde"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            ApellidoMat = "Aguilar",
+                            ApellidoPat = "Condori",
+                            Direccion = "Calle 6 de agosto #313",
+                            DocumentoIdentidad = "71001013",
+                            Estado = (byte)1,
+                            Nombre = "Emily",
+                            Telefono = "72912383",
+                            CargoRolId = 4,
+                            FechaInicio = new DateOnly(2025, 7, 23),
+                            PersonaId = 0,
+                            Turno = "Tarde"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            ApellidoMat = "Mier",
+                            ApellidoPat = "De La Riva",
+                            Direccion = "Calle 'Por alla' #23",
+                            DocumentoIdentidad = "71001014",
+                            Estado = (byte)1,
+                            Nombre = "Jonathan",
+                            Telefono = "729123153",
+                            CargoRolId = 5,
+                            FechaInicio = new DateOnly(2025, 8, 5),
+                            PersonaId = 0,
+                            Turno = "Tarde"
                         });
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole<int>", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<int>", b =>
+                {
+                    b.HasOne("PanaderiaLosSauces.Models.UsuarioAplicacion", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<int>", b =>
+                {
+                    b.HasOne("PanaderiaLosSauces.Models.UsuarioAplicacion", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<int>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole<int>", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("PanaderiaLosSauces.Models.UsuarioAplicacion", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<int>", b =>
+                {
+                    b.HasOne("PanaderiaLosSauces.Models.UsuarioAplicacion", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("PanaderiaLosSauces.Models.Compra", b =>
@@ -1105,17 +1348,6 @@ namespace PanaderiaLosSauces.Migrations
                     b.Navigation("Personal");
 
                     b.Navigation("Proveedor");
-                });
-
-            modelBuilder.Entity("PanaderiaLosSauces.Models.Cuenta", b =>
-                {
-                    b.HasOne("PanaderiaLosSauces.Models.Persona", "Persona")
-                        .WithMany("Cuentas")
-                        .HasForeignKey("PersonaId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Persona");
                 });
 
             modelBuilder.Entity("PanaderiaLosSauces.Models.DetalleCompra", b =>
@@ -1184,6 +1416,15 @@ namespace PanaderiaLosSauces.Migrations
                         .IsRequired();
 
                     b.Navigation("Categoria");
+                });
+
+            modelBuilder.Entity("PanaderiaLosSauces.Models.UsuarioAplicacion", b =>
+                {
+                    b.HasOne("PanaderiaLosSauces.Models.Persona", "Persona")
+                        .WithMany("Cuentas")
+                        .HasForeignKey("PersonaId");
+
+                    b.Navigation("Persona");
                 });
 
             modelBuilder.Entity("PanaderiaLosSauces.Models.Venta", b =>

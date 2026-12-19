@@ -28,9 +28,9 @@ namespace PanaderiaLosSauces.Models
         public byte Estado { get; set; } = 1;
 
         // Relación 1:N -> Una Persona puede tener una o más Cuentas
-        public virtual ICollection<Cuenta> Cuentas { get; set; } = new HashSet<Cuenta>();
+        public virtual ICollection<UsuarioAplicacion> Cuentas { get; set; } = new HashSet<UsuarioAplicacion>();
 
-        public string FormatearIdentidad()
+        public virtual string FormatearIdentidad()
         {
             return $"{DocumentoIdentidad} - {Nombre} {ApellidoPat}".Trim();
         }

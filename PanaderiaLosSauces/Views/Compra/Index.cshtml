@@ -56,11 +56,15 @@
                                             <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">
                                                 Ver Detalles
                                             </a>
-                                            <form asp-action="Anular" asp-route-id="@item.Id" method="post" class="d-inline"
-                                                  onsubmit="return confirm('¿Seguro que deseas anular esta compra?');">
-                                                @Html.AntiForgeryToken()
-                                                <button type="submit" class="btn btn-sm btn-danger">Anular</button>
-                                            </form>
+                                            @if (User.IsInRole("Administrador"))
+                                            {
+                                                <form asp-action="Anular" asp-route-id="@item.Id" method="post" class="d-inline"
+                                                      onsubmit="return confirm('¿Seguro que deseas anular esta compra?');">
+                                                    @Html.AntiForgeryToken()
+                                                    <button type="submit" class="btn btn-sm btn-danger">Anular</button>
+                                                </form>
+                                            }
+                                            
                                         </div>
                                     </td>
                                 </tr>
