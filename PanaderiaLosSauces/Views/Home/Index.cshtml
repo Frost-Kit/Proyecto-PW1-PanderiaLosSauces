@@ -1,39 +1,340 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Inicio";
+    var autenticado = User.Identity?.IsAuthenticated == true;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-    <p><i class="bi bi-check-circle-fill fs-5 me-2"> Prueba de iconos</i></p>
-    <br/>
-    @if (TempData["ConexionDB"] is true)
+<div class="container-fluid px-0">
+    @if (TempData["ConexionDB"] is not true)
     {
-        if (ViewBag.NombreDb == "PanaderiaLosSaucesDb")
-        {
-            <div class="col-sm-12 alert alert-success alert-dismissible fade show d-flex align-items-center shadow-sm" role="alert">
-                <i class="bi bi-check-circle-fill fs-5 me-2"></i>
-                    Hay Conexion a la DB "PanaderiaLosSaucesDb"
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
-            </div>
-        }
-        else
-        {
-            <div class="col-sm-12 alert alert-warning alert-dismissible fade show d-flex align-items-center shadow-sm" role="alert">
-                <i class="bi bi-exclamation-triangle-fill text-warning fs-5 me-2"></i>
-                    Hay conexión pero a otra Db ("@ViewBag.NombreDb"), revise si es la correcta
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
-            </div>
-        }
-        
-    }
-    else
-    {
-        <div class="col-sm-12 alert alert-danger alert-dismissible fade show d-flex align-items-center shadow-sm" role="alert">
+        <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center shadow-sm mb-4" role="alert">
             <i class="bi bi-exclamation-triangle-fill fs-5 me-2"></i>
-                No hay Conexión al contenedor o instancia de postgres (o no se encontro la DB de la cadena de conexion, revisela)
+            <span>No hay conexión con PostgreSQL. Revisa tu instancia o la cadena de conexión.</span>
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
         </div>
     }
-    
+    else if (ViewBag.NombreDb != "PanaderiaLosSaucesDb")
+    {
+        <div class="alert alert-warning alert-dismissible fade show d-flex align-items-center shadow-sm mb-4" role="alert">
+            <i class="bi bi-exclamation-triangle-fill fs-5 me-2"></i>
+            <span>Conectado a la base de datos "@ViewBag.NombreDb". Verifica si corresponde al entorno correcto.</span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+    }
+
+    @if (!autenticado)
+    {
+        <div class="card shadow-sm border-0">
+            <div class="card-body text-center py-5">
+                <h1 class="h3 mb-2">Panadería Los Sauces</h1>
+                <p class="text-muted mb-4">
+                    Inicia sesión para consultar el panel de indicadores en tiempo real y descargar reportes de ventas y compras de insumos.
+                </p>
+                <a class="btn btn-primary" asp-controller="Cuenta" asp-action="Login">
+                    <i class="bi bi-box-arrow-in-right me-1"></i> Iniciar sesión
+                </a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- ENCABEZADO Y EXPORTACIONES -->
+        <div class="d-flex flex-column flex-xl-row justify-content-between align-items-xl-center gap-3 mb-4">
+            <div>
+                <h1 class="h3 mb-1">Panel de Inteligencia de Negocio</h1>
+                <p class="text-muted mb-0">
+                    Resumen operativo de ventas, compras de insumos y exportación de reportes oficiales.
+                </p>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <div class="btn-group" role="group" aria-label="Reportes de Ventas">
+                    <a href="/api/reportes/ventas/pdf" class="btn btn-primary btn-sm">
+                        <i class="bi bi-file-earmark-pdf me-1"></i> Ventas PDF
+                    </a>
+                    <a href="/api/reportes/ventas/excel" class="btn btn-success btn-sm">
+                        <i class="bi bi-file-earmark-excel me-1"></i> Ventas Excel
+                    </a>
+                </div>
+
+                <div class="btn-group" role="group" aria-label="Reportes de Compras de Insumos">
+                    <a href="/api/reportes/compras/pdf" class="btn btn-secondary btn-sm">
+                        <i class="bi bi-file-earmark-pdf me-1"></i> Compras PDF
+                    </a>
+                    <a href="/api/reportes/compras/excel" class="btn btn-info btn-sm">
+                        <i class="bi bi-file-earmark-excel me-1"></i> Compras Excel
+                    </a>
+                </div>
+
+                <button type="button" id="btnRefrescarDashboard" class="btn btn-outline-secondary btn-sm" title="Actualizar datos">
+                    <i class="bi bi-arrow-clockwise me-1"></i> Actualizar
+                </button>
+            </div>
+        </div>
+
+        <!-- TARJETAS KPI -->
+        <div class="row g-3 mb-4">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted small text-uppercase fw-semibold">Total Ventas</div>
+                            <div class="fs-4 fw-bold mt-1" id="kpiTotalVentas">Bs. 0.00</div>
+                            <div class="text-muted small" id="kpiCantidadVentas">0 operaciones activas</div>
+                        </div>
+                        <i class="bi bi-cash-coin fs-1 text-success opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted small text-uppercase fw-semibold">Compras de Insumos</div>
+                            <div class="fs-4 fw-bold mt-1" id="kpiTotalCompras">Bs. 0.00</div>
+                            <div class="text-muted small" id="kpiCantidadCompras">0 compras registradas</div>
+                        </div>
+                        <i class="bi bi-bag-check fs-1 text-secondary opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted small text-uppercase fw-semibold">Balance Operativo</div>
+                            <div class="fs-4 fw-bold mt-1" id="kpiBalanceNeto">Bs. 0.00</div>
+                            <div class="text-muted small">Ventas menos compras</div>
+                        </div>
+                        <i class="bi bi-graph-up-arrow fs-1 text-primary opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted small text-uppercase fw-semibold">Base de Datos</div>
+                            <div class="fs-5 fw-bold mt-1 text-success">Conectada</div>
+                            <div class="text-muted small" id="kpiUltimaCarga">Sincronizado vía API</div>
+                        </div>
+                        <i class="bi bi-database-check fs-1 text-info opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GRÁFICOS PRINCIPALES -->
+        <div class="row g-4 mb-4">
+            <div class="col-12 col-lg-7">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span>Compras de Insumos por Proveedor (Bs.)</span>
+                        <i class="bi bi-bar-chart-fill"></i>
+                    </div>
+                    <div class="card-body">
+                        <div style="position: relative; height: 300px;">
+                            <canvas id="graficoComprasProveedor"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-5">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span>Ingresos por Producto Vendido (Bs.)</span>
+                        <i class="bi bi-pie-chart-fill"></i>
+                    </div>
+                    <div class="card-body">
+                        <div style="position: relative; height: 300px;">
+                            <canvas id="graficoVentasProducto"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GRÁFICO COMPARATIVO POR FECHA -->
+        <div class="row g-4">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span>Movimientos Financieros por Fecha: Ventas vs. Compras de Insumos (Bs.)</span>
+                        <i class="bi bi-activity"></i>
+                    </div>
+                    <div class="card-body">
+                        <div style="position: relative; height: 290px;">
+                            <canvas id="graficoComparativa"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
 </div>
+
+@section Scripts {
+    @if (autenticado)
+    {
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            let chartCompras = null;
+            let chartVentas = null;
+            let chartComparativa = null;
+            let datosActuales = null;
+
+            const formatoBs = (valor) =>
+                `Bs. ${Number(valor || 0).toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+            function coloresTema() {
+                const esOscuro = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+                return {
+                    texto: esOscuro ? '#F4E9DA' : '#38241B',
+                    grilla: esOscuro ? 'rgba(244, 233, 218, 0.12)' : 'rgba(56, 36, 27, 0.10)',
+                    paleta: ['#6C1106', '#A74C26', '#7EB191', '#EDB77B', '#F57013', '#F7E5A7']
+                };
+            }
+
+            function renderizarGraficos(datos) {
+                const tema = coloresTema();
+
+                chartCompras?.destroy();
+                chartVentas?.destroy();
+                chartComparativa?.destroy();
+
+                // 1. Barras: Compras de Insumos por Proveedor
+                chartCompras = new Chart(document.getElementById('graficoComprasProveedor'), {
+                    type: 'bar',
+                    data: {
+                        labels: datos.comprasPorProveedor.map(x => x.etiqueta),
+                        datasets: [{
+                            label: 'Total Comprado (Bs.)',
+                            data: datos.comprasPorProveedor.map(x => x.valor),
+                            backgroundColor: ['#A74C26', '#6C1106', '#EDB77B', '#7EB191', '#F57013'],
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: { label: ctx => formatoBs(ctx.parsed.y) }
+                            }
+                        },
+                        scales: {
+                            x: { ticks: { color: tema.texto }, grid: { display: false } },
+                            y: {
+                                beginAtZero: true,
+                                ticks: { color: tema.texto, callback: v => `Bs. ${v}` },
+                                grid: { color: tema.grilla }
+                            }
+                        }
+                    }
+                });
+
+                // 2. Dona: Ventas por Producto
+                chartVentas = new Chart(document.getElementById('graficoVentasProducto'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: datos.ventasPorProducto.map(x => x.etiqueta),
+                        datasets: [{
+                            data: datos.ventasPorProducto.map(x => x.valor),
+                            backgroundColor: tema.paleta,
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { color: tema.texto, padding: 14 }
+                            },
+                            tooltip: {
+                                callbacks: { label: ctx => ` ${ctx.label}: ${formatoBs(ctx.parsed)}` }
+                            }
+                        }
+                    }
+                });
+
+                // 3. Barras agrupadas: Ventas vs Compras por Fecha
+                chartComparativa = new Chart(document.getElementById('graficoComparativa'), {
+                    type: 'bar',
+                    data: {
+                        labels: datos.comparativaPorFecha.map(x => x.fecha),
+                        datasets: [
+                            {
+                                label: 'Ventas (Bs.)',
+                                data: datos.comparativaPorFecha.map(x => x.ventas),
+                                backgroundColor: '#7EB191',
+                                borderRadius: 5
+                            },
+                            {
+                                label: 'Compras de Insumos (Bs.)',
+                                data: datos.comparativaPorFecha.map(x => x.compras),
+                                backgroundColor: '#A74C26',
+                                borderRadius: 5
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { labels: { color: tema.texto } },
+                            tooltip: {
+                                callbacks: { label: ctx => ` ${ctx.dataset.label}: ${formatoBs(ctx.parsed.y)}` }
+                            }
+                        },
+                        scales: {
+                            x: { ticks: { color: tema.texto }, grid: { display: false } },
+                            y: {
+                                beginAtZero: true,
+                                ticks: { color: tema.texto, callback: v => `Bs. ${v}` },
+                                grid: { color: tema.grilla }
+                            }
+                        }
+                    }
+                });
+            }
+
+            async function cargarDashboard() {
+                try {
+                    const respuesta = await fetch('/api/reportes/dashboard', {
+                        headers: { 'Accept': 'application/json' }
+                    });
+                    if (!respuesta.ok) return;
+
+                    const datos = await respuesta.json();
+                    datosActuales = datos;
+
+                    document.getElementById('kpiTotalVentas').textContent = formatoBs(datos.totalVentas);
+                    document.getElementById('kpiCantidadVentas').textContent = `${datos.cantidadVentas} ventas registradas`;
+                    document.getElementById('kpiTotalCompras').textContent = formatoBs(datos.totalCompras);
+                    document.getElementById('kpiCantidadCompras').textContent = `${datos.cantidadCompras} compras registradas`;
+                    document.getElementById('kpiBalanceNeto').textContent = formatoBs(datos.balanceNeto);
+                    document.getElementById('kpiUltimaCarga').textContent = `Actualizado ${new Date().toLocaleTimeString('es-BO')}`;
+
+                    renderizarGraficos(datos);
+                } catch (err) {
+                    console.error('Error al cargar el dashboard:', err);
+                }
+            }
+
+            document.getElementById('btnRefrescarDashboard')?.addEventListener('click', cargarDashboard);
+
+            // Re-pintar gráficos si el usuario alterna entre tema claro y oscuro
+            new MutationObserver(() => {
+                if (datosActuales) renderizarGraficos(datosActuales);
+            }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-bs-theme'] });
+
+            cargarDashboard();
+        </script>
+    }
+}

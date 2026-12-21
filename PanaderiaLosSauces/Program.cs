@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
+using QuestPDF.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 using PanaderiaLosSauces.Data;
 using PanaderiaLosSauces.Extensions;
@@ -15,6 +16,7 @@ public class Program
 {
     public static async Task Main(string[] args)
     {
+        QuestPDF.Settings.License = LicenseType.Community;
         var builder = WebApplication.CreateBuilder(args);
 
         // Add services to the container.
@@ -45,11 +47,16 @@ public class Program
         builder.Services.AddScoped<IPersonaRepository, PersonaRepository>();
         builder.Services.AddScoped<IPersonalRepository, PersonalRepository>();
         
+        // Registrar el repositorio para el reporte
+        builder.Services.AddScoped<IReporteRepository, ReporteRepository>();
+        
         // Registrar servicios (los de las entidades/Models)
         builder.Services.AddScoped<ICategoriaService, CategoriaService>();
         builder.Services.AddScoped<IInsumoService, InsumoService>();
         builder.Services.AddScoped<IProductoService, ProductoService>();
         builder.Services.AddScoped<IGestionCuentaService, GestionCuentaService>();
+        builder.Services.AddScoped<IReporteService, ReporteService>();
+        
         
         // Identity
         builder.Services
