@@ -216,11 +216,13 @@ public class LoteController(
                 await loteProductoRepository.AddAsync(new LoteProducto
                 {
                     Id = loteId,
+                    LoteId = loteId,
                     ProductoId = vm.ProductoId!.Value
                 });
             }
             else
             {
+                loteProducto.LoteId = loteId;
                 loteProducto.ProductoId = vm.ProductoId!.Value;
             }
 
@@ -235,12 +237,14 @@ public class LoteController(
             await loteInsumoRepository.AddAsync(new LoteInsumo
             {
                 Id = loteId,
+                LoteId = loteId,
                 InsumoId = vm.InsumoId!.Value,
                 DetalleCompraId = vm.DetalleCompraId!.Value
             });
         }
         else
         {
+            loteInsumo.LoteId = loteId;
             loteInsumo.InsumoId = vm.InsumoId!.Value;
             loteInsumo.DetalleCompraId = vm.DetalleCompraId!.Value;
         }

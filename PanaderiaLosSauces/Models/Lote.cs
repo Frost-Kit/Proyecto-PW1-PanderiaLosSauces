@@ -27,4 +27,7 @@ public class Lote
     
     [Required, Range(1, 5)] 
     public byte Estado { get; set; } = 1;
+
+    public virtual LoteInsumo? LoteInsumo { get; set; }
+    public virtual LoteProducto? LoteProducto { get; set; }
 }

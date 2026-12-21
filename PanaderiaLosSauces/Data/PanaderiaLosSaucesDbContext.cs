@@ -31,6 +31,26 @@ public class PanaderiaLosSaucesDbContext(DbContextOptions<PanaderiaLosSaucesDbCo
     {
         base.OnModelCreating(modelBuilder);
 
+        modelBuilder.Entity<LoteInsumo>()
+            .HasIndex(e => e.LoteId)
+            .IsUnique();
+
+        modelBuilder.Entity<LoteProducto>()
+            .HasIndex(e => e.LoteId)
+            .IsUnique();
+
+        modelBuilder.Entity<Lote>()
+            .HasOne(e => e.LoteInsumo)
+            .WithOne(e => e.Lote)
+            .HasForeignKey<LoteInsumo>(e => e.LoteId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Lote>()
+            .HasOne(e => e.LoteProducto)
+            .WithOne(e => e.Lote)
+            .HasForeignKey<LoteProducto>(e => e.LoteId)
+            .OnDelete(DeleteBehavior.Cascade);
+
         // Configuración global de precisión para decimales (18 dígitos en total, 2 decimales)
         foreach (var entityType in modelBuilder.Model.GetEntityTypes())
         {
@@ -238,16 +258,13 @@ public class PanaderiaLosSaucesDbContext(DbContextOptions<PanaderiaLosSaucesDbCo
 
         // 13. LotesInsumo
         modelBuilder.Entity<LoteInsumo>().HasData(
-            new LoteInsumo { Id = 1, InsumoId = 1, DetalleCompraId = 1 },
-            new LoteInsumo { Id = 2, InsumoId = 2, DetalleCompraId = 2 },
-            new LoteInsumo { Id = 3, InsumoId = 3, DetalleCompraId = 3 }
+            new LoteInsumo { Id = 3, LoteId = 3, InsumoId = 3, DetalleCompraId = 3 }
         );
 
         // 14. LotesProducto
         modelBuilder.Entity<LoteProducto>().HasData(
-            new LoteProducto { Id = 1, ProductoId = 1 },
-            new LoteProducto { Id = 2, ProductoId = 2 },
-            new LoteProducto { Id = 3, ProductoId = 3 }
+            new LoteProducto { Id = 1, LoteId = 1, ProductoId = 1 },
+            new LoteProducto { Id = 2, LoteId = 2, ProductoId = 2 }
         );
 
         // 15. Ventas
