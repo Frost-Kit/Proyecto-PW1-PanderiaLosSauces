@@ -23,9 +23,13 @@ public class LoteViewModel : IValidatableObject
     [Display(Name = "Insumo")]
     public int? InsumoId { get; set; }
 
+    [Display(Name = "Detalle de compra")]
+    public int? DetalleCompraId { get; set; }
+
     public string NombreRelacionado { get; set; } = string.Empty;
     public IEnumerable<SelectListItem> Productos { get; set; } = Enumerable.Empty<SelectListItem>();
     public IEnumerable<SelectListItem> Insumos { get; set; } = Enumerable.Empty<SelectListItem>();
+    public IEnumerable<LoteDetalleCompraOpcion> DetallesCompra { get; set; } = Enumerable.Empty<LoteDetalleCompraOpcion>();
 
     [Required(ErrorMessage = "La fecha de producción es obligatoria.")]
     [Display(Name = "Fecha de producción")]
@@ -65,8 +69,14 @@ public class LoteViewModel : IValidatableObject
         if (TipoLote == "Producto" && InsumoId.HasValue)
             yield return new ValidationResult("Un lote de producto no puede estar asociado a un insumo.", [nameof(InsumoId)]);
 
+        if (TipoLote == "Producto" && DetalleCompraId.HasValue)
+            yield return new ValidationResult("Un lote de producto no puede estar asociado a una compra de insumos.", [nameof(DetalleCompraId)]);
+
         if (TipoLote == "Insumo" && ProductoId.HasValue)
             yield return new ValidationResult("Un lote de insumo no puede estar asociado a un producto.", [nameof(ProductoId)]);
+
+        if (TipoLote == "Insumo" && DetalleCompraId is null or < 1)
+            yield return new ValidationResult("Selecciona el detalle de compra que originó el lote.", [nameof(DetalleCompraId)]);
 
         if (FechaProduccion is not null && FechaVencimiento is not null &&
             FechaVencimiento < FechaProduccion)
@@ -84,4 +94,7 @@ public class LoteViewModel : IValidatableObject
                 [nameof(CantidadActual)]);
         }
     }
+
 }
+
+public sealed record LoteDetalleCompraOpcion(int Id, int InsumoId, string Texto);

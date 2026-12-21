@@ -19,16 +19,32 @@
 
         const tipoLote = form?.querySelector('[data-lote-tipo]');
         if (tipoLote) {
+            const insumo = form.querySelector('[data-lote-insumo]');
+            const detalle = form.querySelector('[data-lote-detalle]');
+            const filtrarDetallesCompra = limpiar => {
+                if (!insumo || !detalle) return;
+                const insumoId = insumo.value;
+                [...detalle.options].forEach(opcion => {
+                    if (!opcion.dataset.insumoId) return;
+                    const corresponde = opcion.dataset.insumoId === insumoId;
+                    opcion.hidden = !corresponde;
+                    opcion.disabled = !corresponde;
+                    if (limpiar && !corresponde && opcion.selected) detalle.value = '';
+                });
+            };
             const actualizarRelacion = limpiar => {
                 form.querySelectorAll('[data-lote-relacion]').forEach(grupo => {
                     const activo = grupo.dataset.loteRelacion === tipoLote.value;
-                    const selector = grupo.querySelector('select');
                     grupo.hidden = !activo;
-                    selector.disabled = !activo;
-                    if (limpiar && !activo) selector.value = '';
+                    grupo.querySelectorAll('select').forEach(selector => {
+                        selector.disabled = !activo;
+                        if (limpiar && !activo) selector.value = '';
+                    });
                 });
+                filtrarDetallesCompra(limpiar);
             };
             tipoLote.addEventListener('change', () => actualizarRelacion(true));
+            insumo?.addEventListener('change', () => filtrarDetallesCompra(true));
             actualizarRelacion(false);
         }
     };

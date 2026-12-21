@@ -13,12 +13,6 @@ public class Lote
     [Required, StringLength(20)]
     public string TipoLote { get; set; } = string.Empty;
 
-    public int? ProductoId { get; set; }
-    public virtual Producto? Producto { get; set; }
-
-    public int? InsumoId { get; set; }
-    public virtual Insumo? Insumo { get; set; }
-    
     public DateTime FechaProduccion { get; set; }
     public DateTime FechaVencimiento { get; set; }
     

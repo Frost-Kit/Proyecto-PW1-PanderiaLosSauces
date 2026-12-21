@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using PanaderiaLosSauces.Data;
 using PanaderiaLosSauces.Models;
 using PanaderiaLosSauces.Repositories.Interfaces;
 using PanaderiaLosSauces.ViewModels;
@@ -12,6 +13,10 @@ public class LoteController(
     ILoteRepository loteRepository,
     IProductoRepository productoRepository,
     IInsumoRepository insumoRepository,
+    IRepository<LoteProducto> loteProductoRepository,
+    IRepository<LoteInsumo> loteInsumoRepository,
+    IRepository<DetalleCompra> detalleCompraRepository,
+    PanaderiaLosSaucesDbContext context,
     ILogger<LoteController> logger) : Controller
 {
     [HttpGet("")]
@@ -21,7 +26,11 @@ public class LoteController(
         var lotes = await loteRepository.GetAllAsync();
         var productos = (await productoRepository.GetAllAsync()).ToDictionary(item => item.Id, item => item.Nombre);
         var insumos = (await insumoRepository.GetAllAsync()).ToDictionary(item => item.Id, item => item.Nombre);
-        return View(lotes.Select(lote => MapearListado(lote, productos, insumos)).ToList());
+        var lotesProducto = (await loteProductoRepository.GetAllAsync())
+            .ToDictionary(item => item.Id, item => item.ProductoId);
+        var lotesInsumo = (await loteInsumoRepository.GetAllAsync())
+            .ToDictionary(item => item.Id, item => item.InsumoId);
+        return View(lotes.Select(lote => MapearListado(lote, productos, insumos, lotesProducto, lotesInsumo)).ToList());
     }
 
     [HttpGet("formulario")]
@@ -38,7 +47,7 @@ public class LoteController(
 
             var lote = await loteRepository.GetByIdAsync(id.Value);
             if (lote is null) return NotFound();
-            var vm = MapearFormulario(lote);
+            var vm = await MapearFormularioAsync(lote);
             await CargarOpciones(vm);
             return PartialView("_LoteForm", vm);
         }
@@ -60,9 +69,13 @@ public class LoteController(
 
         try
         {
+            await using var transaction = await context.Database.BeginTransactionAsync();
             var lote = MapearEntidad(vm);
             await loteRepository.AddAsync(lote);
             await loteRepository.SaveChangesAsync();
+            await GuardarRelacionLoteAsync(lote.Id, vm);
+            await context.SaveChangesAsync();
+            await transaction.CommitAsync();
             TempData["MensajeExito"] = $"El lote {lote.CodigoLote} se registró correctamente.";
             return Ok();
         }
@@ -85,20 +98,21 @@ public class LoteController(
 
         try
         {
+            await using var transaction = await context.Database.BeginTransactionAsync();
             var loteExistente = await loteRepository.GetByIdAsync(id);
             if (loteExistente is null) return NotFound();
 
             loteExistente.CodigoLote = vm.CodigoLote.Trim();
             loteExistente.TipoLote = vm.TipoLote;
-            loteExistente.ProductoId = vm.ProductoId;
-            loteExistente.InsumoId = vm.InsumoId;
             loteExistente.FechaProduccion = NormalizarFechaUtc(vm.FechaProduccion);
             loteExistente.FechaVencimiento = NormalizarFechaUtc(vm.FechaVencimiento);
             loteExistente.CantidadInicial = vm.CantidadInicial!.Value;
             loteExistente.CantidadActual = vm.CantidadActual!.Value;
             loteExistente.CostoUnitario = vm.CostoUnitario!.Value;
             loteExistente.Estado = vm.Estado;
-            await loteRepository.SaveChangesAsync();
+            await GuardarRelacionLoteAsync(id, vm);
+            await context.SaveChangesAsync();
+            await transaction.CommitAsync();
             TempData["MensajeExito"] = $"El lote {vm.CodigoLote.Trim()} se actualizó correctamente.";
             return Ok();
         }
@@ -117,8 +131,18 @@ public class LoteController(
 
         try
         {
+            await using var transaction = await context.Database.BeginTransactionAsync();
+            var loteProducto = await loteProductoRepository.GetByIdAsync(id);
+            if (loteProducto is not null)
+                loteProductoRepository.Remove(loteProducto);
+
+            var loteInsumo = await loteInsumoRepository.GetByIdAsync(id);
+            if (loteInsumo is not null)
+                loteInsumoRepository.Remove(loteInsumo);
+
             loteRepository.Remove(lote);
-            await loteRepository.SaveChangesAsync();
+            await context.SaveChangesAsync();
+            await transaction.CommitAsync();
             TempData["MensajeExito"] = $"El lote {lote.CodigoLote} se eliminó correctamente.";
         }
         catch (DbUpdateException ex)
@@ -149,14 +173,77 @@ public class LoteController(
         {
             ModelState.AddModelError(nameof(vm.InsumoId), "Selecciona un insumo válido.");
         }
+
+        if (vm.TipoLote == "Insumo" && vm.DetalleCompraId.HasValue)
+        {
+            var detalleCompra = await detalleCompraRepository.GetByIdAsync(vm.DetalleCompraId.Value);
+            if (detalleCompra is null)
+                ModelState.AddModelError(nameof(vm.DetalleCompraId), "Selecciona un detalle de compra válido.");
+            else if (detalleCompra.InsumoId != vm.InsumoId)
+                ModelState.AddModelError(nameof(vm.DetalleCompraId), "El detalle de compra debe corresponder al insumo seleccionado.");
+        }
     }
 
     private async Task CargarOpciones(LoteViewModel vm)
     {
         var productos = await productoRepository.GetAllAsync();
         var insumos = await insumoRepository.GetAllAsync();
+        var nombresInsumo = insumos.ToDictionary(item => item.Id, item => item.Nombre);
+        var detallesCompra = await detalleCompraRepository.GetAllAsync();
         vm.Productos = new SelectList(productos, nameof(Producto.Id), nameof(Producto.Nombre), vm.ProductoId);
         vm.Insumos = new SelectList(insumos, nameof(Insumo.Id), nameof(Insumo.Nombre), vm.InsumoId);
+        vm.DetallesCompra = detallesCompra
+            .OrderBy(item => item.Id)
+            .Select(item => new LoteDetalleCompraOpcion(
+                item.Id,
+                item.InsumoId,
+                $"{nombresInsumo.GetValueOrDefault(item.InsumoId, "Insumo")} — compra #{item.CompraId} ({item.Cantidad:N2})"))
+            .ToList();
+    }
+
+    private async Task GuardarRelacionLoteAsync(int loteId, LoteViewModel vm)
+    {
+        var loteProducto = await loteProductoRepository.GetByIdAsync(loteId);
+        var loteInsumo = await loteInsumoRepository.GetByIdAsync(loteId);
+
+        if (vm.TipoLote == "Producto")
+        {
+            if (loteInsumo is not null)
+                loteInsumoRepository.Remove(loteInsumo);
+
+            if (loteProducto is null)
+            {
+                await loteProductoRepository.AddAsync(new LoteProducto
+                {
+                    Id = loteId,
+                    ProductoId = vm.ProductoId!.Value
+                });
+            }
+            else
+            {
+                loteProducto.ProductoId = vm.ProductoId!.Value;
+            }
+
+            return;
+        }
+
+        if (loteProducto is not null)
+            loteProductoRepository.Remove(loteProducto);
+
+        if (loteInsumo is null)
+        {
+            await loteInsumoRepository.AddAsync(new LoteInsumo
+            {
+                Id = loteId,
+                InsumoId = vm.InsumoId!.Value,
+                DetalleCompraId = vm.DetalleCompraId!.Value
+            });
+        }
+        else
+        {
+            loteInsumo.InsumoId = vm.InsumoId!.Value;
+            loteInsumo.DetalleCompraId = vm.DetalleCompraId!.Value;
+        }
     }
 
     private async Task ValidarCodigoLoteAsync(LoteViewModel vm, int? excluirId = null)
@@ -187,32 +274,62 @@ public class LoteController(
         return await FormularioInvalido(vm);
     }
 
-    private static LoteViewModel MapearFormulario(Lote lote) => new()
+    private async Task<LoteViewModel> MapearFormularioAsync(Lote lote)
     {
-        Id = lote.Id,
-        CodigoLote = lote.CodigoLote,
-        TipoLote = lote.TipoLote,
-        ProductoId = lote.ProductoId,
-        InsumoId = lote.InsumoId,
-        FechaProduccion = lote.FechaProduccion,
-        FechaVencimiento = lote.FechaVencimiento,
-        CantidadInicial = lote.CantidadInicial,
-        CantidadActual = lote.CantidadActual,
-        CostoUnitario = lote.CostoUnitario,
-        Estado = lote.Estado
-    };
+        var vm = new LoteViewModel
+        {
+            Id = lote.Id,
+            CodigoLote = lote.CodigoLote,
+            TipoLote = lote.TipoLote,
+            FechaProduccion = lote.FechaProduccion,
+            FechaVencimiento = lote.FechaVencimiento,
+            CantidadInicial = lote.CantidadInicial,
+            CantidadActual = lote.CantidadActual,
+            CostoUnitario = lote.CostoUnitario,
+            Estado = lote.Estado
+        };
+
+        if (lote.TipoLote == "Producto")
+        {
+            var relacion = await loteProductoRepository.GetByIdAsync(lote.Id);
+            vm.ProductoId = relacion?.ProductoId;
+        }
+        else if (lote.TipoLote == "Insumo")
+        {
+            var relacion = await loteInsumoRepository.GetByIdAsync(lote.Id);
+            vm.InsumoId = relacion?.InsumoId;
+            vm.DetalleCompraId = relacion?.DetalleCompraId;
+        }
+
+        return vm;
+    }
 
     private static LoteViewModel MapearListado(
         Lote lote,
         IReadOnlyDictionary<int, string> nombresProducto,
-        IReadOnlyDictionary<int, string> nombresInsumo)
+        IReadOnlyDictionary<int, string> nombresInsumo,
+        IReadOnlyDictionary<int, int> lotesProducto,
+        IReadOnlyDictionary<int, int> lotesInsumo)
     {
-        var vm = MapearFormulario(lote);
-        vm.NombreRelacionado = lote.TipoLote == "Producto" && lote.ProductoId.HasValue &&
-                               nombresProducto.TryGetValue(lote.ProductoId.Value, out var nombreProducto)
+        var productoId = lotesProducto.GetValueOrDefault(lote.Id);
+        var insumoId = lotesInsumo.GetValueOrDefault(lote.Id);
+        var vm = new LoteViewModel
+        {
+            Id = lote.Id,
+            CodigoLote = lote.CodigoLote,
+            TipoLote = lote.TipoLote,
+            FechaProduccion = lote.FechaProduccion,
+            FechaVencimiento = lote.FechaVencimiento,
+            CantidadInicial = lote.CantidadInicial,
+            CantidadActual = lote.CantidadActual,
+            CostoUnitario = lote.CostoUnitario,
+            Estado = lote.Estado
+        };
+        vm.NombreRelacionado = lote.TipoLote == "Producto" && lotesProducto.ContainsKey(lote.Id) &&
+                               nombresProducto.TryGetValue(productoId, out var nombreProducto)
             ? nombreProducto
-            : lote.TipoLote == "Insumo" && lote.InsumoId.HasValue &&
-              nombresInsumo.TryGetValue(lote.InsumoId.Value, out var nombreInsumo)
+            : lote.TipoLote == "Insumo" && lotesInsumo.ContainsKey(lote.Id) &&
+              nombresInsumo.TryGetValue(insumoId, out var nombreInsumo)
                 ? nombreInsumo
                 : "Sin asignar";
         return vm;
@@ -225,8 +342,6 @@ public class LoteController(
     {
         CodigoLote = vm.CodigoLote.Trim(),
         TipoLote = vm.TipoLote,
-        ProductoId = vm.ProductoId,
-        InsumoId = vm.InsumoId,
         FechaProduccion = NormalizarFechaUtc(vm.FechaProduccion),
         FechaVencimiento = NormalizarFechaUtc(vm.FechaVencimiento),
         CantidadInicial = vm.CantidadInicial!.Value,

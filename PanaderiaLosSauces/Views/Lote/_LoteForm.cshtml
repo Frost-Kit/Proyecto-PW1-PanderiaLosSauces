@@ -46,10 +46,21 @@
             <div class="col-12 col-md-6" data-lote-relacion="Insumo" hidden="@(Model.TipoLote != "Insumo")">
                 <label asp-for="InsumoId" class="form-label"></label>
                 <select asp-for="InsumoId" asp-items="Model.Insumos" class="form-select"
-                        disabled="@(Model.TipoLote != "Insumo")">
+                        data-lote-insumo disabled="@(Model.TipoLote != "Insumo")">
                     <option value="">Selecciona un insumo</option>
                 </select>
                 <span asp-validation-for="InsumoId" class="text-danger"></span>
+                <label asp-for="DetalleCompraId" class="form-label mt-3"></label>
+                <select asp-for="DetalleCompraId" class="form-select" data-lote-detalle
+                        disabled="@(Model.TipoLote != "Insumo")">
+                    <option value="">Selecciona una compra del insumo</option>
+                    @foreach (var detalle in Model.DetallesCompra)
+                    {
+                        <option value="@detalle.Id" data-insumo-id="@detalle.InsumoId"
+                                selected="@(detalle.Id == Model.DetalleCompraId)">@detalle.Texto</option>
+                    }
+                </select>
+                <span asp-validation-for="DetalleCompraId" class="text-danger"></span>
             </div>
             <div class="col-12 col-md-6">
                 <label asp-for="FechaProduccion" class="form-label"></label>
