@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = "Recetas";
     var recetas = Model.ToList();
+    var hayError = !string.IsNullOrWhiteSpace(TempData.Peek("MensajeError") as string);
 }
 
 <div class="page-header">
@@ -11,32 +12,25 @@
         <p>Indicaciones de preparación asociadas a cada producto.</p>
     </div>
 
-    <a asp-action="Create" class="btn btn-primary">
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalFormulario">
         <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Nueva receta
-    </a>
+    </button>
 </div>
 
-@if (TempData["MensajeExito"] is string mensajeExito)
-{
-    <div class="alert alert-success" role="status">@mensajeExito</div>
-}
-@if (TempData["MensajeError"] is string mensajeError)
-{
-    <div class="alert alert-danger" role="alert">@mensajeError</div>
-}
+<partial name="Partials/_Mensajes" />
 
-@if (recetas.Count == 0)
+@if (recetas.Count == 0 && !hayError)
 {
     <div class="empty-state">
         <i class="bi bi-journal-text" aria-hidden="true"></i>
         <p class="empty-state__title">Aún no hay recetas registradas</p>
         <p class="mb-3">Registra una receta para documentar la preparación de un producto.</p>
-        <a asp-action="Create" class="btn btn-primary">
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalFormulario">
             <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Nueva receta
-        </a>
+        </button>
     </div>
 }
-else
+else if (recetas.Count > 0)
 {
     <section class="d-xl-none" aria-label="Lista de recetas">
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
@@ -52,9 +46,10 @@ else
                             <p class="text-break mb-0">@receta.Indicaciones</p>
                         </div>
                         <div class="card-footer d-flex justify-content-end gap-2 flex-wrap">
-                            <a asp-action="Edit" asp-route-id="@receta.Id" class="btn btn-sm btn-soft-primary">
+                            <button type="button" class="btn btn-sm btn-soft-primary"
+                                    data-bs-toggle="modal" data-bs-target="#modalFormulario" data-id="@receta.Id">
                                 <i class="bi bi-pencil-square" aria-hidden="true"></i> Editar
-                            </a>
+                            </button>
                             <form asp-action="Delete" asp-route-id="@receta.Id" method="post" class="d-inline" onsubmit="return confirm('¿Eliminar esta receta?');">
                                 <button type="submit" class="btn btn-sm btn-soft-danger">
                                     <i class="bi bi-trash3" aria-hidden="true"></i> Eliminar
@@ -87,9 +82,10 @@ else
                             <td><partial name="Partials/_EstadoBadge" model="receta.Estado" /></td>
                             <td>
                                 <div class="table-actions">
-                                    <a asp-action="Edit" asp-route-id="@receta.Id" class="btn btn-sm btn-soft-primary">
+                                    <button type="button" class="btn btn-sm btn-soft-primary"
+                                            data-bs-toggle="modal" data-bs-target="#modalFormulario" data-id="@receta.Id">
                                         <i class="bi bi-pencil-square" aria-hidden="true"></i> Editar
-                                    </a>
+                                    </button>
                                     <form asp-action="Delete" asp-route-id="@receta.Id" method="post" class="d-inline" onsubmit="return confirm('¿Eliminar esta receta?');">
                                         <button type="submit" class="btn btn-sm btn-soft-danger">
                                             <i class="bi bi-trash3" aria-hidden="true"></i> Eliminar
@@ -98,6 +94,13 @@ else
                                 </div>
                             </td>
                         </tr>
+                    }
+
+                    <partial name="_ModalFormulario" />
+
+                    @section Scripts {
+                        <partial name="_ValidationScriptsPartial" />
+                        <script src="~/js/crud.js" asp-append-version="true"></script>
                     }
                 </tbody>
             </table>

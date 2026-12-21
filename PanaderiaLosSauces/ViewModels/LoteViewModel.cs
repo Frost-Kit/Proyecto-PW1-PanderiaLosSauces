@@ -25,19 +25,19 @@ public class LoteViewModel : IValidatableObject
     public DateTime? FechaVencimiento { get; set; }
 
     [Required(ErrorMessage = "La cantidad inicial es obligatoria.")]
-    [Range(typeof(decimal), "0.01", "999999999.99", ErrorMessage = "La cantidad inicial debe ser mayor que 0.")]
+    [Range(typeof(decimal), "0.01", "999999999.99", ParseLimitsInInvariantCulture = true, ErrorMessage = "La cantidad inicial debe ser mayor que 0.")]
     [Display(Name = "Cantidad inicial")]
-    public decimal CantidadInicial { get; set; }
+    public decimal? CantidadInicial { get; set; }
 
     [Required(ErrorMessage = "La cantidad actual es obligatoria.")]
-    [Range(typeof(decimal), "0", "999999999.99", ErrorMessage = "La cantidad actual no puede ser negativa.")]
+    [Range(typeof(decimal), "0", "999999999.99", ParseLimitsInInvariantCulture = true, ErrorMessage = "La cantidad actual no puede ser negativa.")]
     [Display(Name = "Cantidad actual")]
-    public decimal CantidadActual { get; set; }
+    public decimal? CantidadActual { get; set; }
 
     [Required(ErrorMessage = "El costo unitario es obligatorio.")]
-    [Range(typeof(decimal), "0.01", "999999999.99", ErrorMessage = "El costo unitario debe ser mayor que 0.")]
+    [Range(typeof(decimal), "0.01", "999999999.99", ParseLimitsInInvariantCulture = true, ErrorMessage = "El costo unitario debe ser mayor que 0.")]
     [Display(Name = "Costo unitario")]
-    public decimal CostoUnitario { get; set; }
+    public decimal? CostoUnitario { get; set; }
 
     [Required(ErrorMessage = "El estado es obligatorio.")]
     [Range(1, 4, ErrorMessage = "Selecciona un estado válido.")]
@@ -46,14 +46,15 @@ public class LoteViewModel : IValidatableObject
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         if (FechaProduccion is not null && FechaVencimiento is not null &&
-            FechaVencimiento <= FechaProduccion)
+            FechaVencimiento < FechaProduccion)
         {
             yield return new ValidationResult(
-                "El vencimiento debe ser posterior a la producción.",
+                "La fecha de vencimiento no puede ser anterior a la fecha de producción.",
                 [nameof(FechaVencimiento)]);
         }
 
-        if (CantidadActual > CantidadInicial)
+        if (CantidadActual is not null && CantidadInicial is not null &&
+            CantidadActual > CantidadInicial)
         {
             yield return new ValidationResult(
                 "La cantidad actual no puede superar la cantidad inicial.",

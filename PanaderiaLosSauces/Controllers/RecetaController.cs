@@ -23,12 +23,27 @@ public class RecetaController(
         return View(recetas.Select(receta => MapearListado(receta, nombresProducto)).ToList());
     }
 
-    [HttpGet("crear")]
-    public async Task<IActionResult> Create()
+    [HttpGet("formulario")]
+    public async Task<IActionResult> Formulario(int? id)
     {
-        var vm = new RecetaViewModel();
-        await CargarProductos(vm);
-        return View(vm);
+        try
+        {
+            var vm = new RecetaViewModel();
+            if (id is not null)
+            {
+                var receta = await recetaRepository.GetByIdAsync(id.Value);
+                if (receta is null) return NotFound();
+                vm = MapearFormulario(receta);
+            }
+
+            await CargarProductos(vm);
+            return PartialView("_RecetaForm", vm);
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Error al cargar formulario de receta {RecetaId}", id);
+            return StatusCode(StatusCodes.Status500InternalServerError);
+        }
     }
 
     [HttpPost("crear")]
@@ -36,28 +51,20 @@ public class RecetaController(
     public async Task<IActionResult> Create(RecetaViewModel vm)
     {
         await ValidarProducto(vm.ProductoId);
-        if (!ModelState.IsValid)
+        if (!ModelState.IsValid) return await FormularioInvalido(vm);
+
+        try
         {
-            await CargarProductos(vm);
-            return View(vm);
+            var receta = MapearEntidad(vm);
+            await recetaRepository.AddAsync(receta);
+            await recetaRepository.SaveChangesAsync();
+            TempData["MensajeExito"] = "La receta se registró correctamente.";
+            return Ok();
         }
-
-        var receta = MapearEntidad(vm);
-        await recetaRepository.AddAsync(receta);
-        await recetaRepository.SaveChangesAsync();
-        TempData["MensajeExito"] = "La receta se registró correctamente.";
-        return RedirectToAction(nameof(Index));
-    }
-
-    [HttpGet("editar/{id:int}")]
-    public async Task<IActionResult> Edit(int id)
-    {
-        var receta = await recetaRepository.GetByIdAsync(id);
-        if (receta is null) return NotFound();
-
-        var vm = MapearFormulario(receta);
-        await CargarProductos(vm);
-        return View(vm);
+        catch (Exception ex)
+        {
+            return await ErrorGuardar(ex, vm);
+        }
     }
 
     [HttpPost("editar/{id:int}")]
@@ -67,21 +74,24 @@ public class RecetaController(
         if (id != vm.Id) return BadRequest();
 
         await ValidarProducto(vm.ProductoId);
-        if (!ModelState.IsValid)
+        if (!ModelState.IsValid) return await FormularioInvalido(vm);
+
+        try
         {
-            await CargarProductos(vm);
-            return View(vm);
+            var recetaExistente = await recetaRepository.GetByIdAsync(id);
+            if (recetaExistente is null) return NotFound();
+
+            recetaExistente.ProductoId = vm.ProductoId;
+            recetaExistente.Indicaciones = vm.Indicaciones.Trim();
+            recetaExistente.Estado = vm.Estado;
+            await recetaRepository.SaveChangesAsync();
+            TempData["MensajeExito"] = "La receta se actualizó correctamente.";
+            return Ok();
         }
-
-        var recetaExistente = await recetaRepository.GetByIdAsync(id);
-        if (recetaExistente is null) return NotFound();
-
-        recetaExistente.ProductoId = vm.ProductoId;
-        recetaExistente.Indicaciones = vm.Indicaciones.Trim();
-        recetaExistente.Estado = vm.Estado;
-        await recetaRepository.SaveChangesAsync();
-        TempData["MensajeExito"] = "La receta se actualizó correctamente.";
-        return RedirectToAction(nameof(Index));
+        catch (Exception ex)
+        {
+            return await ErrorGuardar(ex, vm);
+        }
     }
 
     [HttpPost("eliminar/{id:int}")]
@@ -117,6 +127,25 @@ public class RecetaController(
     {
         var productos = await productoRepository.GetAllAsync();
         vm.Productos = new SelectList(productos, nameof(Producto.Id), nameof(Producto.Nombre), vm.ProductoId);
+    }
+
+    private async Task<IActionResult> FormularioInvalido(RecetaViewModel vm)
+    {
+        await CargarProductos(vm);
+        Response.StatusCode = StatusCodes.Status422UnprocessableEntity;
+        return PartialView("_RecetaForm", vm);
+    }
+
+    private async Task<IActionResult> ErrorGuardar(Exception ex, RecetaViewModel vm)
+    {
+        logger.LogError(ex, "Error al guardar receta {RecetaId}", vm.Id);
+        ModelState.AddModelError(string.Empty, ex switch
+        {
+            DbUpdateConcurrencyException => "Otra persona modificó esta receta. Vuelve a abrir el formulario.",
+            DbUpdateException => "No se pudieron guardar los cambios. Revisa la información e inténtalo nuevamente.",
+            _ => "No pudimos guardar la receta en este momento."
+        });
+        return await FormularioInvalido(vm);
     }
 
     private static RecetaViewModel MapearFormulario(Receta receta) => new()

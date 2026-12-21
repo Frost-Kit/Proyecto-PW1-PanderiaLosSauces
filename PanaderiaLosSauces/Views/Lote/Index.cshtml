@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = "Lotes";
     var lotes = Model.ToList();
+    var hayError = !string.IsNullOrWhiteSpace(TempData.Peek("MensajeError") as string);
 }
 
 <div class="page-header">
@@ -11,32 +12,25 @@
         <p>Control de producción, vencimientos y cantidades disponibles.</p>
     </div>
 
-    <a asp-action="Create" class="btn btn-primary">
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalFormulario">
         <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Nuevo lote
-    </a>
+    </button>
 </div>
 
-@if (TempData["MensajeExito"] is string mensajeExito)
-{
-    <div class="alert alert-success" role="status">@mensajeExito</div>
-}
-@if (TempData["MensajeError"] is string mensajeError)
-{
-    <div class="alert alert-danger" role="alert">@mensajeError</div>
-}
+<partial name="Partials/_Mensajes" />
 
-@if (lotes.Count == 0)
+@if (lotes.Count == 0 && !hayError)
 {
     <div class="empty-state">
         <i class="bi bi-boxes" aria-hidden="true"></i>
         <p class="empty-state__title">Aún no hay lotes registrados</p>
         <p class="mb-3">Registra el primer lote para controlar su disponibilidad.</p>
-        <a asp-action="Create" class="btn btn-primary">
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalFormulario">
             <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Nuevo lote
-        </a>
+        </button>
     </div>
 }
-else
+else if (lotes.Count > 0)
 {
     <section class="d-xl-none" aria-label="Lista de lotes">
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
@@ -53,14 +47,15 @@ else
                                 <div class="card-item__dato"><dt>Tipo</dt><dd>@lote.TipoLote</dd></div>
                                 <div class="card-item__dato"><dt>Producción</dt><dd>@lote.FechaProduccion?.ToString("d")</dd></div>
                                 <div class="card-item__dato"><dt>Vencimiento</dt><dd>@lote.FechaVencimiento?.ToString("d")</dd></div>
-                                <div class="card-item__dato"><dt>Cantidad</dt><dd>@lote.CantidadActual / @lote.CantidadInicial</dd></div>
-                                <div class="card-item__dato"><dt>Costo unitario</dt><dd>@lote.CostoUnitario.ToString("N2")</dd></div>
+                                <div class="card-item__dato"><dt>Cantidad</dt><dd>@lote.CantidadActual?.ToString("N2") / @lote.CantidadInicial?.ToString("N2")</dd></div>
+                                <div class="card-item__dato"><dt>Costo unitario</dt><dd>@lote.CostoUnitario?.ToString("N2")</dd></div>
                             </dl>
                         </div>
                         <div class="card-footer d-flex justify-content-end gap-2 flex-wrap">
-                            <a asp-action="Edit" asp-route-id="@lote.Id" class="btn btn-sm btn-soft-primary">
+                            <button type="button" class="btn btn-sm btn-soft-primary"
+                                    data-bs-toggle="modal" data-bs-target="#modalFormulario" data-id="@lote.Id">
                                 <i class="bi bi-pencil-square" aria-hidden="true"></i> Editar
-                            </a>
+                            </button>
                             <form asp-action="Delete" asp-route-id="@lote.Id" method="post" class="d-inline" onsubmit="return confirm('¿Eliminar este lote?');">
                                 <button type="submit" class="btn btn-sm btn-soft-danger">
                                     <i class="bi bi-trash3" aria-hidden="true"></i> Eliminar
@@ -96,14 +91,15 @@ else
                             <td>@lote.TipoLote</td>
                             <td>@lote.FechaProduccion?.ToString("d")</td>
                             <td>@lote.FechaVencimiento?.ToString("d")</td>
-                            <td class="text-end">@lote.CantidadActual / @lote.CantidadInicial</td>
-                            <td class="text-end">@lote.CostoUnitario.ToString("N2")</td>
+                            <td class="text-end">@lote.CantidadActual?.ToString("N2") / @lote.CantidadInicial?.ToString("N2")</td>
+                            <td class="text-end">@lote.CostoUnitario?.ToString("N2")</td>
                             <td><partial name="Partials/_EstadoBadge" model="lote.Estado" /></td>
                             <td>
                                 <div class="table-actions">
-                                    <a asp-action="Edit" asp-route-id="@lote.Id" class="btn btn-sm btn-soft-primary">
+                                    <button type="button" class="btn btn-sm btn-soft-primary"
+                                            data-bs-toggle="modal" data-bs-target="#modalFormulario" data-id="@lote.Id">
                                         <i class="bi bi-pencil-square" aria-hidden="true"></i> Editar
-                                    </a>
+                                    </button>
                                     <form asp-action="Delete" asp-route-id="@lote.Id" method="post" class="d-inline" onsubmit="return confirm('¿Eliminar este lote?');">
                                         <button type="submit" class="btn btn-sm btn-soft-danger">
                                             <i class="bi bi-trash3" aria-hidden="true"></i> Eliminar
@@ -119,3 +115,9 @@ else
     </section>
 }
 
+<partial name="_ModalFormulario" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/crud.js" asp-append-version="true"></script>
+}

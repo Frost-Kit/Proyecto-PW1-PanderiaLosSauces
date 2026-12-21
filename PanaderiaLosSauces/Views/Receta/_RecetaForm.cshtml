@@ -1,0 +1,51 @@
+@model RecetaViewModel
+
+@{
+    var esEdicion = Model.Id != 0;
+}
+
+<form id="formReceta" asp-action="@(esEdicion ? "Edit" : "Create")" asp-route-id="@(esEdicion ? Model.Id : null)" method="post">
+    @if (esEdicion)
+    {
+        <input type="hidden" asp-for="Id" />
+    }
+
+    <div class="modal-header">
+        <h1 class="modal-title fs-5" id="tituloFormulario">
+            <i class="bi @(esEdicion ? "bi-pencil-square" : "bi-journal-plus") me-2" aria-hidden="true"></i>@(esEdicion ? "Editar receta" : "Nueva receta")
+        </h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+    </div>
+
+    <div class="modal-body">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="ProductoId" class="form-label">Producto</label>
+            <select asp-for="ProductoId" asp-items="Model.Productos" class="form-select" required>
+                <option value="0">Selecciona un producto</option>
+            </select>
+            <span asp-validation-for="ProductoId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Indicaciones" class="form-label">Indicaciones</label>
+            <textarea asp-for="Indicaciones" class="form-control" rows="5" maxlength="70" required></textarea>
+            <div class="form-text">Entre 5 y 70 caracteres.</div>
+            <span asp-validation-for="Indicaciones" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Estado" class="form-label">Estado</label>
+            <select asp-for="Estado" asp-items="EstadoOpciones.Items" class="form-select" required></select>
+            <span asp-validation-for="Estado" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-check-lg me-1" aria-hidden="true"></i>@(esEdicion ? "Guardar cambios" : "Guardar receta")
+        </button>
+    </div>
+</form>
