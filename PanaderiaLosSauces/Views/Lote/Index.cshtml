@@ -1,7 +1,7 @@
 @model IEnumerable<LoteViewModel>
 
 @{
-    ViewData["Title"] = "Lotes";
+    ViewData["Title"]= "Lotes";
     var lotes = Model.ToList();
     var hayError = !string.IsNullOrWhiteSpace(TempData.Peek("MensajeError") as string);
 }
