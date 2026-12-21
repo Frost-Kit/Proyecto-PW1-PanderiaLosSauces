@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using PanaderiaLosSauces.Models;
 using PanaderiaLosSauces.Repositories.Interfaces;
@@ -9,6 +10,8 @@ namespace PanaderiaLosSauces.Controllers;
 [Route("lotes")]
 public class LoteController(
     ILoteRepository loteRepository,
+    IProductoRepository productoRepository,
+    IInsumoRepository insumoRepository,
     ILogger<LoteController> logger) : Controller
 {
     [HttpGet("")]
@@ -16,7 +19,9 @@ public class LoteController(
     public async Task<IActionResult> Index()
     {
         var lotes = await loteRepository.GetAllAsync();
-        return View(lotes.Select(MapearListado).ToList());
+        var productos = (await productoRepository.GetAllAsync()).ToDictionary(item => item.Id, item => item.Nombre);
+        var insumos = (await insumoRepository.GetAllAsync()).ToDictionary(item => item.Id, item => item.Nombre);
+        return View(lotes.Select(lote => MapearListado(lote, productos, insumos)).ToList());
     }
 
     [HttpGet("formulario")]
@@ -25,10 +30,17 @@ public class LoteController(
         try
         {
             if (id is null)
-                return PartialView("_LoteForm", new LoteViewModel());
+            {
+                var nuevoVm = new LoteViewModel();
+                await CargarOpciones(nuevoVm);
+                return PartialView("_LoteForm", nuevoVm);
+            }
 
             var lote = await loteRepository.GetByIdAsync(id.Value);
-            return lote is null ? NotFound() : PartialView("_LoteForm", MapearFormulario(lote));
+            if (lote is null) return NotFound();
+            var vm = MapearFormulario(lote);
+            await CargarOpciones(vm);
+            return PartialView("_LoteForm", vm);
         }
         catch (Exception ex)
         {
@@ -42,8 +54,9 @@ public class LoteController(
     public async Task<IActionResult> Create(LoteViewModel vm)
     {
         ValidarLote(vm);
+        await ValidarRelacionLoteAsync(vm);
         await ValidarCodigoLoteAsync(vm);
-        if (!ModelState.IsValid) return FormularioInvalido(vm);
+        if (!ModelState.IsValid) return await FormularioInvalido(vm);
 
         try
         {
@@ -55,7 +68,7 @@ public class LoteController(
         }
         catch (Exception ex)
         {
-            return ErrorGuardar(ex, vm);
+            return await ErrorGuardar(ex, vm);
         }
     }
 
@@ -66,8 +79,9 @@ public class LoteController(
         if (id != vm.Id) return BadRequest();
 
         ValidarLote(vm);
+        await ValidarRelacionLoteAsync(vm);
         await ValidarCodigoLoteAsync(vm, id);
-        if (!ModelState.IsValid) return FormularioInvalido(vm);
+        if (!ModelState.IsValid) return await FormularioInvalido(vm);
 
         try
         {
@@ -76,6 +90,8 @@ public class LoteController(
 
             loteExistente.CodigoLote = vm.CodigoLote.Trim();
             loteExistente.TipoLote = vm.TipoLote;
+            loteExistente.ProductoId = vm.ProductoId;
+            loteExistente.InsumoId = vm.InsumoId;
             loteExistente.FechaProduccion = NormalizarFechaUtc(vm.FechaProduccion);
             loteExistente.FechaVencimiento = NormalizarFechaUtc(vm.FechaVencimiento);
             loteExistente.CantidadInicial = vm.CantidadInicial!.Value;
@@ -88,7 +104,7 @@ public class LoteController(
         }
         catch (Exception ex)
         {
-            return ErrorGuardar(ex, vm);
+            return await ErrorGuardar(ex, vm);
         }
     }
 
@@ -120,6 +136,29 @@ public class LoteController(
             ModelState.AddModelError(nameof(vm.TipoLote), "Selecciona un tipo de lote válido.");
     }
 
+    private async Task ValidarRelacionLoteAsync(LoteViewModel vm)
+    {
+        if (vm.TipoLote == "Producto" && vm.ProductoId.HasValue &&
+            await productoRepository.GetByIdAsync(vm.ProductoId.Value) is null)
+        {
+            ModelState.AddModelError(nameof(vm.ProductoId), "Selecciona un producto válido.");
+        }
+
+        if (vm.TipoLote == "Insumo" && vm.InsumoId.HasValue &&
+            await insumoRepository.GetByIdAsync(vm.InsumoId.Value) is null)
+        {
+            ModelState.AddModelError(nameof(vm.InsumoId), "Selecciona un insumo válido.");
+        }
+    }
+
+    private async Task CargarOpciones(LoteViewModel vm)
+    {
+        var productos = await productoRepository.GetAllAsync();
+        var insumos = await insumoRepository.GetAllAsync();
+        vm.Productos = new SelectList(productos, nameof(Producto.Id), nameof(Producto.Nombre), vm.ProductoId);
+        vm.Insumos = new SelectList(insumos, nameof(Insumo.Id), nameof(Insumo.Nombre), vm.InsumoId);
+    }
+
     private async Task ValidarCodigoLoteAsync(LoteViewModel vm, int? excluirId = null)
     {
         if (!string.IsNullOrWhiteSpace(vm.CodigoLote) &&
@@ -129,13 +168,14 @@ public class LoteController(
         }
     }
 
-    private IActionResult FormularioInvalido(LoteViewModel vm)
+    private async Task<IActionResult> FormularioInvalido(LoteViewModel vm)
     {
+        await CargarOpciones(vm);
         Response.StatusCode = StatusCodes.Status422UnprocessableEntity;
         return PartialView("_LoteForm", vm);
     }
 
-    private IActionResult ErrorGuardar(Exception ex, LoteViewModel vm)
+    private async Task<IActionResult> ErrorGuardar(Exception ex, LoteViewModel vm)
     {
         logger.LogError(ex, "Error al guardar lote {LoteId}", vm.Id);
         ModelState.AddModelError(string.Empty, ex switch
@@ -144,7 +184,7 @@ public class LoteController(
             DbUpdateException => "No se pudieron guardar los cambios. Revisa la información e inténtalo nuevamente.",
             _ => "No pudimos guardar los datos en este momento."
         });
-        return FormularioInvalido(vm);
+        return await FormularioInvalido(vm);
     }
 
     private static LoteViewModel MapearFormulario(Lote lote) => new()
@@ -152,6 +192,8 @@ public class LoteController(
         Id = lote.Id,
         CodigoLote = lote.CodigoLote,
         TipoLote = lote.TipoLote,
+        ProductoId = lote.ProductoId,
+        InsumoId = lote.InsumoId,
         FechaProduccion = lote.FechaProduccion,
         FechaVencimiento = lote.FechaVencimiento,
         CantidadInicial = lote.CantidadInicial,
@@ -160,7 +202,21 @@ public class LoteController(
         Estado = lote.Estado
     };
 
-    private static LoteViewModel MapearListado(Lote lote) => MapearFormulario(lote);
+    private static LoteViewModel MapearListado(
+        Lote lote,
+        IReadOnlyDictionary<int, string> nombresProducto,
+        IReadOnlyDictionary<int, string> nombresInsumo)
+    {
+        var vm = MapearFormulario(lote);
+        vm.NombreRelacionado = lote.TipoLote == "Producto" && lote.ProductoId.HasValue &&
+                               nombresProducto.TryGetValue(lote.ProductoId.Value, out var nombreProducto)
+            ? nombreProducto
+            : lote.TipoLote == "Insumo" && lote.InsumoId.HasValue &&
+              nombresInsumo.TryGetValue(lote.InsumoId.Value, out var nombreInsumo)
+                ? nombreInsumo
+                : "Sin asignar";
+        return vm;
+    }
 
     private static DateTime NormalizarFechaUtc(DateTime? fecha) =>
         DateTime.SpecifyKind(fecha!.Value, DateTimeKind.Utc);
@@ -169,6 +225,8 @@ public class LoteController(
     {
         CodigoLote = vm.CodigoLote.Trim(),
         TipoLote = vm.TipoLote,
+        ProductoId = vm.ProductoId,
+        InsumoId = vm.InsumoId,
         FechaProduccion = NormalizarFechaUtc(vm.FechaProduccion),
         FechaVencimiento = NormalizarFechaUtc(vm.FechaVencimiento),
         CantidadInicial = vm.CantidadInicial!.Value,

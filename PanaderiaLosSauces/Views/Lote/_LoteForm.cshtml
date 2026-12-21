@@ -28,12 +28,28 @@
             </div>
             <div class="col-12 col-md-6">
                 <label asp-for="TipoLote" class="form-label"></label>
-                <select asp-for="TipoLote" class="form-select" required>
+                <select asp-for="TipoLote" class="form-select" data-lote-tipo required>
                     <option value="">Selecciona un tipo</option>
                     <option value="Producto">Producto</option>
                     <option value="Insumo">Insumo</option>
                 </select>
                 <span asp-validation-for="TipoLote" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-6" data-lote-relacion="Producto" hidden="@(Model.TipoLote != "Producto")">
+                <label asp-for="ProductoId" class="form-label"></label>
+                <select asp-for="ProductoId" asp-items="Model.Productos" class="form-select"
+                        disabled="@(Model.TipoLote != "Producto")">
+                    <option value="">Selecciona un producto</option>
+                </select>
+                <span asp-validation-for="ProductoId" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-6" data-lote-relacion="Insumo" hidden="@(Model.TipoLote != "Insumo")">
+                <label asp-for="InsumoId" class="form-label"></label>
+                <select asp-for="InsumoId" asp-items="Model.Insumos" class="form-select"
+                        disabled="@(Model.TipoLote != "Insumo")">
+                    <option value="">Selecciona un insumo</option>
+                </select>
+                <span asp-validation-for="InsumoId" class="text-danger"></span>
             </div>
             <div class="col-12 col-md-6">
                 <label asp-for="FechaProduccion" class="form-label"></label>

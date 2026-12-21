@@ -14,7 +14,23 @@
 
     const pintar = (contenido, html) => {
         contenido.innerHTML = html;
-        window.jQuery?.validator?.unobtrusive.parse(contenido.querySelector('form'));
+        const form = contenido.querySelector('form');
+        window.jQuery?.validator?.unobtrusive.parse(form);
+
+        const tipoLote = form?.querySelector('[data-lote-tipo]');
+        if (tipoLote) {
+            const actualizarRelacion = limpiar => {
+                form.querySelectorAll('[data-lote-relacion]').forEach(grupo => {
+                    const activo = grupo.dataset.loteRelacion === tipoLote.value;
+                    const selector = grupo.querySelector('select');
+                    grupo.hidden = !activo;
+                    selector.disabled = !activo;
+                    if (limpiar && !activo) selector.value = '';
+                });
+            };
+            tipoLote.addEventListener('change', () => actualizarRelacion(true));
+            actualizarRelacion(false);
+        }
     };
 
     // ----- Abrir modal: rellenar campos y/o cargar el formulario -----

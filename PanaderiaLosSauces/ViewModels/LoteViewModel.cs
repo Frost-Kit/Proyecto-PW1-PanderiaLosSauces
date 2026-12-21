@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace PanaderiaLosSauces.ViewModels;
 
@@ -15,6 +16,16 @@ public class LoteViewModel : IValidatableObject
     [RegularExpression("^(Producto|Insumo)$", ErrorMessage = "Selecciona un tipo de lote válido.")]
     [Display(Name = "Tipo de lote")]
     public string TipoLote { get; set; } = string.Empty;
+
+    [Display(Name = "Producto")]
+    public int? ProductoId { get; set; }
+
+    [Display(Name = "Insumo")]
+    public int? InsumoId { get; set; }
+
+    public string NombreRelacionado { get; set; } = string.Empty;
+    public IEnumerable<SelectListItem> Productos { get; set; } = Enumerable.Empty<SelectListItem>();
+    public IEnumerable<SelectListItem> Insumos { get; set; } = Enumerable.Empty<SelectListItem>();
 
     [Required(ErrorMessage = "La fecha de producción es obligatoria.")]
     [Display(Name = "Fecha de producción")]
@@ -45,6 +56,18 @@ public class LoteViewModel : IValidatableObject
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
+        if (TipoLote == "Producto" && ProductoId is null or < 1)
+            yield return new ValidationResult("Selecciona el producto al que pertenece el lote.", [nameof(ProductoId)]);
+
+        if (TipoLote == "Insumo" && InsumoId is null or < 1)
+            yield return new ValidationResult("Selecciona el insumo al que pertenece el lote.", [nameof(InsumoId)]);
+
+        if (TipoLote == "Producto" && InsumoId.HasValue)
+            yield return new ValidationResult("Un lote de producto no puede estar asociado a un insumo.", [nameof(InsumoId)]);
+
+        if (TipoLote == "Insumo" && ProductoId.HasValue)
+            yield return new ValidationResult("Un lote de insumo no puede estar asociado a un producto.", [nameof(ProductoId)]);
+
         if (FechaProduccion is not null && FechaVencimiento is not null &&
             FechaVencimiento < FechaProduccion)
         {

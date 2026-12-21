@@ -44,7 +44,7 @@ else if (lotes.Count > 0)
                                 <partial name="Partials/_EstadoBadge" model="lote.Estado" />
                             </div>
                             <dl class="card-item__datos">
-                                <div class="card-item__dato"><dt>Tipo</dt><dd>@lote.TipoLote</dd></div>
+                                <div class="card-item__dato"><dt>@lote.TipoLote</dt><dd>@lote.NombreRelacionado</dd></div>
                                 <div class="card-item__dato"><dt>Producción</dt><dd>@lote.FechaProduccion?.ToString("d")</dd></div>
                                 <div class="card-item__dato"><dt>Vencimiento</dt><dd>@lote.FechaVencimiento?.ToString("d")</dd></div>
                                 <div class="card-item__dato"><dt>Cantidad</dt><dd>@lote.CantidadActual?.ToString("N2") / @lote.CantidadInicial?.ToString("N2")</dd></div>
@@ -74,7 +74,7 @@ else if (lotes.Count > 0)
                 <thead>
                     <tr>
                         <th scope="col">Código</th>
-                        <th scope="col">Tipo</th>
+                        <th scope="col">Producto / insumo</th>
                         <th scope="col">Producción</th>
                         <th scope="col">Vencimiento</th>
                         <th scope="col" class="text-end">Disponible / inicial</th>
@@ -88,7 +88,7 @@ else if (lotes.Count > 0)
                     {
                         <tr>
                             <td class="fw-semibold">@lote.CodigoLote</td>
-                            <td>@lote.TipoLote</td>
+                            <td>@lote.NombreRelacionado <span class="text-body-secondary">(@lote.TipoLote)</span></td>
                             <td>@lote.FechaProduccion?.ToString("d")</td>
                             <td>@lote.FechaVencimiento?.ToString("d")</td>
                             <td class="text-end">@lote.CantidadActual?.ToString("N2") / @lote.CantidadInicial?.ToString("N2")</td>

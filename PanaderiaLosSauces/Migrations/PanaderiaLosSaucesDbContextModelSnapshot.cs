@@ -609,12 +609,22 @@ namespace PanaderiaLosSauces.Migrations
                     b.Property<DateTime>("FechaVencimiento")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<int?>("InsumoId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("ProductoId")
+                        .HasColumnType("integer");
+
                     b.Property<string>("TipoLote")
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("InsumoId");
+
+                    b.HasIndex("ProductoId");
 
                     b.ToTable("Lotes");
 
@@ -629,6 +639,7 @@ namespace PanaderiaLosSauces.Migrations
                             Estado = (byte)1,
                             FechaProduccion = new DateTime(2026, 12, 8, 6, 0, 0, 0, DateTimeKind.Utc),
                             FechaVencimiento = new DateTime(2026, 12, 11, 6, 0, 0, 0, DateTimeKind.Utc),
+                            ProductoId = 1,
                             TipoLote = "Producto"
                         },
                         new
@@ -641,6 +652,7 @@ namespace PanaderiaLosSauces.Migrations
                             Estado = (byte)1,
                             FechaProduccion = new DateTime(2026, 12, 8, 6, 30, 0, 0, DateTimeKind.Utc),
                             FechaVencimiento = new DateTime(2026, 12, 12, 6, 30, 0, 0, DateTimeKind.Utc),
+                            ProductoId = 2,
                             TipoLote = "Producto"
                         },
                         new
@@ -653,6 +665,7 @@ namespace PanaderiaLosSauces.Migrations
                             Estado = (byte)1,
                             FechaProduccion = new DateTime(2026, 12, 1, 10, 0, 0, 0, DateTimeKind.Utc),
                             FechaVencimiento = new DateTime(2027, 6, 1, 10, 0, 0, 0, DateTimeKind.Utc),
+                            InsumoId = 3,
                             TipoLote = "Insumo"
                         });
                 });
@@ -1405,6 +1418,21 @@ namespace PanaderiaLosSauces.Migrations
                         .IsRequired();
 
                     b.Navigation("Categoria");
+                });
+
+            modelBuilder.Entity("PanaderiaLosSauces.Models.Lote", b =>
+                {
+                    b.HasOne("PanaderiaLosSauces.Models.Insumo", "Insumo")
+                        .WithMany()
+                        .HasForeignKey("InsumoId");
+
+                    b.HasOne("PanaderiaLosSauces.Models.Producto", "Producto")
+                        .WithMany()
+                        .HasForeignKey("ProductoId");
+
+                    b.Navigation("Insumo");
+
+                    b.Navigation("Producto");
                 });
 
             modelBuilder.Entity("PanaderiaLosSauces.Models.Producto", b =>

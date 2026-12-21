@@ -215,21 +215,21 @@ public class PanaderiaLosSaucesDbContext(DbContextOptions<PanaderiaLosSaucesDbCo
         modelBuilder.Entity<Lote>().HasData(
             new Lote
             {
-                Id = 1, CodigoLote = "LOT-PROD-001", TipoLote = "Producto",
+                Id = 1, CodigoLote = "LOT-PROD-001", TipoLote = "Producto", ProductoId = 1,
                 FechaProduccion = new DateTime(2026, 12, 8, 6, 0, 0, DateTimeKind.Utc),
                 FechaVencimiento = new DateTime(2026, 12, 11, 6, 0, 0, DateTimeKind.Utc),
                 CantidadInicial = 100.00m, CantidadActual = 80.00m, CostoUnitario = 0.45m, Estado = 1
             },
             new Lote
             {
-                Id = 2, CodigoLote = "LOT-PROD-002", TipoLote = "Producto",
+                Id = 2, CodigoLote = "LOT-PROD-002", TipoLote = "Producto", ProductoId = 2,
                 FechaProduccion = new DateTime(2026, 12, 8, 6, 30, 0, DateTimeKind.Utc),
                 FechaVencimiento = new DateTime(2026, 12, 12, 6, 30, 0, DateTimeKind.Utc),
                 CantidadInicial = 50.00m, CantidadActual = 40.00m, CostoUnitario = 1.20m, Estado = 1
             },
             new Lote
             {
-                Id = 3, CodigoLote = "LOT-INS-001", TipoLote = "Insumo",
+                Id = 3, CodigoLote = "LOT-INS-001", TipoLote = "Insumo", InsumoId = 3,
                 FechaProduccion = new DateTime(2026, 12, 1, 10, 0, 0, DateTimeKind.Utc),
                 FechaVencimiento = new DateTime(2027, 6, 1, 10, 0, 0, DateTimeKind.Utc),
                 CantidadInicial = 50.00m, CantidadActual = 45.00m, CostoUnitario = 9.00m, Estado = 1
