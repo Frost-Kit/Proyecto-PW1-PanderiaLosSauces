@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -23,16 +24,41 @@ public class LoteController(
 {
     [HttpGet("")]
     [HttpGet("index")]
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? tipo, string? buscar)
     {
-        var lotes = await loteRepository.GetAllAsync();
+        var lotes = (await loteRepository.GetAllAsync()).ToList();
         var productos = (await productoRepository.GetAllAsync()).ToDictionary(item => item.Id, item => item.Nombre);
         var insumos = (await insumoRepository.GetAllAsync()).ToDictionary(item => item.Id, item => item.Nombre);
         var lotesProducto = (await loteProductoRepository.GetAllAsync())
             .ToDictionary(item => item.Id, item => item.ProductoId);
         var lotesInsumo = (await loteInsumoRepository.GetAllAsync())
             .ToDictionary(item => item.Id, item => item.InsumoId);
-        return View(lotes.Select(lote => MapearListado(lote, productos, insumos, lotesProducto, lotesInsumo)).ToList());
+        var listado = lotes
+            .Select(lote => MapearListado(lote, productos, insumos, lotesProducto, lotesInsumo))
+            .OrderBy(lote => lote.CodigoLote, StringComparer.CurrentCultureIgnoreCase)
+            .ToList();
+
+        tipo = tipo is "Producto" or "Insumo" ? tipo : string.Empty;
+        buscar = buscar?.Trim() ?? string.Empty;
+
+        if (!string.IsNullOrEmpty(tipo))
+            listado = listado.Where(lote => lote.TipoLote == tipo).ToList();
+
+        if (!string.IsNullOrEmpty(buscar))
+        {
+            var comparador = CultureInfo.CurrentCulture.CompareInfo;
+            const CompareOptions opcionesBusqueda = CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace;
+            listado = listado
+                .Where(lote =>
+                    comparador.IndexOf(lote.NombreRelacionado, buscar, opcionesBusqueda) >= 0 ||
+                    comparador.IndexOf(lote.CodigoLote, buscar, opcionesBusqueda) >= 0)
+                .ToList();
+        }
+
+        ViewData["TieneLotes"] = lotes.Count > 0;
+        ViewData["FiltroTipoLote"] = tipo;
+        ViewData["BusquedaLote"] = buscar;
+        return View(listado);
     }
 
     [HttpGet("formulario")]
