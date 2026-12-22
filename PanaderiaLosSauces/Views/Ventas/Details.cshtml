@@ -95,7 +95,7 @@
                     </strong>
 
                     <p class="mb-0">
-                        @Model.FechaVenta.ToString("dd/MM/yyyy")
+                        @Model.FechaVenta.AddHours(-4).ToString("dd/MM/yyyy HH:mm")
                     </p>
 
                 </div>

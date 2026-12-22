@@ -81,7 +81,7 @@
                                 <td>@venta.Id</td>
 
                                 <td>
-                                    @venta.FechaVenta.ToString("dd/MM/yyyy")
+                                    @venta.FechaVenta.AddHours(-4).ToString("dd/MM/yyyy HH:mm")
                                 </td>
 
                                 <td>
