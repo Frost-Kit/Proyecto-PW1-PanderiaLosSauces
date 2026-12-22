@@ -1,0 +1,83 @@
+@model CompraDetalleViewModel
+
+@{
+    var esAdmin = User.IsInRole("Administrador");
+}
+
+<div class="modal-header">
+    <div class="d-flex flex-wrap align-items-center gap-2">
+        <h1 class="modal-title fs-5 mb-0" id="tituloDetalles">
+            <i class="bi bi-receipt me-2" aria-hidden="true"></i>Detalle de compra #@Model.Id
+        </h1>
+        <partial name="Partials/_EstadoBadge" model="Model.Estado" />
+    </div>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+</div>
+
+<div class="modal-body">
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-6">
+            <div class="text-body-secondary small">Proveedor</div>
+            <div class="fw-semibold">@Model.ProveedorNombre</div>
+        </div>
+        <div class="col-12 col-sm-6">
+            <div class="text-body-secondary small">Personal responsable</div>
+            <div class="fw-semibold">@Model.PersonalNombre</div>
+        </div>
+        <div class="col-6">
+            <div class="text-body-secondary small">Fecha de compra</div>
+            <div class="fw-semibold">@Model.FechaCompra.ToString("dd/MM/yyyy")</div>
+        </div>
+        <div class="col-6">
+            <div class="text-body-secondary small">Registrado por</div>
+            <div class="fw-semibold">@(string.IsNullOrWhiteSpace(Model.UsuarioId) ? "—" : Model.UsuarioId)</div>
+        </div>
+    </div>
+
+    <h2 class="h6 mb-2">
+        <i class="bi bi-list-ul me-1" aria-hidden="true"></i>Insumos comprados
+    </h2>
+
+    <div class="table-responsive">
+        <table class="table table-hover table-striped table-bordered align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th scope="col">Insumo</th>
+                    <th scope="col">Unidad</th>
+                    <th scope="col" class="text-end">Cantidad</th>
+                    <th scope="col" class="text-end">Costo unit. (Bs.)</th>
+                    <th scope="col" class="text-end">Subtotal (Bs.)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var detalle in Model.Detalles)
+                {
+                    <tr>
+                        <td class="fw-semibold">@detalle.InsumoNombre</td>
+                        <td>@detalle.UnidadMedida</td>
+                        <td class="text-end">@detalle.Cantidad.ToString("N2")</td>
+                        <td class="text-end">@detalle.CostoUnitario.ToString("N2")</td>
+                        <td class="text-end fw-semibold">@detalle.Subtotal.ToString("N2")</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4" class="text-end fw-bold">Total (Bs.):</td>
+                    <td class="text-end fw-bold fs-6">Bs. @Model.Total.ToString("N2")</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+
+<div class="modal-footer">
+    @if (esAdmin)
+    {
+        <button type="button" class="btn btn-soft-primary me-auto"
+                data-bs-toggle="modal" data-bs-target="#modalFormulario" data-id="@Model.Id">
+            <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Editar compra
+        </button>
+    }
+    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" autofocus>Cerrar</button>
+</div>

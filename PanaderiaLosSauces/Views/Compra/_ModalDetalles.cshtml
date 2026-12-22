@@ -1,0 +1,8 @@
+@* Contenedor del modal de detalles de compra. Se carga por AJAX mediante wwwroot/js/crud.js.
+   Abrir con: data-bs-toggle="modal" data-bs-target="#modalDetalles" data-id="..." *@
+<div class="modal fade" id="modalDetalles" tabindex="-1" aria-labelledby="tituloDetalles" aria-hidden="true"
+     data-form-url="@Url.Action("Detalles")">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <div class="modal-content"></div>
+    </div>
+</div>

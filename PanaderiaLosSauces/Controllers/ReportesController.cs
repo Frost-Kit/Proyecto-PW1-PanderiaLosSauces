@@ -17,6 +17,7 @@ public class ReportesController(IReporteService reporteService) : Controller
         return Ok(datos);
     }
 
+    [Authorize(Roles = "Administrador")]
     [HttpGet("ventas/pdf")]
     public async Task<IActionResult> DescargarVentasPdf()
     {
@@ -25,6 +26,7 @@ public class ReportesController(IReporteService reporteService) : Controller
         return File(pdf, "application/pdf", nombreArchivo);
     }
 
+    [Authorize(Roles = "Administrador")]
     [HttpGet("ventas/excel")]
     public async Task<IActionResult> DescargarVentasExcel()
     {
@@ -33,6 +35,7 @@ public class ReportesController(IReporteService reporteService) : Controller
         return File(excel, ExcelMime, nombreArchivo);
     }
 
+    [Authorize(Roles = "Administrador")]
     [HttpGet("compras/pdf")]
     public async Task<IActionResult> DescargarComprasPdf()
     {
@@ -41,6 +44,7 @@ public class ReportesController(IReporteService reporteService) : Controller
         return File(pdf, "application/pdf", nombreArchivo);
     }
 
+    [Authorize(Roles = "Administrador")]
     [HttpGet("compras/excel")]
     public async Task<IActionResult> DescargarComprasExcel()
     {

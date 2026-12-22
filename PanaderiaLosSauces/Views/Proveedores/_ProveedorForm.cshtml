@@ -1,0 +1,62 @@
+@model ProveedorViewModel
+
+@{
+    var esEdicion = Model.Id != 0;
+}
+
+<form id="formProveedor" asp-controller="Proveedores" asp-action="@(esEdicion ? "Actualizar" : "Crear")" method="post">
+    @if (esEdicion)
+    {
+        <input type="hidden" asp-for="Id" />
+    }
+
+    <div class="modal-header">
+        <h1 class="modal-title fs-5" id="tituloFormulario">
+            <i class="bi @(esEdicion ? "bi-pencil-square" : "bi-plus-circle") me-2" aria-hidden="true"></i>@(esEdicion ? "Editar proveedor" : "Nuevo proveedor")
+        </h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+    </div>
+
+    <div class="modal-body">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+        <div class="mb-3">
+            <label asp-for="Nombre" class="form-label"></label>
+            <input asp-for="Nombre" class="form-control" maxlength="100" autocomplete="off" placeholder="Ej: Molinos del Sur S.A." autofocus />
+            <span asp-validation-for="Nombre"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Direccion" class="form-label"></label>
+            <input asp-for="Direccion" class="form-control" maxlength="200" autocomplete="off" placeholder="Ej: Av. Las Américas #450" />
+            <span asp-validation-for="Direccion"></span>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-6 mb-3">
+                <label asp-for="NombreContacto" class="form-label"></label>
+                <input asp-for="NombreContacto" class="form-control" maxlength="100" autocomplete="off" placeholder="Ej: Carlos Méndez" />
+                <span asp-validation-for="NombreContacto"></span>
+            </div>
+
+            <div class="col-sm-6 mb-3">
+                <label asp-for="TelefonoContacto" class="form-label"></label>
+                <input asp-for="TelefonoContacto" type="tel" class="form-control" maxlength="20" autocomplete="off" placeholder="Ej: 71234567" />
+                <span asp-validation-for="TelefonoContacto"></span>
+            </div>
+        </div>
+
+        <div class="col-sm-6">
+            <label asp-for="Estado" class="form-label"></label>
+            <select asp-for="Estado" asp-items="EstadoOpciones.Items" class="form-select"></select>
+            <span asp-validation-for="Estado"></span>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-check-lg me-1" aria-hidden="true"></i>@(esEdicion ? "Guardar cambios" : "Guardar proveedor")
+        </button>
+    </div>
+</form>
