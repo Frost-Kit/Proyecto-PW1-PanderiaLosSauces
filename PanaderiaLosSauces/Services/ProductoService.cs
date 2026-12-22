@@ -105,14 +105,14 @@ public class ProductoService(IProductoRepository productoRepository, ICategoriaR
         'L' => new ProductoViewModel
         {
             Id = p.Id, Nombre = p.Nombre, Descripcion = p.Descripcion,
-            PrecioVenta = p.PrecioVenta, StockActual = p.StockActual,
-            Estado = p.Estado, CategoriaId = 0,
+            PrecioVenta = p.PrecioVenta, StockActual = p.CalcularStockDisponible(),
+            Estado = (byte)(p.CalcularStockDisponible() == 0? 3:1), CategoriaId = 0,
             NombreCategoria = p.Categoria?.Nombre ?? string.Empty
         },
         'C' => new ProductoViewModel
         {
             Id = p.Id, Nombre = p.Nombre, Descripcion = p.Descripcion,
-            PrecioVenta = p.PrecioVenta, StockActual = p.StockActual,
+            PrecioVenta = p.PrecioVenta,
             Estado = p.Estado, CategoriaId = p.CategoriaId,
             NombreCategoria = p.Categoria?.Nombre ?? string.Empty
         },
@@ -124,7 +124,6 @@ public class ProductoService(IProductoRepository productoRepository, ICategoriaR
         p.Nombre = TextInfo.ToTitleCase(vm.Nombre.Trim().ToLowerInvariant());
         p.Descripcion = string.IsNullOrWhiteSpace(vm.Descripcion) ? null : vm.Descripcion.Trim();
         p.PrecioVenta = vm.PrecioVenta;
-        p.StockActual = vm.StockActual;
         p.Estado = vm.Estado;
         p.CategoriaId = vm.CategoriaId;
     }

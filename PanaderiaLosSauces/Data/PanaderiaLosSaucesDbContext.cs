@@ -198,9 +198,9 @@ public class PanaderiaLosSaucesDbContext(DbContextOptions<PanaderiaLosSaucesDbCo
 
         // 7. Productos
         modelBuilder.Entity<Producto>().HasData(
-            new Producto { Id = 1, Nombre = "Pan Marraqueta", Descripcion = "Pan crujiente tradicional", PrecioVenta = 1.00m, StockActual = 100, Estado = 1, CategoriaId = 1 },
-            new Producto { Id = 2, Nombre = "Pan Integral", Descripcion = "Pan saludable de harina integral", PrecioVenta = 2.50m, StockActual = 50, Estado = 1, CategoriaId = 1 },
-            new Producto { Id = 3, Nombre = "Empanada de Queso", Descripcion = "Empanada horneada rellena de queso", PrecioVenta = 5.00m, StockActual = 40, Estado = 1, CategoriaId = 2 }
+            new Producto { Id = 1, Nombre = "Pan Marraqueta", Descripcion = "Pan crujiente tradicional", PrecioVenta = 1.00m, Estado = 1, CategoriaId = 1 },
+            new Producto { Id = 2, Nombre = "Pan Integral", Descripcion = "Pan saludable de harina integral", PrecioVenta = 2.50m, Estado = 1, CategoriaId = 1 },
+            new Producto { Id = 3, Nombre = "Empanada de Queso", Descripcion = "Empanada horneada rellena de queso", PrecioVenta = 5.00m, Estado = 1, CategoriaId = 2 }
         );
 
         // 8. Recetas

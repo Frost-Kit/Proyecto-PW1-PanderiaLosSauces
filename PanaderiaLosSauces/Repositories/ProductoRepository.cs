@@ -13,6 +13,8 @@ public class ProductoRepository(PanaderiaLosSaucesDbContext context)
     {
         var query = _context.Productos.AsNoTracking()
             .Include(p => p.Categoria)
+            .Include(p => p.Lotes)
+                .ThenInclude(p => p.Lote)
             .Where(p => p.Estado != Estados.Eliminado);
 
         if (!string.IsNullOrWhiteSpace(buscar))
@@ -28,4 +30,13 @@ public class ProductoRepository(PanaderiaLosSaucesDbContext context)
 
         return await query.OrderBy(p => p.Id).ToListAsync();
     }
+
+    public async Task<IEnumerable<Producto>> DarActivosAsync() 
+        => await _context.Productos
+            .Include(p => p.Categoria)
+            .Include(p => p.Lotes)
+                .ThenInclude(p => p.Lote)
+            .Where(p => p.Estado != Estados.Eliminado)
+            .OrderBy(p => p.Id).ToListAsync();
+    
 }

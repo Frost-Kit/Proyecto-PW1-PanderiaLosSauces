@@ -13,13 +13,13 @@ public class VentasController : Controller
     private readonly IVentaRepository _ventaRepository;
     private readonly IRepository<Cliente> _clienteRepository;
     private readonly IRepository<Personal> _personalRepository;
-    private readonly IRepository<Producto> _productoRepository;
+    private readonly IProductoRepository _productoRepository;
 
     public VentasController(
         IVentaRepository ventaRepository,
         IRepository<Cliente> clienteRepository,
         IRepository<Personal> personalRepository,
-        IRepository<Producto> productoRepository)
+        IProductoRepository productoRepository)
     {
         _ventaRepository = ventaRepository;
         _clienteRepository = clienteRepository;
@@ -165,9 +165,7 @@ public class VentasController : Controller
             .GetAllAsync();
 
         var productos = (await _productoRepository
-            .GetAllAsync())
-            .Where(p => p.Estado == Estados.Activo)
-            .ToList();
+            .DarActivosAsync());
 
         // Lista de clientes.
         model.Clientes = clientes.Select(c =>
