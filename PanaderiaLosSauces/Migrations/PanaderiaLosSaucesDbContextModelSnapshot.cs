@@ -187,37 +187,142 @@ namespace PanaderiaLosSauces.Migrations
                         new
                         {
                             Id = 1,
-                            Descripcion = "Control total del sistema y finanzas",
+                            Descripcion = "Control total del sistema, finanzas y gestión general",
                             Estado = (byte)1,
                             Nombre = "Administrador"
                         },
                         new
                         {
                             Id = 2,
-                            Descripcion = "Encargado de producción, recetas y lotes",
+                            Descripcion = "Encargado de producción, amasado, recetas y lotes",
                             Estado = (byte)1,
                             Nombre = "Panadero"
                         },
                         new
                         {
                             Id = 3,
-                            Descripcion = "lo que hace sistemas",
+                            Descripcion = "Soporte técnico, infraestructura y administración de cuentas",
                             Estado = (byte)1,
                             Nombre = "Sistemas"
                         },
                         new
                         {
                             Id = 4,
-                            Descripcion = "Los panas de recursos humanos",
+                            Descripcion = "Gestión del personal, turnos, contratos y asistencias",
                             Estado = (byte)1,
                             Nombre = "RRHH"
                         },
                         new
                         {
                             Id = 5,
-                            Descripcion = "Atención al cliente y registro de ventas",
+                            Descripcion = "Atención al cliente en mostrador y registro de ventas",
                             Estado = (byte)1,
                             Nombre = "Cajero"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Descripcion = "Dirección técnica del obrador y control de masa madre",
+                            Estado = (byte)1,
+                            Nombre = "Maestro Panadero"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Descripcion = "Elaboración de tortas, pastelería fina y postres fríos",
+                            Estado = (byte)1,
+                            Nombre = "Maestro Pastelero"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Descripcion = "Preparación de masas dulces, rellenos y tartas diarias",
+                            Estado = (byte)1,
+                            Nombre = "Pastelero"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Descripcion = "Control de temperatura, vapor y tiempos de cocción en hornos",
+                            Estado = (byte)1,
+                            Nombre = "Hornero"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Descripcion = "Pesaje de insumos, mezclado y fermentación de masas base",
+                            Estado = (byte)1,
+                            Nombre = "Amasador"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Descripcion = "Producción de galletas, alfajores y masitas tradicionales",
+                            Estado = (byte)1,
+                            Nombre = "Repostero"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Descripcion = "Acabado artístico, glaseados y pedidos personalizados",
+                            Estado = (byte)1,
+                            Nombre = "Decorador de Tortas"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Descripcion = "Apoyo en boleado, estibado de latas y limpieza de obrador",
+                            Estado = (byte)1,
+                            Nombre = "Ayudante de Panadería"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Descripcion = "Preparación de ingredientes, frutas y montaje de postres",
+                            Estado = (byte)1,
+                            Nombre = "Ayudante de Pastelería"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Descripcion = "Negociación con proveedores y reposición de insumos",
+                            Estado = (byte)1,
+                            Nombre = "Encargado de Compras"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Descripcion = "Recepción, almacenamiento FEFO y control de stock de insumos",
+                            Estado = (byte)1,
+                            Nombre = "Almacenero"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Descripcion = "Supervisión de inocuidad, fechas de vencimiento y mermas",
+                            Estado = (byte)1,
+                            Nombre = "Control de Calidad"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Descripcion = "Empaque de productos terminados y preparación de pedidos",
+                            Estado = (byte)1,
+                            Nombre = "Despachador"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Descripcion = "Entrega de pedidos a cafeterías, hoteles y clientes mayoristas",
+                            Estado = (byte)1,
+                            Nombre = "Repartidor"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Descripcion = "Coordinación operativa del equipo en madrugada y tarde",
+                            Estado = (byte)1,
+                            Nombre = "Supervisor de Turno"
                         });
                 });
 
@@ -249,23 +354,142 @@ namespace PanaderiaLosSauces.Migrations
                         new
                         {
                             Id = 1,
-                            Descripcion = "Panes horneados diariamente",
+                            Descripcion = "Panes de corteza crujiente y miga tradicional horneados al día",
                             Estado = (byte)1,
                             Nombre = "Panes Artesanales"
                         },
                         new
                         {
                             Id = 2,
-                            Descripcion = "Tortas, empanadas y facturas",
+                            Descripcion = "Empanadas horneadas, facturas y masas dulces o saladas",
                             Estado = (byte)1,
                             Nombre = "Pastelería y Masas"
                         },
                         new
                         {
                             Id = 3,
-                            Descripcion = "Materia prima para producción",
+                            Descripcion = "Materia prima general y huevos frescos para producción diaria",
                             Estado = (byte)1,
                             Nombre = "Insumos de Panadería"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Descripcion = "Panes de grano entero, avena, semillas y fermentación lenta",
+                            Estado = (byte)1,
+                            Nombre = "Panes Integrales y Especiales"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Descripcion = "Medialunas, croissants, rollos de canela y masas laminadas",
+                            Estado = (byte)1,
+                            Nombre = "Bollería y Hojaldres"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Descripcion = "Tortas enteras, bizcochos y pastelería para celebraciones",
+                            Estado = (byte)1,
+                            Nombre = "Tortas y Pasteles"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Descripcion = "Alfajores, galletas caseras y masitas tradicionales de mantequilla",
+                            Estado = (byte)1,
+                            Nombre = "Galletas y Masitas Secas"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Descripcion = "Cuñapés, salteñas, humintas, rosquetes y empanadas blanqueadas",
+                            Estado = (byte)1,
+                            Nombre = "Masas Típicas Bolivianas"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Descripcion = "Panes lactales, integrales de molde y brioche para hamburguesa",
+                            Estado = (byte)1,
+                            Nombre = "Panes de Molde y Sándwich"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Descripcion = "Pies, cheesecakes, tartaletas frutales y postres refrigerados",
+                            Estado = (byte)1,
+                            Nombre = "Postres Fríos y Tartas"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Descripcion = "Bandejas de bocaditos salados y dulces para reuniones y catering",
+                            Estado = (byte)1,
+                            Nombre = "Bocaditos para Eventos"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Descripcion = "Panetones, roscas festivas y especialidades de época",
+                            Estado = (byte)1,
+                            Nombre = "Panadería de Temporada"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Descripcion = "Harinas de trigo 000, 0000, integral, almidón de yuca y avena",
+                            Estado = (byte)1,
+                            Nombre = "Harinas y Cereales"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Descripcion = "Mantequilla, leche fresca, crema de leche, quesos y dulce de leche",
+                            Estado = (byte)1,
+                            Nombre = "Lácteos y Derivados"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Descripcion = "Azúcar blanca, morena, impalpable y miel natural de abeja",
+                            Estado = (byte)1,
+                            Nombre = "Endulzantes y Azúcares"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Descripcion = "Levadura fresca prensada, levadura seca y polvo de hornear",
+                            Estado = (byte)1,
+                            Nombre = "Levaduras y Leudantes"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Descripcion = "Cacao amargo en polvo y chocolates de cobertura para repostería",
+                            Estado = (byte)1,
+                            Nombre = "Chocolates y Cacao"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Descripcion = "Nueces, almendras, pasas y frutas confitadas seleccionadas",
+                            Estado = (byte)1,
+                            Nombre = "Frutas y Frutos Secos"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Descripcion = "Manteca vegetal, margarina de hojaldre y aceites refinados",
+                            Estado = (byte)1,
+                            Nombre = "Grasas y Aceites"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Descripcion = "Sal yodada, canela molida, anís y esencias naturales",
+                            Estado = (byte)1,
+                            Nombre = "Especias y Esencias"
                         });
                 });
 
@@ -310,30 +534,240 @@ namespace PanaderiaLosSauces.Migrations
                         {
                             Id = 1,
                             Estado = (byte)1,
-                            FechaCompra = new DateTime(2026, 12, 1, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FechaCompra = new DateTime(2026, 11, 25, 9, 15, 0, 0, DateTimeKind.Utc),
                             PersonalId = 1,
                             ProveedorId = 1,
-                            Total = 450.00m,
+                            Total = 1310.0000m,
                             UsuarioId = "admin"
                         },
                         new
                         {
                             Id = 2,
                             Estado = (byte)1,
-                            FechaCompra = new DateTime(2026, 12, 2, 11, 30, 0, 0, DateTimeKind.Utc),
+                            FechaCompra = new DateTime(2026, 11, 26, 10, 30, 0, 0, DateTimeKind.Utc),
                             PersonalId = 1,
                             ProveedorId = 2,
-                            Total = 320.00m,
+                            Total = 980.0000m,
                             UsuarioId = "admin"
                         },
                         new
                         {
                             Id = 3,
                             Estado = (byte)1,
-                            FechaCompra = new DateTime(2026, 12, 3, 9, 15, 0, 0, DateTimeKind.Utc),
+                            FechaCompra = new DateTime(2026, 11, 27, 11, 0, 0, 0, DateTimeKind.Utc),
                             PersonalId = 1,
                             ProveedorId = 3,
-                            Total = 280.00m,
+                            Total = 754.0000m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Estado = (byte)1,
+                            FechaCompra = new DateTime(2026, 11, 28, 8, 45, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 20,
+                            ProveedorId = 4,
+                            Total = 950.0000m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Estado = (byte)1,
+                            FechaCompra = new DateTime(2026, 11, 29, 7, 30, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 21,
+                            ProveedorId = 5,
+                            Total = 540.0000m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Estado = (byte)1,
+                            FechaCompra = new DateTime(2026, 12, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 1,
+                            ProveedorId = 6,
+                            Total = 1260.0000m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Estado = (byte)1,
+                            FechaCompra = new DateTime(2026, 12, 2, 10, 15, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 20,
+                            ProveedorId = 7,
+                            Total = 1610.0000m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Estado = (byte)1,
+                            FechaCompra = new DateTime(2026, 12, 3, 9, 30, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 20,
+                            ProveedorId = 8,
+                            Total = 870.0000m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Estado = (byte)1,
+                            FechaCompra = new DateTime(2026, 12, 4, 14, 20, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 1,
+                            ProveedorId = 9,
+                            Total = 1616.0000m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Estado = (byte)1,
+                            FechaCompra = new DateTime(2026, 12, 5, 11, 10, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 20,
+                            ProveedorId = 10,
+                            Total = 1208.0000m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Estado = (byte)1,
+                            FechaCompra = new DateTime(2026, 12, 6, 15, 0, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 20,
+                            ProveedorId = 11,
+                            Total = 1140.0000m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Estado = (byte)1,
+                            FechaCompra = new DateTime(2026, 12, 7, 8, 20, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 21,
+                            ProveedorId = 12,
+                            Total = 960.0000m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Estado = (byte)1,
+                            FechaCompra = new DateTime(2026, 12, 8, 9, 45, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 1,
+                            ProveedorId = 13,
+                            Total = 1548.0000m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Estado = (byte)1,
+                            FechaCompra = new DateTime(2026, 12, 9, 10, 30, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 20,
+                            ProveedorId = 14,
+                            Total = 792.0000m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Estado = (byte)1,
+                            FechaCompra = new DateTime(2026, 12, 10, 8, 50, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 1,
+                            ProveedorId = 15,
+                            Total = 1736.0000m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Estado = (byte)1,
+                            FechaCompra = new DateTime(2026, 12, 11, 14, 10, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 20,
+                            ProveedorId = 17,
+                            Total = 664.0000m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Estado = (byte)1,
+                            FechaCompra = new DateTime(2026, 12, 12, 11, 25, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 21,
+                            ProveedorId = 18,
+                            Total = 333.0000m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Estado = (byte)1,
+                            FechaCompra = new DateTime(2026, 12, 14, 8, 15, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 20,
+                            ProveedorId = 20,
+                            Total = 1712.5000m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Estado = (byte)1,
+                            FechaCompra = new DateTime(2026, 12, 15, 10, 40, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 1,
+                            ProveedorId = 21,
+                            Total = 1310.0000m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Estado = (byte)1,
+                            FechaCompra = new DateTime(2026, 12, 16, 9, 30, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 20,
+                            ProveedorId = 22,
+                            Total = 1104.0000m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Estado = (byte)1,
+                            FechaCompra = new DateTime(2026, 12, 17, 7, 45, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 21,
+                            ProveedorId = 5,
+                            Total = 633.6000m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Estado = (byte)1,
+                            FechaCompra = new DateTime(2026, 12, 18, 14, 30, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 1,
+                            ProveedorId = 9,
+                            Total = 1732.0000m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            Estado = (byte)1,
+                            FechaCompra = new DateTime(2026, 12, 19, 9, 20, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 20,
+                            ProveedorId = 13,
+                            Total = 1931.0000m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Estado = (byte)1,
+                            FechaCompra = new DateTime(2026, 12, 21, 8, 30, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 1,
+                            ProveedorId = 1,
+                            Total = 3115.2000m,
                             UsuarioId = "admin"
                         });
                 });
@@ -372,26 +806,450 @@ namespace PanaderiaLosSauces.Migrations
                         new
                         {
                             Id = 1,
-                            Cantidad = 50.00m,
+                            Cantidad = 100.00m,
                             CompraId = 1,
-                            CostoUnitario = 9.00m,
+                            CostoUnitario = 8.50m,
                             InsumoId = 1
                         },
                         new
                         {
                             Id = 2,
-                            Cantidad = 10.00m,
+                            Cantidad = 20.00m,
                             CompraId = 2,
-                            CostoUnitario = 32.00m,
+                            CostoUnitario = 36.00m,
                             InsumoId = 2
                         },
                         new
                         {
                             Id = 3,
-                            Cantidad = 40.00m,
+                            Cantidad = 80.00m,
                             CompraId = 3,
-                            CostoUnitario = 7.00m,
+                            CostoUnitario = 6.80m,
                             InsumoId = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Cantidad = 50.00m,
+                            CompraId = 1,
+                            CostoUnitario = 9.20m,
+                            InsumoId = 4
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Cantidad = 40.00m,
+                            CompraId = 2,
+                            CostoUnitario = 6.50m,
+                            InsumoId = 13
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Cantidad = 20.00m,
+                            CompraId = 3,
+                            CostoUnitario = 10.50m,
+                            InsumoId = 22
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Cantidad = 100.00m,
+                            CompraId = 4,
+                            CostoUnitario = 6.50m,
+                            InsumoId = 3
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Cantidad = 40.00m,
+                            CompraId = 4,
+                            CostoUnitario = 7.50m,
+                            InsumoId = 21
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Cantidad = 600.00m,
+                            CompraId = 5,
+                            CostoUnitario = 0.90m,
+                            InsumoId = 12
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Cantidad = 60.00m,
+                            CompraId = 6,
+                            CostoUnitario = 9.80m,
+                            InsumoId = 5
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Cantidad = 80.00m,
+                            CompraId = 6,
+                            CostoUnitario = 8.40m,
+                            InsumoId = 1
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Cantidad = 35.00m,
+                            CompraId = 7,
+                            CostoUnitario = 28.00m,
+                            InsumoId = 15
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Cantidad = 15.00m,
+                            CompraId = 7,
+                            CostoUnitario = 42.00m,
+                            InsumoId = 16
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Cantidad = 45.00m,
+                            CompraId = 8,
+                            CostoUnitario = 11.00m,
+                            InsumoId = 6
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Cantidad = 30.00m,
+                            CompraId = 8,
+                            CostoUnitario = 12.50m,
+                            InsumoId = 7
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Cantidad = 12.00m,
+                            CompraId = 9,
+                            CostoUnitario = 48.00m,
+                            InsumoId = 24
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Cantidad = 20.00m,
+                            CompraId = 9,
+                            CostoUnitario = 52.00m,
+                            InsumoId = 25
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Cantidad = 40.00m,
+                            CompraId = 10,
+                            CostoUnitario = 18.50m,
+                            InsumoId = 18
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Cantidad = 36.00m,
+                            CompraId = 10,
+                            CostoUnitario = 13.00m,
+                            InsumoId = 20
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Cantidad = 12.00m,
+                            CompraId = 11,
+                            CostoUnitario = 68.00m,
+                            InsumoId = 28
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Cantidad = 6.00m,
+                            CompraId = 11,
+                            CostoUnitario = 54.00m,
+                            InsumoId = 26
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Cantidad = 15.00m,
+                            CompraId = 12,
+                            CostoUnitario = 24.00m,
+                            InsumoId = 8
+                        },
+                        new
+                        {
+                            Id = 23,
+                            Cantidad = 10.00m,
+                            CompraId = 12,
+                            CostoUnitario = 38.00m,
+                            InsumoId = 9
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Cantidad = 10.00m,
+                            CompraId = 12,
+                            CostoUnitario = 22.00m,
+                            InsumoId = 10
+                        },
+                        new
+                        {
+                            Id = 25,
+                            Cantidad = 24.00m,
+                            CompraId = 13,
+                            CostoUnitario = 26.00m,
+                            InsumoId = 14
+                        },
+                        new
+                        {
+                            Id = 26,
+                            Cantidad = 30.00m,
+                            CompraId = 13,
+                            CostoUnitario = 23.00m,
+                            InsumoId = 17
+                        },
+                        new
+                        {
+                            Id = 27,
+                            Cantidad = 36.00m,
+                            CompraId = 13,
+                            CostoUnitario = 6.50m,
+                            InsumoId = 13
+                        },
+                        new
+                        {
+                            Id = 28,
+                            Cantidad = 18.00m,
+                            CompraId = 14,
+                            CostoUnitario = 44.00m,
+                            InsumoId = 23
+                        },
+                        new
+                        {
+                            Id = 29,
+                            Cantidad = 120.00m,
+                            CompraId = 15,
+                            CostoUnitario = 8.40m,
+                            InsumoId = 1
+                        },
+                        new
+                        {
+                            Id = 30,
+                            Cantidad = 80.00m,
+                            CompraId = 15,
+                            CostoUnitario = 9.10m,
+                            InsumoId = 4
+                        },
+                        new
+                        {
+                            Id = 31,
+                            Cantidad = 8.00m,
+                            CompraId = 16,
+                            CostoUnitario = 35.00m,
+                            InsumoId = 27
+                        },
+                        new
+                        {
+                            Id = 32,
+                            Cantidad = 25.00m,
+                            CompraId = 16,
+                            CostoUnitario = 10.20m,
+                            InsumoId = 22
+                        },
+                        new
+                        {
+                            Id = 33,
+                            Cantidad = 6.00m,
+                            CompraId = 16,
+                            CostoUnitario = 21.50m,
+                            InsumoId = 10
+                        },
+                        new
+                        {
+                            Id = 34,
+                            Cantidad = 50.00m,
+                            CompraId = 17,
+                            CostoUnitario = 2.50m,
+                            InsumoId = 11
+                        },
+                        new
+                        {
+                            Id = 35,
+                            Cantidad = 4.00m,
+                            CompraId = 17,
+                            CostoUnitario = 52.00m,
+                            InsumoId = 26
+                        },
+                        new
+                        {
+                            Id = 36,
+                            Cantidad = 25.00m,
+                            CompraId = 18,
+                            CostoUnitario = 35.50m,
+                            InsumoId = 2
+                        },
+                        new
+                        {
+                            Id = 37,
+                            Cantidad = 30.00m,
+                            CompraId = 18,
+                            CostoUnitario = 27.50m,
+                            InsumoId = 15
+                        },
+                        new
+                        {
+                            Id = 38,
+                            Cantidad = 35.00m,
+                            CompraId = 19,
+                            CostoUnitario = 22.00m,
+                            InsumoId = 19
+                        },
+                        new
+                        {
+                            Id = 39,
+                            Cantidad = 30.00m,
+                            CompraId = 19,
+                            CostoUnitario = 18.00m,
+                            InsumoId = 18
+                        },
+                        new
+                        {
+                            Id = 40,
+                            Cantidad = 50.00m,
+                            CompraId = 20,
+                            CostoUnitario = 9.60m,
+                            InsumoId = 5
+                        },
+                        new
+                        {
+                            Id = 41,
+                            Cantidad = 25.00m,
+                            CompraId = 20,
+                            CostoUnitario = 12.00m,
+                            InsumoId = 7
+                        },
+                        new
+                        {
+                            Id = 42,
+                            Cantidad = 30.00m,
+                            CompraId = 20,
+                            CostoUnitario = 10.80m,
+                            InsumoId = 6
+                        },
+                        new
+                        {
+                            Id = 43,
+                            Cantidad = 720.00m,
+                            CompraId = 21,
+                            CostoUnitario = 0.88m,
+                            InsumoId = 12
+                        },
+                        new
+                        {
+                            Id = 44,
+                            Cantidad = 16.00m,
+                            CompraId = 22,
+                            CostoUnitario = 51.00m,
+                            InsumoId = 25
+                        },
+                        new
+                        {
+                            Id = 45,
+                            Cantidad = 8.00m,
+                            CompraId = 22,
+                            CostoUnitario = 47.50m,
+                            InsumoId = 24
+                        },
+                        new
+                        {
+                            Id = 46,
+                            Cantidad = 8.00m,
+                            CompraId = 22,
+                            CostoUnitario = 67.00m,
+                            InsumoId = 28
+                        },
+                        new
+                        {
+                            Id = 47,
+                            Cantidad = 20.00m,
+                            CompraId = 23,
+                            CostoUnitario = 26.00m,
+                            InsumoId = 14
+                        },
+                        new
+                        {
+                            Id = 48,
+                            Cantidad = 14.00m,
+                            CompraId = 23,
+                            CostoUnitario = 41.50m,
+                            InsumoId = 16
+                        },
+                        new
+                        {
+                            Id = 49,
+                            Cantidad = 25.00m,
+                            CompraId = 23,
+                            CostoUnitario = 22.80m,
+                            InsumoId = 17
+                        },
+                        new
+                        {
+                            Id = 50,
+                            Cantidad = 40.00m,
+                            CompraId = 23,
+                            CostoUnitario = 6.50m,
+                            InsumoId = 13
+                        },
+                        new
+                        {
+                            Id = 51,
+                            Cantidad = 150.00m,
+                            CompraId = 24,
+                            CostoUnitario = 8.45m,
+                            InsumoId = 1
+                        },
+                        new
+                        {
+                            Id = 52,
+                            Cantidad = 70.00m,
+                            CompraId = 24,
+                            CostoUnitario = 9.15m,
+                            InsumoId = 4
+                        },
+                        new
+                        {
+                            Id = 53,
+                            Cantidad = 10.00m,
+                            CompraId = 24,
+                            CostoUnitario = 23.80m,
+                            InsumoId = 8
+                        },
+                        new
+                        {
+                            Id = 54,
+                            Cantidad = 50.00m,
+                            CompraId = 24,
+                            CostoUnitario = 6.70m,
+                            InsumoId = 3
+                        },
+                        new
+                        {
+                            Id = 55,
+                            Cantidad = 24.00m,
+                            CompraId = 24,
+                            CostoUnitario = 12.80m,
+                            InsumoId = 20
+                        },
+                        new
+                        {
+                            Id = 56,
+                            Cantidad = 15.00m,
+                            CompraId = 24,
+                            CostoUnitario = 21.80m,
+                            InsumoId = 19
                         });
                 });
 
@@ -428,16 +1286,667 @@ namespace PanaderiaLosSauces.Migrations
                         new
                         {
                             Id = 2,
-                            CantidadRequerida = 0.60m,
+                            CantidadRequerida = 0.15m,
                             InsumoId = 1,
                             RecetaId = 2
                         },
                         new
                         {
                             Id = 3,
-                            CantidadRequerida = 0.15m,
+                            CantidadRequerida = 0.06m,
                             InsumoId = 2,
                             RecetaId = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CantidadRequerida = 0.02m,
+                            InsumoId = 8,
+                            RecetaId = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CantidadRequerida = 0.01m,
+                            InsumoId = 11,
+                            RecetaId = 1
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CantidadRequerida = 0.45m,
+                            InsumoId = 5,
+                            RecetaId = 2
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CantidadRequerida = 0.02m,
+                            InsumoId = 8,
+                            RecetaId = 2
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CantidadRequerida = 0.25m,
+                            InsumoId = 1,
+                            RecetaId = 3
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CantidadRequerida = 0.18m,
+                            InsumoId = 15,
+                            RecetaId = 3
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CantidadRequerida = 0.45m,
+                            InsumoId = 1,
+                            RecetaId = 4
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CantidadRequerida = 0.12m,
+                            InsumoId = 15,
+                            RecetaId = 4
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CantidadRequerida = 0.08m,
+                            InsumoId = 18,
+                            RecetaId = 4
+                        },
+                        new
+                        {
+                            Id = 13,
+                            CantidadRequerida = 0.45m,
+                            InsumoId = 1,
+                            RecetaId = 5
+                        },
+                        new
+                        {
+                            Id = 14,
+                            CantidadRequerida = 0.12m,
+                            InsumoId = 18,
+                            RecetaId = 5
+                        },
+                        new
+                        {
+                            Id = 15,
+                            CantidadRequerida = 0.01m,
+                            InsumoId = 11,
+                            RecetaId = 5
+                        },
+                        new
+                        {
+                            Id = 16,
+                            CantidadRequerida = 0.48m,
+                            InsumoId = 1,
+                            RecetaId = 6
+                        },
+                        new
+                        {
+                            Id = 17,
+                            CantidadRequerida = 0.01m,
+                            InsumoId = 9,
+                            RecetaId = 6
+                        },
+                        new
+                        {
+                            Id = 18,
+                            CantidadRequerida = 0.05m,
+                            InsumoId = 18,
+                            RecetaId = 6
+                        },
+                        new
+                        {
+                            Id = 19,
+                            CantidadRequerida = 0.35m,
+                            InsumoId = 1,
+                            RecetaId = 7
+                        },
+                        new
+                        {
+                            Id = 20,
+                            CantidadRequerida = 0.01m,
+                            InsumoId = 8,
+                            RecetaId = 7
+                        },
+                        new
+                        {
+                            Id = 21,
+                            CantidadRequerida = 0.01m,
+                            InsumoId = 11,
+                            RecetaId = 7
+                        },
+                        new
+                        {
+                            Id = 22,
+                            CantidadRequerida = 0.35m,
+                            InsumoId = 1,
+                            RecetaId = 8
+                        },
+                        new
+                        {
+                            Id = 23,
+                            CantidadRequerida = 0.04m,
+                            InsumoId = 20,
+                            RecetaId = 8
+                        },
+                        new
+                        {
+                            Id = 24,
+                            CantidadRequerida = 0.01m,
+                            InsumoId = 8,
+                            RecetaId = 8
+                        },
+                        new
+                        {
+                            Id = 25,
+                            CantidadRequerida = 0.30m,
+                            InsumoId = 5,
+                            RecetaId = 9
+                        },
+                        new
+                        {
+                            Id = 26,
+                            CantidadRequerida = 0.15m,
+                            InsumoId = 7,
+                            RecetaId = 9
+                        },
+                        new
+                        {
+                            Id = 27,
+                            CantidadRequerida = 0.08m,
+                            InsumoId = 23,
+                            RecetaId = 9
+                        },
+                        new
+                        {
+                            Id = 28,
+                            CantidadRequerida = 0.35m,
+                            InsumoId = 5,
+                            RecetaId = 10
+                        },
+                        new
+                        {
+                            Id = 29,
+                            CantidadRequerida = 0.10m,
+                            InsumoId = 7,
+                            RecetaId = 10
+                        },
+                        new
+                        {
+                            Id = 30,
+                            CantidadRequerida = 0.12m,
+                            InsumoId = 28,
+                            RecetaId = 10
+                        },
+                        new
+                        {
+                            Id = 31,
+                            CantidadRequerida = 0.55m,
+                            InsumoId = 4,
+                            RecetaId = 11
+                        },
+                        new
+                        {
+                            Id = 32,
+                            CantidadRequerida = 0.25m,
+                            InsumoId = 13,
+                            RecetaId = 11
+                        },
+                        new
+                        {
+                            Id = 33,
+                            CantidadRequerida = 0.08m,
+                            InsumoId = 2,
+                            RecetaId = 11
+                        },
+                        new
+                        {
+                            Id = 34,
+                            CantidadRequerida = 0.50m,
+                            InsumoId = 5,
+                            RecetaId = 12
+                        },
+                        new
+                        {
+                            Id = 35,
+                            CantidadRequerida = 0.06m,
+                            InsumoId = 23,
+                            RecetaId = 12
+                        },
+                        new
+                        {
+                            Id = 36,
+                            CantidadRequerida = 0.05m,
+                            InsumoId = 20,
+                            RecetaId = 12
+                        },
+                        new
+                        {
+                            Id = 37,
+                            CantidadRequerida = 0.40m,
+                            InsumoId = 4,
+                            RecetaId = 13
+                        },
+                        new
+                        {
+                            Id = 38,
+                            CantidadRequerida = 0.10m,
+                            InsumoId = 2,
+                            RecetaId = 13
+                        },
+                        new
+                        {
+                            Id = 39,
+                            CantidadRequerida = 3.00m,
+                            InsumoId = 12,
+                            RecetaId = 13
+                        },
+                        new
+                        {
+                            Id = 40,
+                            CantidadRequerida = 0.45m,
+                            InsumoId = 4,
+                            RecetaId = 14
+                        },
+                        new
+                        {
+                            Id = 41,
+                            CantidadRequerida = 0.20m,
+                            InsumoId = 19,
+                            RecetaId = 14
+                        },
+                        new
+                        {
+                            Id = 42,
+                            CantidadRequerida = 0.12m,
+                            InsumoId = 3,
+                            RecetaId = 14
+                        },
+                        new
+                        {
+                            Id = 43,
+                            CantidadRequerida = 0.50m,
+                            InsumoId = 4,
+                            RecetaId = 15
+                        },
+                        new
+                        {
+                            Id = 44,
+                            CantidadRequerida = 0.25m,
+                            InsumoId = 2,
+                            RecetaId = 15
+                        },
+                        new
+                        {
+                            Id = 45,
+                            CantidadRequerida = 0.15m,
+                            InsumoId = 13,
+                            RecetaId = 15
+                        },
+                        new
+                        {
+                            Id = 46,
+                            CantidadRequerida = 0.40m,
+                            InsumoId = 4,
+                            RecetaId = 16
+                        },
+                        new
+                        {
+                            Id = 47,
+                            CantidadRequerida = 0.15m,
+                            InsumoId = 21,
+                            RecetaId = 16
+                        },
+                        new
+                        {
+                            Id = 48,
+                            CantidadRequerida = 0.03m,
+                            InsumoId = 26,
+                            RecetaId = 16
+                        },
+                        new
+                        {
+                            Id = 49,
+                            CantidadRequerida = 0.50m,
+                            InsumoId = 6,
+                            RecetaId = 17
+                        },
+                        new
+                        {
+                            Id = 50,
+                            CantidadRequerida = 0.60m,
+                            InsumoId = 15,
+                            RecetaId = 17
+                        },
+                        new
+                        {
+                            Id = 51,
+                            CantidadRequerida = 2.00m,
+                            InsumoId = 12,
+                            RecetaId = 17
+                        },
+                        new
+                        {
+                            Id = 52,
+                            CantidadRequerida = 0.35m,
+                            InsumoId = 1,
+                            RecetaId = 18
+                        },
+                        new
+                        {
+                            Id = 53,
+                            CantidadRequerida = 0.10m,
+                            InsumoId = 18,
+                            RecetaId = 18
+                        },
+                        new
+                        {
+                            Id = 54,
+                            CantidadRequerida = 0.06m,
+                            InsumoId = 3,
+                            RecetaId = 18
+                        },
+                        new
+                        {
+                            Id = 55,
+                            CantidadRequerida = 0.35m,
+                            InsumoId = 4,
+                            RecetaId = 19
+                        },
+                        new
+                        {
+                            Id = 56,
+                            CantidadRequerida = 0.18m,
+                            InsumoId = 22,
+                            RecetaId = 19
+                        },
+                        new
+                        {
+                            Id = 57,
+                            CantidadRequerida = 0.09m,
+                            InsumoId = 18,
+                            RecetaId = 19
+                        },
+                        new
+                        {
+                            Id = 58,
+                            CantidadRequerida = 0.30m,
+                            InsumoId = 15,
+                            RecetaId = 20
+                        },
+                        new
+                        {
+                            Id = 59,
+                            CantidadRequerida = 0.10m,
+                            InsumoId = 2,
+                            RecetaId = 20
+                        },
+                        new
+                        {
+                            Id = 60,
+                            CantidadRequerida = 0.12m,
+                            InsumoId = 3,
+                            RecetaId = 20
+                        },
+                        new
+                        {
+                            Id = 61,
+                            CantidadRequerida = 0.40m,
+                            InsumoId = 4,
+                            RecetaId = 21
+                        },
+                        new
+                        {
+                            Id = 62,
+                            CantidadRequerida = 6.00m,
+                            InsumoId = 12,
+                            RecetaId = 21
+                        },
+                        new
+                        {
+                            Id = 63,
+                            CantidadRequerida = 0.25m,
+                            InsumoId = 22,
+                            RecetaId = 21
+                        },
+                        new
+                        {
+                            Id = 64,
+                            CantidadRequerida = 0.30m,
+                            InsumoId = 4,
+                            RecetaId = 22
+                        },
+                        new
+                        {
+                            Id = 65,
+                            CantidadRequerida = 0.35m,
+                            InsumoId = 17,
+                            RecetaId = 22
+                        },
+                        new
+                        {
+                            Id = 66,
+                            CantidadRequerida = 0.15m,
+                            InsumoId = 2,
+                            RecetaId = 22
+                        },
+                        new
+                        {
+                            Id = 67,
+                            CantidadRequerida = 0.30m,
+                            InsumoId = 7,
+                            RecetaId = 23
+                        },
+                        new
+                        {
+                            Id = 68,
+                            CantidadRequerida = 0.15m,
+                            InsumoId = 28,
+                            RecetaId = 23
+                        },
+                        new
+                        {
+                            Id = 69,
+                            CantidadRequerida = 0.18m,
+                            InsumoId = 21,
+                            RecetaId = 23
+                        },
+                        new
+                        {
+                            Id = 70,
+                            CantidadRequerida = 0.35m,
+                            InsumoId = 4,
+                            RecetaId = 24
+                        },
+                        new
+                        {
+                            Id = 71,
+                            CantidadRequerida = 0.20m,
+                            InsumoId = 2,
+                            RecetaId = 24
+                        },
+                        new
+                        {
+                            Id = 72,
+                            CantidadRequerida = 0.10m,
+                            InsumoId = 25,
+                            RecetaId = 24
+                        },
+                        new
+                        {
+                            Id = 73,
+                            CantidadRequerida = 0.40m,
+                            InsumoId = 4,
+                            RecetaId = 25
+                        },
+                        new
+                        {
+                            Id = 74,
+                            CantidadRequerida = 6.00m,
+                            InsumoId = 12,
+                            RecetaId = 25
+                        },
+                        new
+                        {
+                            Id = 75,
+                            CantidadRequerida = 0.03m,
+                            InsumoId = 27,
+                            RecetaId = 25
+                        },
+                        new
+                        {
+                            Id = 76,
+                            CantidadRequerida = 0.45m,
+                            InsumoId = 4,
+                            RecetaId = 26
+                        },
+                        new
+                        {
+                            Id = 77,
+                            CantidadRequerida = 0.60m,
+                            InsumoId = 13,
+                            RecetaId = 26
+                        },
+                        new
+                        {
+                            Id = 78,
+                            CantidadRequerida = 0.50m,
+                            InsumoId = 14,
+                            RecetaId = 26
+                        },
+                        new
+                        {
+                            Id = 79,
+                            CantidadRequerida = 0.18m,
+                            InsumoId = 24,
+                            RecetaId = 27
+                        },
+                        new
+                        {
+                            Id = 80,
+                            CantidadRequerida = 0.60m,
+                            InsumoId = 14,
+                            RecetaId = 27
+                        },
+                        new
+                        {
+                            Id = 81,
+                            CantidadRequerida = 0.25m,
+                            InsumoId = 25,
+                            RecetaId = 27
+                        },
+                        new
+                        {
+                            Id = 82,
+                            CantidadRequerida = 0.20m,
+                            InsumoId = 24,
+                            RecetaId = 28
+                        },
+                        new
+                        {
+                            Id = 83,
+                            CantidadRequerida = 0.65m,
+                            InsumoId = 17,
+                            RecetaId = 28
+                        },
+                        new
+                        {
+                            Id = 84,
+                            CantidadRequerida = 0.30m,
+                            InsumoId = 25,
+                            RecetaId = 28
+                        },
+                        new
+                        {
+                            Id = 85,
+                            CantidadRequerida = 0.30m,
+                            InsumoId = 4,
+                            RecetaId = 29
+                        },
+                        new
+                        {
+                            Id = 86,
+                            CantidadRequerida = 0.15m,
+                            InsumoId = 2,
+                            RecetaId = 29
+                        },
+                        new
+                        {
+                            Id = 87,
+                            CantidadRequerida = 5.00m,
+                            InsumoId = 12,
+                            RecetaId = 29
+                        },
+                        new
+                        {
+                            Id = 88,
+                            CantidadRequerida = 0.60m,
+                            InsumoId = 16,
+                            RecetaId = 30
+                        },
+                        new
+                        {
+                            Id = 89,
+                            CantidadRequerida = 0.30m,
+                            InsumoId = 14,
+                            RecetaId = 30
+                        },
+                        new
+                        {
+                            Id = 90,
+                            CantidadRequerida = 0.20m,
+                            InsumoId = 3,
+                            RecetaId = 30
+                        },
+                        new
+                        {
+                            Id = 91,
+                            CantidadRequerida = 0.55m,
+                            InsumoId = 4,
+                            RecetaId = 31
+                        },
+                        new
+                        {
+                            Id = 92,
+                            CantidadRequerida = 0.25m,
+                            InsumoId = 19,
+                            RecetaId = 31
+                        },
+                        new
+                        {
+                            Id = 93,
+                            CantidadRequerida = 0.40m,
+                            InsumoId = 15,
+                            RecetaId = 31
+                        },
+                        new
+                        {
+                            Id = 94,
+                            CantidadRequerida = 0.50m,
+                            InsumoId = 4,
+                            RecetaId = 32
+                        },
+                        new
+                        {
+                            Id = 95,
+                            CantidadRequerida = 0.20m,
+                            InsumoId = 2,
+                            RecetaId = 32
+                        },
+                        new
+                        {
+                            Id = 96,
+                            CantidadRequerida = 0.18m,
+                            InsumoId = 28,
+                            RecetaId = 32
                         });
                 });
 
@@ -483,32 +1992,681 @@ namespace PanaderiaLosSauces.Migrations
                         new
                         {
                             Id = 1,
-                            Cantidad = 10,
+                            Cantidad = 12,
                             LoteProductoId = 1,
                             PrecioUnitario = 1.00m,
                             ProductoId = 1,
-                            Subtotal = 10.00m,
+                            Subtotal = 12.00m,
                             VentaId = 1
                         },
                         new
                         {
                             Id = 2,
-                            Cantidad = 10,
+                            Cantidad = 8,
                             LoteProductoId = 2,
                             PrecioUnitario = 2.50m,
                             ProductoId = 2,
-                            Subtotal = 25.00m,
+                            Subtotal = 20.00m,
                             VentaId = 2
                         },
                         new
                         {
                             Id = 3,
-                            Cantidad = 3,
-                            LoteProductoId = 3,
+                            Cantidad = 6,
                             PrecioUnitario = 5.00m,
                             ProductoId = 3,
-                            Subtotal = 15.00m,
+                            Subtotal = 30.00m,
                             VentaId = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Cantidad = 4,
+                            LoteProductoId = 4,
+                            PrecioUnitario = 5.00m,
+                            ProductoId = 3,
+                            Subtotal = 20.00m,
+                            VentaId = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Cantidad = 6,
+                            LoteProductoId = 15,
+                            PrecioUnitario = 4.50m,
+                            ProductoId = 14,
+                            Subtotal = 27.00m,
+                            VentaId = 1
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Cantidad = 4,
+                            LoteProductoId = 10,
+                            PrecioUnitario = 3.50m,
+                            ProductoId = 9,
+                            Subtotal = 14.00m,
+                            VentaId = 2
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Cantidad = 3,
+                            LoteProductoId = 12,
+                            PrecioUnitario = 16.00m,
+                            ProductoId = 11,
+                            Subtotal = 48.00m,
+                            VentaId = 3
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Cantidad = 10,
+                            LoteProductoId = 18,
+                            PrecioUnitario = 4.00m,
+                            ProductoId = 17,
+                            Subtotal = 40.00m,
+                            VentaId = 3
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Cantidad = 20,
+                            LoteProductoId = 1,
+                            PrecioUnitario = 1.00m,
+                            ProductoId = 1,
+                            Subtotal = 20.00m,
+                            VentaId = 4
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Cantidad = 15,
+                            LoteProductoId = 5,
+                            PrecioUnitario = 1.00m,
+                            ProductoId = 4,
+                            Subtotal = 15.00m,
+                            VentaId = 4
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Cantidad = 10,
+                            LoteProductoId = 6,
+                            PrecioUnitario = 1.00m,
+                            ProductoId = 5,
+                            Subtotal = 10.00m,
+                            VentaId = 4
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Cantidad = 1,
+                            LoteProductoId = 27,
+                            PrecioUnitario = 120.00m,
+                            ProductoId = 26,
+                            Subtotal = 120.00m,
+                            VentaId = 5
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Cantidad = 6,
+                            LoteProductoId = 23,
+                            PrecioUnitario = 5.50m,
+                            ProductoId = 22,
+                            Subtotal = 33.00m,
+                            VentaId = 5
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Cantidad = 5,
+                            LoteProductoId = 12,
+                            PrecioUnitario = 16.00m,
+                            ProductoId = 11,
+                            Subtotal = 80.00m,
+                            VentaId = 6
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Cantidad = 4,
+                            LoteProductoId = 13,
+                            PrecioUnitario = 18.00m,
+                            ProductoId = 12,
+                            Subtotal = 72.00m,
+                            VentaId = 6
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Cantidad = 5,
+                            LoteProductoId = 8,
+                            PrecioUnitario = 8.00m,
+                            ProductoId = 7,
+                            Subtotal = 40.00m,
+                            VentaId = 6
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Cantidad = 12,
+                            LoteProductoId = 18,
+                            PrecioUnitario = 4.00m,
+                            ProductoId = 17,
+                            Subtotal = 48.00m,
+                            VentaId = 7
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Cantidad = 10,
+                            LoteProductoId = 22,
+                            PrecioUnitario = 3.50m,
+                            ProductoId = 21,
+                            Subtotal = 35.00m,
+                            VentaId = 7
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Cantidad = 8,
+                            LoteProductoId = 20,
+                            PrecioUnitario = 4.50m,
+                            ProductoId = 19,
+                            Subtotal = 36.00m,
+                            VentaId = 7
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Cantidad = 24,
+                            LoteProductoId = 14,
+                            PrecioUnitario = 2.50m,
+                            ProductoId = 13,
+                            Subtotal = 60.00m,
+                            VentaId = 8
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Cantidad = 6,
+                            LoteProductoId = 4,
+                            PrecioUnitario = 5.00m,
+                            ProductoId = 3,
+                            Subtotal = 30.00m,
+                            VentaId = 8
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Cantidad = 2,
+                            LoteProductoId = 32,
+                            PrecioUnitario = 65.00m,
+                            ProductoId = 31,
+                            Subtotal = 130.00m,
+                            VentaId = 9
+                        },
+                        new
+                        {
+                            Id = 23,
+                            Cantidad = 2,
+                            LoteProductoId = 25,
+                            PrecioUnitario = 15.00m,
+                            ProductoId = 24,
+                            Subtotal = 30.00m,
+                            VentaId = 9
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Cantidad = 40,
+                            LoteProductoId = 1,
+                            PrecioUnitario = 1.00m,
+                            ProductoId = 1,
+                            Subtotal = 40.00m,
+                            VentaId = 10
+                        },
+                        new
+                        {
+                            Id = 25,
+                            Cantidad = 20,
+                            LoteProductoId = 15,
+                            PrecioUnitario = 4.50m,
+                            ProductoId = 14,
+                            Subtotal = 90.00m,
+                            VentaId = 10
+                        },
+                        new
+                        {
+                            Id = 26,
+                            Cantidad = 15,
+                            LoteProductoId = 16,
+                            PrecioUnitario = 7.00m,
+                            ProductoId = 15,
+                            Subtotal = 105.00m,
+                            VentaId = 10
+                        },
+                        new
+                        {
+                            Id = 27,
+                            Cantidad = 8,
+                            LoteProductoId = 4,
+                            PrecioUnitario = 5.00m,
+                            ProductoId = 3,
+                            Subtotal = 40.00m,
+                            VentaId = 11
+                        },
+                        new
+                        {
+                            Id = 28,
+                            Cantidad = 4,
+                            LoteProductoId = 17,
+                            PrecioUnitario = 8.50m,
+                            ProductoId = 16,
+                            Subtotal = 34.00m,
+                            VentaId = 11
+                        },
+                        new
+                        {
+                            Id = 29,
+                            Cantidad = 12,
+                            LoteProductoId = 19,
+                            PrecioUnitario = 8.00m,
+                            ProductoId = 18,
+                            Subtotal = 96.00m,
+                            VentaId = 12
+                        },
+                        new
+                        {
+                            Id = 30,
+                            Cantidad = 6,
+                            LoteProductoId = 21,
+                            PrecioUnitario = 7.50m,
+                            ProductoId = 20,
+                            Subtotal = 45.00m,
+                            VentaId = 12
+                        },
+                        new
+                        {
+                            Id = 31,
+                            Cantidad = 1,
+                            LoteProductoId = 27,
+                            PrecioUnitario = 120.00m,
+                            ProductoId = 26,
+                            Subtotal = 120.00m,
+                            VentaId = 13
+                        },
+                        new
+                        {
+                            Id = 32,
+                            Cantidad = 1,
+                            LoteProductoId = 30,
+                            PrecioUnitario = 85.00m,
+                            ProductoId = 29,
+                            Subtotal = 85.00m,
+                            VentaId = 13
+                        },
+                        new
+                        {
+                            Id = 33,
+                            Cantidad = 4,
+                            LoteProductoId = 8,
+                            PrecioUnitario = 8.00m,
+                            ProductoId = 7,
+                            Subtotal = 32.00m,
+                            VentaId = 14
+                        },
+                        new
+                        {
+                            Id = 34,
+                            Cantidad = 4,
+                            LoteProductoId = 9,
+                            PrecioUnitario = 9.50m,
+                            ProductoId = 8,
+                            Subtotal = 38.00m,
+                            VentaId = 14
+                        },
+                        new
+                        {
+                            Id = 35,
+                            Cantidad = 6,
+                            LoteProductoId = 11,
+                            PrecioUnitario = 4.50m,
+                            ProductoId = 10,
+                            Subtotal = 27.00m,
+                            VentaId = 14
+                        },
+                        new
+                        {
+                            Id = 36,
+                            Cantidad = 8,
+                            LoteProductoId = 15,
+                            PrecioUnitario = 4.50m,
+                            ProductoId = 14,
+                            Subtotal = 36.00m,
+                            VentaId = 15
+                        },
+                        new
+                        {
+                            Id = 37,
+                            Cantidad = 5,
+                            LoteProductoId = 17,
+                            PrecioUnitario = 8.50m,
+                            ProductoId = 16,
+                            Subtotal = 42.50m,
+                            VentaId = 15
+                        },
+                        new
+                        {
+                            Id = 38,
+                            Cantidad = 1,
+                            LoteProductoId = 26,
+                            PrecioUnitario = 28.00m,
+                            ProductoId = 25,
+                            Subtotal = 28.00m,
+                            VentaId = 15
+                        },
+                        new
+                        {
+                            Id = 39,
+                            Cantidad = 50,
+                            LoteProductoId = 7,
+                            PrecioUnitario = 0.80m,
+                            ProductoId = 6,
+                            Subtotal = 40.00m,
+                            VentaId = 16
+                        },
+                        new
+                        {
+                            Id = 40,
+                            Cantidad = 6,
+                            LoteProductoId = 8,
+                            PrecioUnitario = 8.00m,
+                            ProductoId = 7,
+                            Subtotal = 48.00m,
+                            VentaId = 16
+                        },
+                        new
+                        {
+                            Id = 41,
+                            Cantidad = 20,
+                            LoteProductoId = 14,
+                            PrecioUnitario = 2.50m,
+                            ProductoId = 13,
+                            Subtotal = 50.00m,
+                            VentaId = 16
+                        },
+                        new
+                        {
+                            Id = 42,
+                            Cantidad = 6,
+                            LoteProductoId = 2,
+                            PrecioUnitario = 2.50m,
+                            ProductoId = 2,
+                            Subtotal = 15.00m,
+                            VentaId = 17
+                        },
+                        new
+                        {
+                            Id = 43,
+                            Cantidad = 2,
+                            LoteProductoId = 13,
+                            PrecioUnitario = 18.00m,
+                            ProductoId = 12,
+                            Subtotal = 36.00m,
+                            VentaId = 17
+                        },
+                        new
+                        {
+                            Id = 44,
+                            Cantidad = 18,
+                            LoteProductoId = 5,
+                            PrecioUnitario = 1.00m,
+                            ProductoId = 4,
+                            Subtotal = 18.00m,
+                            VentaId = 18
+                        },
+                        new
+                        {
+                            Id = 45,
+                            Cantidad = 15,
+                            LoteProductoId = 6,
+                            PrecioUnitario = 1.00m,
+                            ProductoId = 5,
+                            Subtotal = 15.00m,
+                            VentaId = 18
+                        },
+                        new
+                        {
+                            Id = 46,
+                            Cantidad = 6,
+                            LoteProductoId = 18,
+                            PrecioUnitario = 4.00m,
+                            ProductoId = 17,
+                            Subtotal = 24.00m,
+                            VentaId = 18
+                        },
+                        new
+                        {
+                            Id = 47,
+                            Cantidad = 20,
+                            LoteProductoId = 4,
+                            PrecioUnitario = 5.00m,
+                            ProductoId = 3,
+                            Subtotal = 100.00m,
+                            VentaId = 19
+                        },
+                        new
+                        {
+                            Id = 48,
+                            Cantidad = 15,
+                            LoteProductoId = 19,
+                            PrecioUnitario = 8.00m,
+                            ProductoId = 18,
+                            Subtotal = 120.00m,
+                            VentaId = 19
+                        },
+                        new
+                        {
+                            Id = 49,
+                            Cantidad = 12,
+                            LoteProductoId = 23,
+                            PrecioUnitario = 5.50m,
+                            ProductoId = 22,
+                            Subtotal = 66.00m,
+                            VentaId = 19
+                        },
+                        new
+                        {
+                            Id = 50,
+                            Cantidad = 6,
+                            LoteProductoId = 2,
+                            PrecioUnitario = 2.50m,
+                            ProductoId = 2,
+                            Subtotal = 15.00m,
+                            VentaId = 20
+                        },
+                        new
+                        {
+                            Id = 51,
+                            Cantidad = 6,
+                            LoteProductoId = 10,
+                            PrecioUnitario = 3.50m,
+                            ProductoId = 9,
+                            Subtotal = 21.00m,
+                            VentaId = 20
+                        },
+                        new
+                        {
+                            Id = 52,
+                            Cantidad = 2,
+                            LoteProductoId = 24,
+                            PrecioUnitario = 12.00m,
+                            ProductoId = 23,
+                            Subtotal = 24.00m,
+                            VentaId = 20
+                        },
+                        new
+                        {
+                            Id = 53,
+                            Cantidad = 1,
+                            LoteProductoId = 31,
+                            PrecioUnitario = 95.00m,
+                            ProductoId = 30,
+                            Subtotal = 95.00m,
+                            VentaId = 21
+                        },
+                        new
+                        {
+                            Id = 54,
+                            Cantidad = 2,
+                            LoteProductoId = 25,
+                            PrecioUnitario = 15.00m,
+                            ProductoId = 24,
+                            Subtotal = 30.00m,
+                            VentaId = 21
+                        },
+                        new
+                        {
+                            Id = 55,
+                            Cantidad = 30,
+                            LoteProductoId = 14,
+                            PrecioUnitario = 2.50m,
+                            ProductoId = 13,
+                            Subtotal = 75.00m,
+                            VentaId = 22
+                        },
+                        new
+                        {
+                            Id = 56,
+                            Cantidad = 3,
+                            LoteProductoId = 12,
+                            PrecioUnitario = 16.00m,
+                            ProductoId = 11,
+                            Subtotal = 48.00m,
+                            VentaId = 22
+                        },
+                        new
+                        {
+                            Id = 57,
+                            Cantidad = 10,
+                            LoteProductoId = 23,
+                            PrecioUnitario = 5.50m,
+                            ProductoId = 22,
+                            Subtotal = 55.00m,
+                            VentaId = 23
+                        },
+                        new
+                        {
+                            Id = 58,
+                            Cantidad = 1,
+                            LoteProductoId = 28,
+                            PrecioUnitario = 145.00m,
+                            ProductoId = 27,
+                            Subtotal = 145.00m,
+                            VentaId = 23
+                        },
+                        new
+                        {
+                            Id = 59,
+                            Cantidad = 10,
+                            LoteProductoId = 20,
+                            PrecioUnitario = 4.50m,
+                            ProductoId = 19,
+                            Subtotal = 45.00m,
+                            VentaId = 24
+                        },
+                        new
+                        {
+                            Id = 60,
+                            Cantidad = 8,
+                            LoteProductoId = 21,
+                            PrecioUnitario = 7.50m,
+                            ProductoId = 20,
+                            Subtotal = 60.00m,
+                            VentaId = 24
+                        },
+                        new
+                        {
+                            Id = 61,
+                            Cantidad = 8,
+                            LoteProductoId = 22,
+                            PrecioUnitario = 3.50m,
+                            ProductoId = 21,
+                            Subtotal = 28.00m,
+                            VentaId = 24
+                        },
+                        new
+                        {
+                            Id = 62,
+                            Cantidad = 4,
+                            LoteProductoId = 33,
+                            PrecioUnitario = 55.00m,
+                            ProductoId = 32,
+                            Subtotal = 220.00m,
+                            VentaId = 25
+                        },
+                        new
+                        {
+                            Id = 63,
+                            Cantidad = 1,
+                            LoteProductoId = 29,
+                            PrecioUnitario = 135.00m,
+                            ProductoId = 28,
+                            Subtotal = 135.00m,
+                            VentaId = 25
+                        },
+                        new
+                        {
+                            Id = 64,
+                            Cantidad = 25,
+                            LoteProductoId = 34,
+                            PrecioUnitario = 1.00m,
+                            ProductoId = 1,
+                            Subtotal = 25.00m,
+                            VentaId = 26
+                        },
+                        new
+                        {
+                            Id = 65,
+                            Cantidad = 15,
+                            LoteProductoId = 35,
+                            PrecioUnitario = 1.00m,
+                            ProductoId = 4,
+                            Subtotal = 15.00m,
+                            VentaId = 26
+                        },
+                        new
+                        {
+                            Id = 66,
+                            Cantidad = 10,
+                            LoteProductoId = 36,
+                            PrecioUnitario = 5.00m,
+                            ProductoId = 3,
+                            Subtotal = 50.00m,
+                            VentaId = 27
+                        },
+                        new
+                        {
+                            Id = 67,
+                            Cantidad = 12,
+                            LoteProductoId = 37,
+                            PrecioUnitario = 4.00m,
+                            ProductoId = 17,
+                            Subtotal = 48.00m,
+                            VentaId = 27
+                        },
+                        new
+                        {
+                            Id = 68,
+                            Cantidad = 3,
+                            LoteProductoId = 33,
+                            PrecioUnitario = 55.00m,
+                            ProductoId = 32,
+                            Subtotal = 165.00m,
+                            VentaId = 28
                         });
                 });
 
@@ -549,28 +2707,253 @@ namespace PanaderiaLosSauces.Migrations
                         new
                         {
                             Id = 1,
-                            CategoriaId = 3,
+                            CategoriaId = 13,
                             Estado = (byte)1,
                             Nombre = "Harina de Trigo 000",
-                            StockActual = 150,
+                            StockActual = 320,
                             UnidadMedida = "kg"
                         },
                         new
                         {
                             Id = 2,
-                            CategoriaId = 3,
+                            CategoriaId = 14,
                             Estado = (byte)1,
                             Nombre = "Mantequilla sin sal",
-                            StockActual = 40,
+                            StockActual = 48,
                             UnidadMedida = "kg"
                         },
                         new
                         {
                             Id = 3,
-                            CategoriaId = 3,
+                            CategoriaId = 15,
                             Estado = (byte)1,
                             Nombre = "Azúcar Blanca",
-                            StockActual = 80,
+                            StockActual = 180,
+                            UnidadMedida = "kg"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CategoriaId = 13,
+                            Estado = (byte)1,
+                            Nombre = "Harina de Trigo 0000",
+                            StockActual = 160,
+                            UnidadMedida = "kg"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CategoriaId = 13,
+                            Estado = (byte)1,
+                            Nombre = "Harina Integral de Trigo",
+                            StockActual = 95,
+                            UnidadMedida = "kg"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CategoriaId = 13,
+                            Estado = (byte)1,
+                            Nombre = "Almidón de Yuca",
+                            StockActual = 65,
+                            UnidadMedida = "kg"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CategoriaId = 13,
+                            Estado = (byte)1,
+                            Nombre = "Avena en Hojuelas",
+                            StockActual = 40,
+                            UnidadMedida = "kg"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CategoriaId = 16,
+                            Estado = (byte)1,
+                            Nombre = "Levadura Fresca Prensada",
+                            StockActual = 18,
+                            UnidadMedida = "kg"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CategoriaId = 16,
+                            Estado = (byte)1,
+                            Nombre = "Levadura Seca Instantánea",
+                            StockActual = 14,
+                            UnidadMedida = "kg"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CategoriaId = 16,
+                            Estado = (byte)1,
+                            Nombre = "Polvo de Hornear",
+                            StockActual = 12,
+                            UnidadMedida = "kg"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CategoriaId = 20,
+                            Estado = (byte)1,
+                            Nombre = "Sal Yodada Fina",
+                            StockActual = 50,
+                            UnidadMedida = "kg"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CategoriaId = 3,
+                            Estado = (byte)1,
+                            Nombre = "Huevos Frescos de Granja",
+                            StockActual = 900,
+                            UnidadMedida = "unidad"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            CategoriaId = 14,
+                            Estado = (byte)1,
+                            Nombre = "Leche Entera Fresca",
+                            StockActual = 85,
+                            UnidadMedida = "l"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            CategoriaId = 14,
+                            Estado = (byte)1,
+                            Nombre = "Crema de Leche para Batir",
+                            StockActual = 36,
+                            UnidadMedida = "l"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            CategoriaId = 14,
+                            Estado = (byte)1,
+                            Nombre = "Queso Chaqueño Fresco",
+                            StockActual = 55,
+                            UnidadMedida = "kg"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            CategoriaId = 14,
+                            Estado = (byte)1,
+                            Nombre = "Queso Crema",
+                            StockActual = 24,
+                            UnidadMedida = "kg"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            CategoriaId = 14,
+                            Estado = (byte)1,
+                            Nombre = "Dulce de Leche Repostero",
+                            StockActual = 45,
+                            UnidadMedida = "kg"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            CategoriaId = 19,
+                            Estado = (byte)1,
+                            Nombre = "Manteca Vegetal Hidrogenada",
+                            StockActual = 70,
+                            UnidadMedida = "kg"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            CategoriaId = 19,
+                            Estado = (byte)1,
+                            Nombre = "Margarina para Hojaldre",
+                            StockActual = 42,
+                            UnidadMedida = "kg"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            CategoriaId = 19,
+                            Estado = (byte)1,
+                            Nombre = "Aceite Vegetal Refinado",
+                            StockActual = 60,
+                            UnidadMedida = "l"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            CategoriaId = 15,
+                            Estado = (byte)1,
+                            Nombre = "Azúcar Morena",
+                            StockActual = 50,
+                            UnidadMedida = "kg"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            CategoriaId = 15,
+                            Estado = (byte)1,
+                            Nombre = "Azúcar Impalpable",
+                            StockActual = 38,
+                            UnidadMedida = "kg"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            CategoriaId = 15,
+                            Estado = (byte)1,
+                            Nombre = "Miel de Abeja Pura",
+                            StockActual = 20,
+                            UnidadMedida = "l"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            CategoriaId = 17,
+                            Estado = (byte)1,
+                            Nombre = "Cacao Amargo en Polvo",
+                            StockActual = 16,
+                            UnidadMedida = "kg"
+                        },
+                        new
+                        {
+                            Id = 25,
+                            CategoriaId = 17,
+                            Estado = (byte)1,
+                            Nombre = "Chocolate Cobertura Semiamargo",
+                            StockActual = 28,
+                            UnidadMedida = "kg"
+                        },
+                        new
+                        {
+                            Id = 26,
+                            CategoriaId = 20,
+                            Estado = (byte)1,
+                            Nombre = "Canela Molida",
+                            StockActual = 8,
+                            UnidadMedida = "kg"
+                        },
+                        new
+                        {
+                            Id = 27,
+                            CategoriaId = 20,
+                            Estado = (byte)1,
+                            Nombre = "Esencia de Vainilla",
+                            StockActual = 10,
+                            UnidadMedida = "l"
+                        },
+                        new
+                        {
+                            Id = 28,
+                            CategoriaId = 18,
+                            Estado = (byte)1,
+                            Nombre = "Nueces Peladas",
+                            StockActual = 15,
                             UnidadMedida = "kg"
                         });
                 });
@@ -622,37 +3005,745 @@ namespace PanaderiaLosSauces.Migrations
                         new
                         {
                             Id = 1,
-                            CantidadActual = 80.00m,
-                            CantidadInicial = 100.00m,
+                            CantidadActual = 165m,
+                            CantidadInicial = 220m,
                             CodigoLote = "LOT-PROD-001",
-                            CostoUnitario = 0.45m,
+                            CostoUnitario = 0.42m,
                             Estado = (byte)1,
-                            FechaProduccion = new DateTime(2026, 12, 8, 6, 0, 0, 0, DateTimeKind.Utc),
-                            FechaVencimiento = new DateTime(2026, 12, 11, 6, 0, 0, 0, DateTimeKind.Utc),
+                            FechaProduccion = new DateTime(2026, 12, 21, 5, 0, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 26, 20, 0, 0, 0, DateTimeKind.Utc),
                             TipoLote = "Producto"
                         },
                         new
                         {
                             Id = 2,
-                            CantidadActual = 40.00m,
-                            CantidadInicial = 50.00m,
+                            CantidadActual = 72m,
+                            CantidadInicial = 100m,
                             CodigoLote = "LOT-PROD-002",
-                            CostoUnitario = 1.20m,
+                            CostoUnitario = 1.10m,
                             Estado = (byte)1,
-                            FechaProduccion = new DateTime(2026, 12, 8, 6, 30, 0, 0, DateTimeKind.Utc),
-                            FechaVencimiento = new DateTime(2026, 12, 12, 6, 30, 0, 0, DateTimeKind.Utc),
+                            FechaProduccion = new DateTime(2026, 12, 21, 5, 30, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 27, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CantidadActual = 62m,
+                            CantidadInicial = 90m,
+                            CodigoLote = "LOT-PROD-003",
+                            CostoUnitario = 2.30m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 21, 6, 0, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 26, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CantidadActual = 150m,
+                            CantidadInicial = 200m,
+                            CodigoLote = "LOT-PROD-004",
+                            CostoUnitario = 0.45m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 21, 5, 15, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 26, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CantidadActual = 140m,
+                            CantidadInicial = 180m,
+                            CodigoLote = "LOT-PROD-005",
+                            CostoUnitario = 0.44m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 21, 5, 20, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 27, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CantidadActual = 190m,
+                            CantidadInicial = 240m,
+                            CodigoLote = "LOT-PROD-006",
+                            CostoUnitario = 0.35m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 21, 5, 10, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 26, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CantidadActual = 32m,
+                            CantidadInicial = 45m,
+                            CodigoLote = "LOT-PROD-007",
+                            CostoUnitario = 3.60m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 21, 6, 0, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 26, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CantidadActual = 26m,
+                            CantidadInicial = 35m,
+                            CodigoLote = "LOT-PROD-008",
+                            CostoUnitario = 4.30m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 21, 6, 15, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 27, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CantidadActual = 58m,
+                            CantidadInicial = 80m,
+                            CodigoLote = "LOT-PROD-009",
+                            CostoUnitario = 1.55m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 21, 6, 30, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 28, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CantidadActual = 48m,
+                            CantidadInicial = 65m,
+                            CodigoLote = "LOT-PROD-010",
+                            CostoUnitario = 2.10m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 21, 6, 40, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 28, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CantidadActual = 28m,
+                            CantidadInicial = 40m,
+                            CodigoLote = "LOT-PROD-011",
+                            CostoUnitario = 7.80m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 20, 7, 0, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 29, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            CantidadActual = 24m,
+                            CantidadInicial = 36m,
+                            CodigoLote = "LOT-PROD-012",
+                            CostoUnitario = 8.90m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 20, 7, 15, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 29, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            CantidadActual = 105m,
+                            CantidadInicial = 140m,
+                            CodigoLote = "LOT-PROD-013",
+                            CostoUnitario = 1.15m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 21, 7, 0, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 27, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            CantidadActual = 78m,
+                            CantidadInicial = 110m,
+                            CodigoLote = "LOT-PROD-014",
+                            CostoUnitario = 2.05m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 21, 6, 30, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 26, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            CantidadActual = 52m,
+                            CantidadInicial = 75m,
+                            CodigoLote = "LOT-PROD-015",
+                            CostoUnitario = 3.20m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 21, 6, 45, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 26, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            CantidadActual = 42m,
+                            CantidadInicial = 60m,
+                            CodigoLote = "LOT-PROD-016",
+                            CostoUnitario = 3.80m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 21, 7, 30, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 27, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            CantidadActual = 94m,
+                            CantidadInicial = 130m,
+                            CodigoLote = "LOT-PROD-017",
+                            CostoUnitario = 1.85m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 21, 7, 0, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 26, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            CantidadActual = 66m,
+                            CantidadInicial = 95m,
+                            CodigoLote = "LOT-PROD-018",
+                            CostoUnitario = 3.90m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 21, 8, 0, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 26, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            CantidadActual = 64m,
+                            CantidadInicial = 85m,
+                            CodigoLote = "LOT-PROD-019",
+                            CostoUnitario = 2.00m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 20, 9, 0, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 30, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            CantidadActual = 38m,
+                            CantidadInicial = 55m,
+                            CodigoLote = "LOT-PROD-020",
+                            CostoUnitario = 3.40m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 21, 8, 30, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 27, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            CantidadActual = 92m,
+                            CantidadInicial = 120m,
+                            CodigoLote = "LOT-PROD-021",
+                            CostoUnitario = 1.50m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 20, 9, 30, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 1, 5, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            CantidadActual = 76m,
+                            CantidadInicial = 100m,
+                            CodigoLote = "LOT-PROD-022",
+                            CostoUnitario = 2.40m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 20, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 1, 4, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            CantidadActual = 38m,
+                            CantidadInicial = 50m,
+                            CodigoLote = "LOT-PROD-023",
+                            CostoUnitario = 5.40m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 19, 11, 0, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 1, 12, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 25,
+                            CantidadActual = 34m,
+                            CantidadInicial = 45m,
+                            CodigoLote = "LOT-PROD-024",
+                            CostoUnitario = 6.80m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 19, 11, 30, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 1, 15, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 26,
+                            CantidadActual = 20m,
+                            CantidadInicial = 28m,
+                            CodigoLote = "LOT-PROD-025",
+                            CostoUnitario = 13.50m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 21, 9, 0, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 29, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 27,
+                            CantidadActual = 10m,
+                            CantidadInicial = 14m,
+                            CodigoLote = "LOT-PROD-026",
+                            CostoUnitario = 58.00m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 21, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 27, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 28,
+                            CantidadActual = 9m,
+                            CantidadInicial = 12m,
+                            CodigoLote = "LOT-PROD-027",
+                            CostoUnitario = 69.00m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 21, 10, 30, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 27, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 29,
+                            CantidadActual = 11m,
+                            CantidadInicial = 15m,
+                            CodigoLote = "LOT-PROD-028",
+                            CostoUnitario = 64.00m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 21, 11, 0, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 28, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 30,
+                            CantidadActual = 12m,
+                            CantidadInicial = 16m,
+                            CodigoLote = "LOT-PROD-029",
+                            CostoUnitario = 41.00m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 21, 11, 30, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 27, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 31,
+                            CantidadActual = 10m,
+                            CantidadInicial = 14m,
+                            CodigoLote = "LOT-PROD-030",
+                            CostoUnitario = 46.00m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 21, 12, 0, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 28, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 32,
+                            CantidadActual = 16m,
+                            CantidadInicial = 22m,
+                            CodigoLote = "LOT-PROD-031",
+                            CostoUnitario = 31.00m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 21, 13, 0, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 27, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 33,
+                            CantidadActual = 29m,
+                            CantidadInicial = 40m,
+                            CodigoLote = "LOT-PROD-032",
+                            CostoUnitario = 26.50m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 18, 8, 0, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 1, 20, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 34,
+                            CantidadActual = 160m,
+                            CantidadInicial = 180m,
+                            CodigoLote = "LOT-PROD-033",
+                            CostoUnitario = 0.42m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 22, 5, 0, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 28, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 35,
+                            CantidadActual = 135m,
+                            CantidadInicial = 150m,
+                            CodigoLote = "LOT-PROD-034",
+                            CostoUnitario = 0.45m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 22, 5, 15, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 28, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 36,
+                            CantidadActual = 60m,
+                            CantidadInicial = 70m,
+                            CodigoLote = "LOT-PROD-035",
+                            CostoUnitario = 2.30m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 22, 6, 0, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 28, 20, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Producto"
+                        },
+                        new
+                        {
+                            Id = 37,
+                            CantidadActual = 82m,
+                            CantidadInicial = 90m,
+                            CodigoLote = "LOT-PROD-036",
+                            CostoUnitario = 1.85m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 22, 6, 30, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 28, 20, 0, 0, 0, DateTimeKind.Utc),
                             TipoLote = "Producto"
                         },
                         new
                         {
                             Id = 3,
-                            CantidadActual = 45.00m,
-                            CantidadInicial = 50.00m,
+                            CantidadActual = 58m,
+                            CantidadInicial = 80m,
                             CodigoLote = "LOT-INS-001",
-                            CostoUnitario = 9.00m,
+                            CostoUnitario = 6.80m,
                             Estado = (byte)1,
-                            FechaProduccion = new DateTime(2026, 12, 1, 10, 0, 0, 0, DateTimeKind.Utc),
-                            FechaVencimiento = new DateTime(2027, 6, 1, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FechaProduccion = new DateTime(2026, 11, 27, 11, 0, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 11, 27, 0, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Insumo"
+                        },
+                        new
+                        {
+                            Id = 38,
+                            CantidadActual = 72m,
+                            CantidadInicial = 100m,
+                            CodigoLote = "LOT-INS-002",
+                            CostoUnitario = 8.50m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 11, 25, 9, 15, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 5, 25, 0, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Insumo"
+                        },
+                        new
+                        {
+                            Id = 39,
+                            CantidadActual = 12m,
+                            CantidadInicial = 20m,
+                            CodigoLote = "LOT-INS-003",
+                            CostoUnitario = 36.00m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 11, 26, 10, 30, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 2, 15, 0, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Insumo"
+                        },
+                        new
+                        {
+                            Id = 40,
+                            CantidadActual = 34m,
+                            CantidadInicial = 50m,
+                            CodigoLote = "LOT-INS-004",
+                            CostoUnitario = 9.20m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 11, 25, 9, 15, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 5, 25, 0, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Insumo"
+                        },
+                        new
+                        {
+                            Id = 41,
+                            CantidadActual = 18m,
+                            CantidadInicial = 40m,
+                            CodigoLote = "LOT-INS-005",
+                            CostoUnitario = 6.50m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 11, 26, 10, 30, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2026, 12, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Insumo"
+                        },
+                        new
+                        {
+                            Id = 42,
+                            CantidadActual = 14m,
+                            CantidadInicial = 20m,
+                            CodigoLote = "LOT-INS-006",
+                            CostoUnitario = 10.50m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 11, 27, 11, 0, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 10, 15, 0, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Insumo"
+                        },
+                        new
+                        {
+                            Id = 43,
+                            CantidadActual = 31m,
+                            CantidadInicial = 40m,
+                            CodigoLote = "LOT-INS-007",
+                            CostoUnitario = 7.50m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 11, 28, 8, 45, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 11, 28, 0, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Insumo"
+                        },
+                        new
+                        {
+                            Id = 44,
+                            CantidadActual = 380m,
+                            CantidadInicial = 600m,
+                            CodigoLote = "LOT-INS-008",
+                            CostoUnitario = 0.90m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 11, 29, 7, 30, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 1, 5, 0, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Insumo"
+                        },
+                        new
+                        {
+                            Id = 45,
+                            CantidadActual = 45m,
+                            CantidadInicial = 60m,
+                            CodigoLote = "LOT-INS-009",
+                            CostoUnitario = 9.80m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 6, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Insumo"
+                        },
+                        new
+                        {
+                            Id = 46,
+                            CantidadActual = 22m,
+                            CantidadInicial = 35m,
+                            CodigoLote = "LOT-INS-010",
+                            CostoUnitario = 28.00m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 2, 10, 15, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 1, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Insumo"
+                        },
+                        new
+                        {
+                            Id = 47,
+                            CantidadActual = 10m,
+                            CantidadInicial = 15m,
+                            CodigoLote = "LOT-INS-011",
+                            CostoUnitario = 42.00m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 2, 10, 15, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 2, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Insumo"
+                        },
+                        new
+                        {
+                            Id = 48,
+                            CantidadActual = 33m,
+                            CantidadInicial = 45m,
+                            CodigoLote = "LOT-INS-012",
+                            CostoUnitario = 11.00m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 3, 9, 30, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 9, 3, 0, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Insumo"
+                        },
+                        new
+                        {
+                            Id = 49,
+                            CantidadActual = 21m,
+                            CantidadInicial = 30m,
+                            CodigoLote = "LOT-INS-013",
+                            CostoUnitario = 12.50m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 3, 9, 30, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 8, 3, 0, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Insumo"
+                        },
+                        new
+                        {
+                            Id = 50,
+                            CantidadActual = 9m,
+                            CantidadInicial = 12m,
+                            CodigoLote = "LOT-INS-014",
+                            CostoUnitario = 48.00m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 4, 14, 20, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 12, 4, 0, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Insumo"
+                        },
+                        new
+                        {
+                            Id = 51,
+                            CantidadActual = 15m,
+                            CantidadInicial = 20m,
+                            CodigoLote = "LOT-INS-015",
+                            CostoUnitario = 52.00m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 4, 14, 20, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 12, 4, 0, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Insumo"
+                        },
+                        new
+                        {
+                            Id = 52,
+                            CantidadActual = 29m,
+                            CantidadInicial = 40m,
+                            CodigoLote = "LOT-INS-016",
+                            CostoUnitario = 18.50m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 5, 11, 10, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 9, 5, 0, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Insumo"
+                        },
+                        new
+                        {
+                            Id = 53,
+                            CantidadActual = 27m,
+                            CantidadInicial = 36m,
+                            CodigoLote = "LOT-INS-017",
+                            CostoUnitario = 13.00m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 5, 11, 10, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 10, 5, 0, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Insumo"
+                        },
+                        new
+                        {
+                            Id = 54,
+                            CantidadActual = 8m,
+                            CantidadInicial = 12m,
+                            CodigoLote = "LOT-INS-018",
+                            CostoUnitario = 68.00m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 6, 15, 0, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 7, 6, 0, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Insumo"
+                        },
+                        new
+                        {
+                            Id = 55,
+                            CantidadActual = 5m,
+                            CantidadInicial = 6m,
+                            CodigoLote = "LOT-INS-019",
+                            CostoUnitario = 54.00m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 6, 15, 0, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 12, 6, 0, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Insumo"
+                        },
+                        new
+                        {
+                            Id = 56,
+                            CantidadActual = 9m,
+                            CantidadInicial = 15m,
+                            CodigoLote = "LOT-INS-020",
+                            CostoUnitario = 24.00m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 7, 8, 20, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 1, 20, 0, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Insumo"
+                        },
+                        new
+                        {
+                            Id = 57,
+                            CantidadActual = 8m,
+                            CantidadInicial = 10m,
+                            CodigoLote = "LOT-INS-021",
+                            CostoUnitario = 38.00m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 7, 8, 20, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 11, 7, 0, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Insumo"
+                        },
+                        new
+                        {
+                            Id = 58,
+                            CantidadActual = 8m,
+                            CantidadInicial = 10m,
+                            CodigoLote = "LOT-INS-022",
+                            CostoUnitario = 22.00m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 7, 8, 20, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 12, 7, 0, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Insumo"
+                        },
+                        new
+                        {
+                            Id = 59,
+                            CantidadActual = 16m,
+                            CantidadInicial = 24m,
+                            CodigoLote = "LOT-INS-023",
+                            CostoUnitario = 26.00m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 8, 9, 45, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 1, 18, 0, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Insumo"
+                        },
+                        new
+                        {
+                            Id = 60,
+                            CantidadActual = 22m,
+                            CantidadInicial = 30m,
+                            CodigoLote = "LOT-INS-024",
+                            CostoUnitario = 23.00m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 8, 9, 45, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 6, 8, 0, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Insumo"
+                        },
+                        new
+                        {
+                            Id = 61,
+                            CantidadActual = 14m,
+                            CantidadInicial = 18m,
+                            CodigoLote = "LOT-INS-025",
+                            CostoUnitario = 44.00m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 9, 10, 30, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2028, 6, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            TipoLote = "Insumo"
+                        },
+                        new
+                        {
+                            Id = 62,
+                            CantidadActual = 26m,
+                            CantidadInicial = 35m,
+                            CodigoLote = "LOT-INS-026",
+                            CostoUnitario = 22.00m,
+                            Estado = (byte)1,
+                            FechaProduccion = new DateTime(2026, 12, 15, 10, 40, 0, 0, DateTimeKind.Utc),
+                            FechaVencimiento = new DateTime(2027, 6, 15, 0, 0, 0, 0, DateTimeKind.Utc),
                             TipoLote = "Insumo"
                         });
                 });
@@ -690,6 +3781,181 @@ namespace PanaderiaLosSauces.Migrations
                             DetalleCompraId = 3,
                             InsumoId = 3,
                             LoteId = 3
+                        },
+                        new
+                        {
+                            Id = 38,
+                            DetalleCompraId = 1,
+                            InsumoId = 1,
+                            LoteId = 38
+                        },
+                        new
+                        {
+                            Id = 39,
+                            DetalleCompraId = 2,
+                            InsumoId = 2,
+                            LoteId = 39
+                        },
+                        new
+                        {
+                            Id = 40,
+                            DetalleCompraId = 4,
+                            InsumoId = 4,
+                            LoteId = 40
+                        },
+                        new
+                        {
+                            Id = 41,
+                            DetalleCompraId = 5,
+                            InsumoId = 13,
+                            LoteId = 41
+                        },
+                        new
+                        {
+                            Id = 42,
+                            DetalleCompraId = 6,
+                            InsumoId = 22,
+                            LoteId = 42
+                        },
+                        new
+                        {
+                            Id = 43,
+                            DetalleCompraId = 8,
+                            InsumoId = 21,
+                            LoteId = 43
+                        },
+                        new
+                        {
+                            Id = 44,
+                            DetalleCompraId = 9,
+                            InsumoId = 12,
+                            LoteId = 44
+                        },
+                        new
+                        {
+                            Id = 45,
+                            DetalleCompraId = 10,
+                            InsumoId = 5,
+                            LoteId = 45
+                        },
+                        new
+                        {
+                            Id = 46,
+                            DetalleCompraId = 12,
+                            InsumoId = 15,
+                            LoteId = 46
+                        },
+                        new
+                        {
+                            Id = 47,
+                            DetalleCompraId = 13,
+                            InsumoId = 16,
+                            LoteId = 47
+                        },
+                        new
+                        {
+                            Id = 48,
+                            DetalleCompraId = 14,
+                            InsumoId = 6,
+                            LoteId = 48
+                        },
+                        new
+                        {
+                            Id = 49,
+                            DetalleCompraId = 15,
+                            InsumoId = 7,
+                            LoteId = 49
+                        },
+                        new
+                        {
+                            Id = 50,
+                            DetalleCompraId = 16,
+                            InsumoId = 24,
+                            LoteId = 50
+                        },
+                        new
+                        {
+                            Id = 51,
+                            DetalleCompraId = 17,
+                            InsumoId = 25,
+                            LoteId = 51
+                        },
+                        new
+                        {
+                            Id = 52,
+                            DetalleCompraId = 18,
+                            InsumoId = 18,
+                            LoteId = 52
+                        },
+                        new
+                        {
+                            Id = 53,
+                            DetalleCompraId = 19,
+                            InsumoId = 20,
+                            LoteId = 53
+                        },
+                        new
+                        {
+                            Id = 54,
+                            DetalleCompraId = 20,
+                            InsumoId = 28,
+                            LoteId = 54
+                        },
+                        new
+                        {
+                            Id = 55,
+                            DetalleCompraId = 21,
+                            InsumoId = 26,
+                            LoteId = 55
+                        },
+                        new
+                        {
+                            Id = 56,
+                            DetalleCompraId = 22,
+                            InsumoId = 8,
+                            LoteId = 56
+                        },
+                        new
+                        {
+                            Id = 57,
+                            DetalleCompraId = 23,
+                            InsumoId = 9,
+                            LoteId = 57
+                        },
+                        new
+                        {
+                            Id = 58,
+                            DetalleCompraId = 24,
+                            InsumoId = 10,
+                            LoteId = 58
+                        },
+                        new
+                        {
+                            Id = 59,
+                            DetalleCompraId = 25,
+                            InsumoId = 14,
+                            LoteId = 59
+                        },
+                        new
+                        {
+                            Id = 60,
+                            DetalleCompraId = 26,
+                            InsumoId = 17,
+                            LoteId = 60
+                        },
+                        new
+                        {
+                            Id = 61,
+                            DetalleCompraId = 28,
+                            InsumoId = 23,
+                            LoteId = 61
+                        },
+                        new
+                        {
+                            Id = 62,
+                            DetalleCompraId = 38,
+                            InsumoId = 19,
+                            LoteId = 62
                         });
                 });
 
@@ -728,6 +3994,210 @@ namespace PanaderiaLosSauces.Migrations
                             Id = 2,
                             LoteId = 2,
                             ProductoId = 2
+                        },
+                        new
+                        {
+                            Id = 4,
+                            LoteId = 4,
+                            ProductoId = 3
+                        },
+                        new
+                        {
+                            Id = 5,
+                            LoteId = 5,
+                            ProductoId = 4
+                        },
+                        new
+                        {
+                            Id = 6,
+                            LoteId = 6,
+                            ProductoId = 5
+                        },
+                        new
+                        {
+                            Id = 7,
+                            LoteId = 7,
+                            ProductoId = 6
+                        },
+                        new
+                        {
+                            Id = 8,
+                            LoteId = 8,
+                            ProductoId = 7
+                        },
+                        new
+                        {
+                            Id = 9,
+                            LoteId = 9,
+                            ProductoId = 8
+                        },
+                        new
+                        {
+                            Id = 10,
+                            LoteId = 10,
+                            ProductoId = 9
+                        },
+                        new
+                        {
+                            Id = 11,
+                            LoteId = 11,
+                            ProductoId = 10
+                        },
+                        new
+                        {
+                            Id = 12,
+                            LoteId = 12,
+                            ProductoId = 11
+                        },
+                        new
+                        {
+                            Id = 13,
+                            LoteId = 13,
+                            ProductoId = 12
+                        },
+                        new
+                        {
+                            Id = 14,
+                            LoteId = 14,
+                            ProductoId = 13
+                        },
+                        new
+                        {
+                            Id = 15,
+                            LoteId = 15,
+                            ProductoId = 14
+                        },
+                        new
+                        {
+                            Id = 16,
+                            LoteId = 16,
+                            ProductoId = 15
+                        },
+                        new
+                        {
+                            Id = 17,
+                            LoteId = 17,
+                            ProductoId = 16
+                        },
+                        new
+                        {
+                            Id = 18,
+                            LoteId = 18,
+                            ProductoId = 17
+                        },
+                        new
+                        {
+                            Id = 19,
+                            LoteId = 19,
+                            ProductoId = 18
+                        },
+                        new
+                        {
+                            Id = 20,
+                            LoteId = 20,
+                            ProductoId = 19
+                        },
+                        new
+                        {
+                            Id = 21,
+                            LoteId = 21,
+                            ProductoId = 20
+                        },
+                        new
+                        {
+                            Id = 22,
+                            LoteId = 22,
+                            ProductoId = 21
+                        },
+                        new
+                        {
+                            Id = 23,
+                            LoteId = 23,
+                            ProductoId = 22
+                        },
+                        new
+                        {
+                            Id = 24,
+                            LoteId = 24,
+                            ProductoId = 23
+                        },
+                        new
+                        {
+                            Id = 25,
+                            LoteId = 25,
+                            ProductoId = 24
+                        },
+                        new
+                        {
+                            Id = 26,
+                            LoteId = 26,
+                            ProductoId = 25
+                        },
+                        new
+                        {
+                            Id = 27,
+                            LoteId = 27,
+                            ProductoId = 26
+                        },
+                        new
+                        {
+                            Id = 28,
+                            LoteId = 28,
+                            ProductoId = 27
+                        },
+                        new
+                        {
+                            Id = 29,
+                            LoteId = 29,
+                            ProductoId = 28
+                        },
+                        new
+                        {
+                            Id = 30,
+                            LoteId = 30,
+                            ProductoId = 29
+                        },
+                        new
+                        {
+                            Id = 31,
+                            LoteId = 31,
+                            ProductoId = 30
+                        },
+                        new
+                        {
+                            Id = 32,
+                            LoteId = 32,
+                            ProductoId = 31
+                        },
+                        new
+                        {
+                            Id = 33,
+                            LoteId = 33,
+                            ProductoId = 32
+                        },
+                        new
+                        {
+                            Id = 34,
+                            LoteId = 34,
+                            ProductoId = 1
+                        },
+                        new
+                        {
+                            Id = 35,
+                            LoteId = 35,
+                            ProductoId = 4
+                        },
+                        new
+                        {
+                            Id = 36,
+                            LoteId = 36,
+                            ProductoId = 3
+                        },
+                        new
+                        {
+                            Id = 37,
+                            LoteId = 37,
+                            ProductoId = 17
                         });
                 });
 
@@ -824,7 +4294,7 @@ namespace PanaderiaLosSauces.Migrations
                         {
                             Id = 1,
                             CategoriaId = 1,
-                            Descripcion = "Pan crujiente tradicional",
+                            Descripcion = "Pan crujiente tradicional de corteza dorada y miga aireada",
                             Estado = (byte)1,
                             Nombre = "Pan Marraqueta",
                             PrecioVenta = 1.00m
@@ -832,8 +4302,8 @@ namespace PanaderiaLosSauces.Migrations
                         new
                         {
                             Id = 2,
-                            CategoriaId = 1,
-                            Descripcion = "Pan saludable de harina integral",
+                            CategoriaId = 4,
+                            Descripcion = "Pan saludable de harina integral de trigo y fermentación natural",
                             Estado = (byte)1,
                             Nombre = "Pan Integral",
                             PrecioVenta = 2.50m
@@ -842,10 +4312,271 @@ namespace PanaderiaLosSauces.Migrations
                         {
                             Id = 3,
                             CategoriaId = 2,
-                            Descripcion = "Empanada horneada rellena de queso",
+                            Descripcion = "Empanada horneada de masa suave rellena con queso chaqueño",
                             Estado = (byte)1,
                             Nombre = "Empanada de Queso",
                             PrecioVenta = 5.00m
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CategoriaId = 1,
+                            Descripcion = "Pan redondo tierno cubierto con queso rallado ligeramente gratinado",
+                            Estado = (byte)1,
+                            Nombre = "Pan Sarnita",
+                            PrecioVenta = 1.00m
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CategoriaId = 1,
+                            Descripcion = "Pan cuadrado hojaldrado tradicional de manteca y miga laminada",
+                            Estado = (byte)1,
+                            Nombre = "Pan Coliza",
+                            PrecioVenta = 1.00m
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CategoriaId = 1,
+                            Descripcion = "Pan clásico de mesa horneado en piso, ideal para el desayuno diario",
+                            Estado = (byte)1,
+                            Nombre = "Pan de Batalla",
+                            PrecioVenta = 0.80m
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CategoriaId = 1,
+                            Descripcion = "Barra francesa de fermentación lenta, corteza crocante y alveolado abierto",
+                            Estado = (byte)1,
+                            Nombre = "Pan Baguette Artesanal",
+                            PrecioVenta = 8.00m
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CategoriaId = 1,
+                            Descripcion = "Pan rústico de alta hidratación con aceite vegetal y corteza enharinada",
+                            Estado = (byte)1,
+                            Nombre = "Pan Ciabatta de Masa Madre",
+                            PrecioVenta = 9.50m
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CategoriaId = 4,
+                            Descripcion = "Bollo suave enriquecido con hojuelas de avena y miel pura de abeja",
+                            Estado = (byte)1,
+                            Nombre = "Pan de Avena y Miel",
+                            PrecioVenta = 3.50m
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CategoriaId = 4,
+                            Descripcion = "Pan rústico integral con avena y trozos de nuez tostada",
+                            Estado = (byte)1,
+                            Nombre = "Pan Multicereal con Nueces",
+                            PrecioVenta = 4.50m
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CategoriaId = 9,
+                            Descripcion = "Pan lactal rebanado de miga esponjosa para sándwiches y tostadas",
+                            Estado = (byte)1,
+                            Nombre = "Pan de Molde Blanco",
+                            PrecioVenta = 16.00m
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CategoriaId = 9,
+                            Descripcion = "Pan de molde alto en fibra elaborado con harina integral y miel",
+                            Estado = (byte)1,
+                            Nombre = "Pan de Molde Integral",
+                            PrecioVenta = 18.00m
+                        },
+                        new
+                        {
+                            Id = 13,
+                            CategoriaId = 9,
+                            Descripcion = "Pan tierno enriquecido con mantequilla, leche y huevo",
+                            Estado = (byte)1,
+                            Nombre = "Pan Brioche de Hamburguesa",
+                            PrecioVenta = 2.50m
+                        },
+                        new
+                        {
+                            Id = 14,
+                            CategoriaId = 5,
+                            Descripcion = "Factura dulce laminada y pintada con almíbar ligero al salir del horno",
+                            Estado = (byte)1,
+                            Nombre = "Medialuna de Mantequilla",
+                            PrecioVenta = 4.50m
+                        },
+                        new
+                        {
+                            Id = 15,
+                            CategoriaId = 5,
+                            Descripcion = "Pieza de masa hojaldrada con 27 capas crujientes y aroma a mantequilla",
+                            Estado = (byte)1,
+                            Nombre = "Croissant Francés Hojaldrado",
+                            PrecioVenta = 7.00m
+                        },
+                        new
+                        {
+                            Id = 16,
+                            CategoriaId = 5,
+                            Descripcion = "Espiral de masa brioche con azúcar morena, canela y glaseado de vainilla",
+                            Estado = (byte)1,
+                            Nombre = "Rollo de Canela Glaseado",
+                            PrecioVenta = 8.50m
+                        },
+                        new
+                        {
+                            Id = 17,
+                            CategoriaId = 8,
+                            Descripcion = "Bollo horneado de almidón de yuca y abundante queso fresco",
+                            Estado = (byte)1,
+                            Nombre = "Cuñapé Tradicional",
+                            PrecioVenta = 4.00m
+                        },
+                        new
+                        {
+                            Id = 18,
+                            CategoriaId = 8,
+                            Descripcion = "Empanada boliviana de masa ligeramente dulce con jigote especiado",
+                            Estado = (byte)1,
+                            Nombre = "Salteña de Carne Jugosa",
+                            PrecioVenta = 8.00m
+                        },
+                        new
+                        {
+                            Id = 19,
+                            CategoriaId = 8,
+                            Descripcion = "Empanada típica de Tarija rellena de dulce y cubierta con glaseado blanco",
+                            Estado = (byte)1,
+                            Nombre = "Empanada Blanqueada Tarijeña",
+                            PrecioVenta = 4.50m
+                        },
+                        new
+                        {
+                            Id = 20,
+                            CategoriaId = 8,
+                            Descripcion = "Masa tierna de maíz con queso fresco y anís horneada hasta dorar",
+                            Estado = (byte)1,
+                            Nombre = "Huminta al Horno",
+                            PrecioVenta = 7.50m
+                        },
+                        new
+                        {
+                            Id = 21,
+                            CategoriaId = 8,
+                            Descripcion = "Rosca crujiente tradicional bañada en merengue blanco seco",
+                            Estado = (byte)1,
+                            Nombre = "Rosquete Tarijeño Glaseado",
+                            PrecioVenta = 3.50m
+                        },
+                        new
+                        {
+                            Id = 22,
+                            CategoriaId = 7,
+                            Descripcion = "Dos tapas suaves unidas con dulce de leche repostero y azúcar impalpable",
+                            Estado = (byte)1,
+                            Nombre = "Alfajor de Dulce de Leche",
+                            PrecioVenta = 5.50m
+                        },
+                        new
+                        {
+                            Id = 23,
+                            CategoriaId = 7,
+                            Descripcion = "Paquete de 8 galletas artesanales crocantes de avena, azúcar morena y nuez",
+                            Estado = (byte)1,
+                            Nombre = "Galletas de Avena y Nueces",
+                            PrecioVenta = 12.00m
+                        },
+                        new
+                        {
+                            Id = 24,
+                            CategoriaId = 7,
+                            Descripcion = "Surtido de masitas finas de mantequilla con detalles de chocolate",
+                            Estado = (byte)1,
+                            Nombre = "Masitas de Mantequilla (250g)",
+                            PrecioVenta = 15.00m
+                        },
+                        new
+                        {
+                            Id = 25,
+                            CategoriaId = 6,
+                            Descripcion = "Queque esponjoso de vainilla y mantequilla, ideal para la merienda",
+                            Estado = (byte)1,
+                            Nombre = "Bizcocho Casero de Vainilla",
+                            PrecioVenta = 28.00m
+                        },
+                        new
+                        {
+                            Id = 26,
+                            CategoriaId = 6,
+                            Descripcion = "Bizcochuelo embebido en tres leches cubierto con crema batida suave",
+                            Estado = (byte)1,
+                            Nombre = "Torta Tres Leches Entera",
+                            PrecioVenta = 120.00m
+                        },
+                        new
+                        {
+                            Id = 27,
+                            CategoriaId = 6,
+                            Descripcion = "Bizcochuelo de cacao relleno de crema chantilly y virutas de chocolate",
+                            Estado = (byte)1,
+                            Nombre = "Torta Selva Negra",
+                            PrecioVenta = 145.00m
+                        },
+                        new
+                        {
+                            Id = 28,
+                            CategoriaId = 6,
+                            Descripcion = "Torta húmeda de cacao con doble relleno de dulce de leche y cobertura",
+                            Estado = (byte)1,
+                            Nombre = "Torta Chocolate y Dulce Leche",
+                            PrecioVenta = 135.00m
+                        },
+                        new
+                        {
+                            Id = 29,
+                            CategoriaId = 10,
+                            Descripcion = "Base crocante de masa quebrada con crema cítrica y merengue dorado",
+                            Estado = (byte)1,
+                            Nombre = "Pie de Limón Merengado",
+                            PrecioVenta = 85.00m
+                        },
+                        new
+                        {
+                            Id = 30,
+                            CategoriaId = 10,
+                            Descripcion = "Tarta suave de queso crema y vainilla sobre base de galleta",
+                            Estado = (byte)1,
+                            Nombre = "Cheesecake Cremoso al Horno",
+                            PrecioVenta = 95.00m
+                        },
+                        new
+                        {
+                            Id = 31,
+                            CategoriaId = 11,
+                            Descripcion = "Surtido de mini empanadas de queso, hojaldres y pancitos rellenos",
+                            Estado = (byte)1,
+                            Nombre = "Bandeja Bocaditos Salados 24u",
+                            PrecioVenta = 65.00m
+                        },
+                        new
+                        {
+                            Id = 32,
+                            CategoriaId = 12,
+                            Descripcion = "Pan dulce navideño de larga fermentación con mantequilla, miel y nueces",
+                            Estado = (byte)1,
+                            Nombre = "Panetón Artesanal de Nueces",
+                            PrecioVenta = 55.00m
                         });
                 });
 
@@ -888,7 +4619,7 @@ namespace PanaderiaLosSauces.Migrations
                         new
                         {
                             Id = 1,
-                            Direccion = "Av. Industrial #120",
+                            Direccion = "Av. Industrial #120, Zona Parque Industrial",
                             Estado = (byte)1,
                             Nombre = "Molinos del Sur S.A.",
                             NombreContacto = "Carlos Mendoza",
@@ -897,7 +4628,7 @@ namespace PanaderiaLosSauces.Migrations
                         new
                         {
                             Id = 2,
-                            Direccion = "Calle Comercio #45",
+                            Direccion = "Calle Comercio #45, Barrio Central",
                             Estado = (byte)1,
                             Nombre = "Lácteos del Valle",
                             NombreContacto = "Ana Rojas",
@@ -906,11 +4637,182 @@ namespace PanaderiaLosSauces.Migrations
                         new
                         {
                             Id = 3,
-                            Direccion = "Av. Las Américas #890",
+                            Direccion = "Av. Las Américas #890, Zona Mercado Campesino",
                             Estado = (byte)1,
                             Nombre = "Distribuidora Dulce Hogar",
                             NombreContacto = "Luis Paredes",
                             TelefonoContacto = "71234563"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Direccion = "Av. Circunvalación #415, Barrio Fátima",
+                            Estado = (byte)1,
+                            Nombre = "Ingenio Azucarero Bermejo Distribución",
+                            NombreContacto = "Roberto Aramayo",
+                            TelefonoContacto = "72941012"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Direccion = "Carretera a San Lorenzo Km 4",
+                            Estado = (byte)1,
+                            Nombre = "Avícola San Lorenzo S.R.L.",
+                            NombreContacto = "María Elena Gutiérrez",
+                            TelefonoContacto = "72955820"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Direccion = "Av. Víctor Paz Estenssoro #1420",
+                            Estado = (byte)1,
+                            Nombre = "Molino Harinero La Victoria",
+                            NombreContacto = "Fernando Quiroga",
+                            TelefonoContacto = "71863210"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Direccion = "Calle Virginio Lema #618",
+                            Estado = (byte)1,
+                            Nombre = "Quesería Artesanal El Puente",
+                            NombreContacto = "Silvia Torrez",
+                            TelefonoContacto = "72980415"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Direccion = "Av. La Banda #305, Zona El Molino",
+                            Estado = (byte)1,
+                            Nombre = "Importadora El Trigo Dorado S.R.L.",
+                            NombreContacto = "Héctor Castellanos",
+                            TelefonoContacto = "71890244"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Direccion = "Calle General Trigo #740",
+                            Estado = (byte)1,
+                            Nombre = "Cacao y Chocolates Alto Beni Ltda.",
+                            NombreContacto = "Patricia Zeballos",
+                            TelefonoContacto = "72914780"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Direccion = "Av. Panamericana #1120, Barrio Juan XXIII",
+                            Estado = (byte)1,
+                            Nombre = "Distribuidora de Aceites y Mantecas Sur",
+                            NombreContacto = "Gonzalo Morales",
+                            TelefonoContacto = "71834590"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Direccion = "Calle Domingo Paz #512",
+                            Estado = (byte)1,
+                            Nombre = "Frutos Secos y Especias Los Andes",
+                            NombreContacto = "Carmen Rosa Claure",
+                            TelefonoContacto = "72967123"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Direccion = "Av. Integración #230, Barrio San Jorge",
+                            Estado = (byte)1,
+                            Nombre = "Levaduras y Fermentos del Altiplano",
+                            NombreContacto = "Marcelo Camacho",
+                            TelefonoContacto = "71872319"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Direccion = "Av. Belgrano #910, Barrio Las Panosas",
+                            Estado = (byte)1,
+                            Nombre = "Agencia Lácteos Pil Tarija",
+                            NombreContacto = "Verónica Salinas",
+                            TelefonoContacto = "72933418"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Direccion = "Calle 15 de Abril #845",
+                            Estado = (byte)1,
+                            Nombre = "Apícola y Mieles del Chaco",
+                            NombreContacto = "Eduardo Baldiviezo",
+                            TelefonoContacto = "71849502"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Direccion = "Av. Jaime Paz Zamora #1540",
+                            Estado = (byte)1,
+                            Nombre = "Harinera San Bernardo S.R.L.",
+                            NombreContacto = "Raúl Antezana",
+                            TelefonoContacto = "72971204"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Direccion = "Camino a Tolomosa Grande Km 2",
+                            Estado = (byte)1,
+                            Nombre = "Frutícola del Guadalquivir",
+                            NombreContacto = "Beatriz Oña",
+                            TelefonoContacto = "71856091"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Direccion = "Calle Colón #388, Zona Central",
+                            Estado = (byte)1,
+                            Nombre = "Insumos Pasteleros La Receta S.R.L.",
+                            NombreContacto = "Daniela Méndez",
+                            TelefonoContacto = "72928876"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Direccion = "Calle Daniel Campos #920",
+                            Estado = (byte)1,
+                            Nombre = "Salinas y Condimentos del Sur",
+                            NombreContacto = "Óscar Velásquez",
+                            TelefonoContacto = "71819432"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Direccion = "Av. Potosí #670, Barrio Moto Méndez",
+                            Estado = (byte)1,
+                            Nombre = "Empaques y Cajas Tarija S.R.L.",
+                            NombreContacto = "Sandra Vilte",
+                            TelefonoContacto = "72946311"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Direccion = "Comunidad San Andrés, Av. Principal s/n",
+                            Estado = (byte)1,
+                            Nombre = "Cooperativa Lechera San Andrés",
+                            NombreContacto = "Javier Portal",
+                            TelefonoContacto = "71864728"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Direccion = "Av. Froilán Tejerina #485",
+                            Estado = (byte)1,
+                            Nombre = "Margarinas y Grasas Oriente Ltda.",
+                            NombreContacto = "Claudia Serrano",
+                            TelefonoContacto = "72959014"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Direccion = "Calle Alejandro del Carpio #715",
+                            Estado = (byte)1,
+                            Nombre = "Cereales y Semillas Valle Alto",
+                            NombreContacto = "Mauricio Lema",
+                            TelefonoContacto = "71883105"
                         });
                 });
 
@@ -942,22 +4844,225 @@ namespace PanaderiaLosSauces.Migrations
                         {
                             Id = 1,
                             Estado = (byte)1,
-                            Indicaciones = "Amasar 15 min, fermentar 2h y hornear a 200C",
+                            Indicaciones = "Amasar 15 min, fermentar 2h y hornear con vapor a 210C",
                             ProductoId = 1
                         },
                         new
                         {
                             Id = 2,
                             Estado = (byte)1,
-                            Indicaciones = "Mezclar secos, reposar 1h y hornear a 190C",
+                            Indicaciones = "Mezclar harinas, fermentar 90 min y hornear a 190C por 25 min",
                             ProductoId = 2
                         },
                         new
                         {
                             Id = 3,
                             Estado = (byte)1,
-                            Indicaciones = "Estirar masa, rellenar con queso y hornear 20 min",
+                            Indicaciones = "Estirar masa, rellenar con queso chaqueño y hornear a 200C",
                             ProductoId = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Estado = (byte)1,
+                            Indicaciones = "Bolear masa tierna, cubrir con queso rallado y hornear a 195C",
+                            ProductoId = 4
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Estado = (byte)1,
+                            Indicaciones = "Dar 3 dobleces con manteca, cortar en cuadros y hornear a 200C",
+                            ProductoId = 5
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Estado = (byte)1,
+                            Indicaciones = "Amasar masa firme, reposar 75 min y hornear en piso a 210C",
+                            ProductoId = 6
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Estado = (byte)1,
+                            Indicaciones = "Autólisis 40 min, fermentación fría 12h y hornear a 230C",
+                            ProductoId = 7
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Estado = (byte)1,
+                            Indicaciones = "Masa hidratada al 78%, pliegues cada 30 min y hornear a 225C",
+                            ProductoId = 8
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Estado = (byte)1,
+                            Indicaciones = "Hidratar avena en leche, incorporar miel y hornear a 185C",
+                            ProductoId = 9
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Estado = (byte)1,
+                            Indicaciones = "Amasar integral con nueces tostadas, leudar 1h y hornear a 190C",
+                            ProductoId = 10
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Estado = (byte)1,
+                            Indicaciones = "Amasar con leche y mantequilla, moldear y hornear 35 min a 180C",
+                            ProductoId = 11
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Estado = (byte)1,
+                            Indicaciones = "Amasar integral con miel, fermentar en molde y hornear a 180C",
+                            ProductoId = 12
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Estado = (byte)1,
+                            Indicaciones = "Incorporar mantequilla fría en cubos, pintar huevo y hornear 185C",
+                            ProductoId = 13
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Estado = (byte)1,
+                            Indicaciones = "Empastar con margarina, dar 3 vueltas, enrollar y hornear a 195C",
+                            ProductoId = 14
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Estado = (byte)1,
+                            Indicaciones = "Laminar con mantequilla fría, fermentar 2h y hornear a 200C",
+                            ProductoId = 15
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Estado = (byte)1,
+                            Indicaciones = "Extender brioche, untar canela y azúcar morena, hornear y glasear",
+                            ProductoId = 16
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Estado = (byte)1,
+                            Indicaciones = "Mezclar almidón de yuca y queso fresco, formar y hornear a 210C",
+                            ProductoId = 17
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Estado = (byte)1,
+                            Indicaciones = "Repulgar masa con jigote frío, pintar y hornear 14 min a 220C",
+                            ProductoId = 18
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Estado = (byte)1,
+                            Indicaciones = "Hornear empanadas dulces a 190C y bañar en glaseado blanco",
+                            ProductoId = 19
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Estado = (byte)1,
+                            Indicaciones = "Batir masa con queso y azúcar, hornear en molde 35 min a 185C",
+                            ProductoId = 20
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Estado = (byte)1,
+                            Indicaciones = "Amasar con yemas, hervir brevemente, hornear y glasear al frío",
+                            ProductoId = 21
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Estado = (byte)1,
+                            Indicaciones = "Hornear tapas 10 min a 170C, rellenar dulce de leche y espolvorear",
+                            ProductoId = 22
+                        },
+                        new
+                        {
+                            Id = 23,
+                            Estado = (byte)1,
+                            Indicaciones = "Cremar mantequilla con azúcar morena, añadir avena y hornear 12m",
+                            ProductoId = 23
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Estado = (byte)1,
+                            Indicaciones = "Manguear masa sablee de mantequilla, hornear 11 min y bañar cacao",
+                            ProductoId = 24
+                        },
+                        new
+                        {
+                            Id = 25,
+                            Estado = (byte)1,
+                            Indicaciones = "Batir huevos y azúcar a punto letra, añadir harina y hornear 40m",
+                            ProductoId = 25
+                        },
+                        new
+                        {
+                            Id = 26,
+                            Estado = (byte)1,
+                            Indicaciones = "Hornear bizcochuelo, embeber con leches y decorar con crema batida",
+                            ProductoId = 26
+                        },
+                        new
+                        {
+                            Id = 27,
+                            Estado = (byte)1,
+                            Indicaciones = "Hornear capas de cacao, intercalar chantilly y cubrir chocolate",
+                            ProductoId = 27
+                        },
+                        new
+                        {
+                            Id = 28,
+                            Estado = (byte)1,
+                            Indicaciones = "Hornear torta de cacao, rellenar dulce de leche y bañar ganache",
+                            ProductoId = 28
+                        },
+                        new
+                        {
+                            Id = 29,
+                            Estado = (byte)1,
+                            Indicaciones = "Hornear base sablee, llenar crema, coronar merengue y gratinar",
+                            ProductoId = 29
+                        },
+                        new
+                        {
+                            Id = 30,
+                            Estado = (byte)1,
+                            Indicaciones = "Batir queso crema suave, verter sobre base y hornear baño maría",
+                            ProductoId = 30
+                        },
+                        new
+                        {
+                            Id = 31,
+                            Estado = (byte)1,
+                            Indicaciones = "Armar mini hojaldres y empanaditas de queso, hornear a 200C",
+                            ProductoId = 31
+                        },
+                        new
+                        {
+                            Id = 32,
+                            Estado = (byte)1,
+                            Indicaciones = "Fermentar masa enriquecida en pirotín 4h y hornear a 170C 45m",
+                            ProductoId = 32
                         });
                 });
 
@@ -1078,9 +5183,9 @@ namespace PanaderiaLosSauces.Migrations
                             Id = 1,
                             ClienteId = 6,
                             Estado = (byte)1,
-                            FechaVenta = new DateTime(2026, 12, 8, 14, 0, 0, 0, DateTimeKind.Utc),
+                            FechaVenta = new DateTime(2026, 12, 8, 11, 15, 0, 0, DateTimeKind.Utc),
                             PersonalId = 1,
-                            Total = 10.00m,
+                            Total = 59.00m,
                             UsuarioId = "admin"
                         },
                         new
@@ -1088,9 +5193,9 @@ namespace PanaderiaLosSauces.Migrations
                             Id = 2,
                             ClienteId = 7,
                             Estado = (byte)1,
-                            FechaVenta = new DateTime(2026, 12, 8, 15, 30, 0, 0, DateTimeKind.Utc),
+                            FechaVenta = new DateTime(2026, 12, 8, 14, 30, 0, 0, DateTimeKind.Utc),
                             PersonalId = 1,
-                            Total = 25.00m,
+                            Total = 34.00m,
                             UsuarioId = "admin"
                         },
                         new
@@ -1098,9 +5203,259 @@ namespace PanaderiaLosSauces.Migrations
                             Id = 3,
                             ClienteId = 8,
                             Estado = (byte)1,
-                            FechaVenta = new DateTime(2026, 12, 8, 16, 45, 0, 0, DateTimeKind.Utc),
+                            FechaVenta = new DateTime(2026, 12, 9, 12, 10, 0, 0, DateTimeKind.Utc),
                             PersonalId = 1,
-                            Total = 15.00m,
+                            Total = 118.00m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            ClienteId = 24,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 9, 16, 45, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 15,
+                            Total = 45.00m,
+                            UsuarioId = "jdelariva"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            ClienteId = 25,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 10, 15, 20, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 1,
+                            Total = 153.00m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            ClienteId = 26,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 10, 18, 0, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 14,
+                            Total = 192.00m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            ClienteId = 27,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 11, 13, 30, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 5,
+                            Total = 119.00m,
+                            UsuarioId = "jdelariva"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            ClienteId = 28,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 11, 19, 15, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 15,
+                            Total = 90.00m,
+                            UsuarioId = "jdelariva"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            ClienteId = 29,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 12, 14, 50, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 1,
+                            Total = 160.00m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            ClienteId = 30,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 12, 10, 30, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 14,
+                            Total = 235.00m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            ClienteId = 31,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 13, 12, 40, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 5,
+                            Total = 74.00m,
+                            UsuarioId = "jdelariva"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            ClienteId = 32,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 14, 14, 15, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 14,
+                            Total = 141.00m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            ClienteId = 33,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 14, 19, 30, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 1,
+                            Total = 205.00m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            ClienteId = 34,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 15, 13, 0, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 5,
+                            Total = 97.00m,
+                            UsuarioId = "jdelariva"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            ClienteId = 35,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 15, 20, 10, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 15,
+                            Total = 106.50m,
+                            UsuarioId = "jdelariva"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            ClienteId = 36,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 16, 11, 45, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 14,
+                            Total = 138.00m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            ClienteId = 37,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 16, 17, 25, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 5,
+                            Total = 51.00m,
+                            UsuarioId = "jdelariva"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            ClienteId = 38,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 17, 19, 0, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 15,
+                            Total = 57.00m,
+                            UsuarioId = "jdelariva"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            ClienteId = 39,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 18, 12, 30, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 1,
+                            Total = 286.00m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            ClienteId = 40,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 18, 18, 40, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 5,
+                            Total = 60.00m,
+                            UsuarioId = "jdelariva"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            ClienteId = 41,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 19, 16, 15, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 14,
+                            Total = 125.00m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            ClienteId = 42,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 19, 20, 0, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 15,
+                            Total = 123.00m,
+                            UsuarioId = "jdelariva"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            ClienteId = 43,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 20, 15, 35, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 1,
+                            Total = 200.00m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            ClienteId = 44,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 20, 19, 20, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 5,
+                            Total = 133.00m,
+                            UsuarioId = "jdelariva"
+                        },
+                        new
+                        {
+                            Id = 25,
+                            ClienteId = 45,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 21, 14, 10, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 1,
+                            Total = 355.00m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 26,
+                            ClienteId = 7,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 21, 18, 50, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 14,
+                            Total = 40.00m,
+                            UsuarioId = "admin"
+                        },
+                        new
+                        {
+                            Id = 27,
+                            ClienteId = 8,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 22, 12, 20, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 5,
+                            Total = 98.00m,
+                            UsuarioId = "jdelariva"
+                        },
+                        new
+                        {
+                            Id = 28,
+                            ClienteId = 45,
+                            Estado = (byte)1,
+                            FechaVenta = new DateTime(2026, 12, 22, 15, 10, 0, 0, DateTimeKind.Utc),
+                            PersonalId = 1,
+                            Total = 165.00m,
                             UsuarioId = "admin"
                         });
                 });
@@ -1135,7 +5490,7 @@ namespace PanaderiaLosSauces.Migrations
                             Telefono = "72900004",
                             NotasPedido = "Prefiere pan integral sin semillas",
                             PersonaId = 0,
-                            PuntosFidelidad = 120
+                            PuntosFidelidad = 140
                         },
                         new
                         {
@@ -1149,7 +5504,7 @@ namespace PanaderiaLosSauces.Migrations
                             Telefono = "72900005",
                             NotasPedido = "Compra al por mayor los fines de semana",
                             PersonaId = 0,
-                            PuntosFidelidad = 250
+                            PuntosFidelidad = 280
                         },
                         new
                         {
@@ -1163,7 +5518,315 @@ namespace PanaderiaLosSauces.Migrations
                             Telefono = "72900006",
                             NotasPedido = "Factura a nombre de Café Central",
                             PersonaId = 0,
-                            PuntosFidelidad = 85
+                            PuntosFidelidad = 195
+                        },
+                        new
+                        {
+                            Id = 24,
+                            ApellidoMat = "Salinas",
+                            ApellidoPat = "Arce",
+                            Direccion = "Calle La Madrid #210",
+                            DocumentoIdentidad = "82002004",
+                            Estado = (byte)1,
+                            Nombre = "Ricardo",
+                            Telefono = "71821004",
+                            NotasPedido = "Encarga marraquetas calientes a las 7:00",
+                            PersonaId = 0,
+                            PuntosFidelidad = 160
+                        },
+                        new
+                        {
+                            Id = 25,
+                            ApellidoMat = "Cano",
+                            ApellidoPat = "Subieta",
+                            Direccion = "Barrio Juan XXIII #134",
+                            DocumentoIdentidad = "82002005",
+                            Estado = (byte)1,
+                            Nombre = "Mónica",
+                            Telefono = "71821005",
+                            NotasPedido = "Tortas con poco azúcar para eventos familiares",
+                            PersonaId = 0,
+                            PuntosFidelidad = 210
+                        },
+                        new
+                        {
+                            Id = 26,
+                            ApellidoMat = "Méndez",
+                            ApellidoPat = "Orozco",
+                            Direccion = "Av. Víctor Paz #680",
+                            DocumentoIdentidad = "82002006",
+                            Estado = (byte)1,
+                            Nombre = "Alberto",
+                            Telefono = "71821006",
+                            NotasPedido = "Pedido diario de pan de molde para cafetería",
+                            PersonaId = 0,
+                            PuntosFidelidad = 420
+                        },
+                        new
+                        {
+                            Id = 27,
+                            ApellidoMat = "Trigo",
+                            ApellidoPat = "Lema",
+                            Direccion = "Calle Virginio Lema #305",
+                            DocumentoIdentidad = "82002007",
+                            Estado = (byte)1,
+                            Nombre = "Cecilia",
+                            Telefono = "71821007",
+                            NotasPedido = "Cliente frecuente de cuñapés y rosquetes",
+                            PersonaId = 0,
+                            PuntosFidelidad = 175
+                        },
+                        new
+                        {
+                            Id = 28,
+                            ApellidoMat = "Durán",
+                            ApellidoPat = "Bellido",
+                            Direccion = "Barrio Las Panosas #490",
+                            DocumentoIdentidad = "82002008",
+                            Estado = (byte)1,
+                            Nombre = "Mauricio",
+                            Telefono = "71821008",
+                            NotasPedido = "Retira pan brioche viernes y sábados",
+                            PersonaId = 0,
+                            PuntosFidelidad = 310
+                        },
+                        new
+                        {
+                            Id = 29,
+                            ApellidoMat = "Roca",
+                            ApellidoPat = "Miranda",
+                            Direccion = "Calle Santa Cruz #119",
+                            DocumentoIdentidad = "82002009",
+                            Estado = (byte)1,
+                            Nombre = "Fabiola",
+                            Telefono = "71821009",
+                            NotasPedido = "Empaque individual para bocaditos de oficina",
+                            PersonaId = 0,
+                            PuntosFidelidad = 125
+                        },
+                        new
+                        {
+                            Id = 30,
+                            ApellidoMat = "Cossío",
+                            ApellidoPat = "Peñaranda",
+                            Direccion = "Av. Belgrano #820",
+                            DocumentoIdentidad = "82002010",
+                            Estado = (byte)1,
+                            Nombre = "Gustavo",
+                            Telefono = "71821010",
+                            NotasPedido = "Hotel Los Parrales - entrega 6:30 AM",
+                            PersonaId = 0,
+                            PuntosFidelidad = 540
+                        },
+                        new
+                        {
+                            Id = 31,
+                            ApellidoMat = "Ruiz",
+                            ApellidoPat = "Valdez",
+                            Direccion = "Barrio El Tejar #27",
+                            DocumentoIdentidad = "82002011",
+                            Estado = (byte)1,
+                            Nombre = "Adriana",
+                            Telefono = "71821011",
+                            NotasPedido = "Prefiere empanadas de queso recién salidas",
+                            PersonaId = 0,
+                            PuntosFidelidad = 90
+                        },
+                        new
+                        {
+                            Id = 32,
+                            ApellidoMat = "Flores",
+                            ApellidoPat = "Ibarra",
+                            Direccion = "Calle Campero #514",
+                            DocumentoIdentidad = "82002012",
+                            Estado = (byte)1,
+                            Nombre = "Rodrigo",
+                            Telefono = "71821012",
+                            NotasPedido = "Compra salteñas para reuniones los lunes",
+                            PersonaId = 0,
+                            PuntosFidelidad = 155
+                        },
+                        new
+                        {
+                            Id = 33,
+                            ApellidoMat = "Chávez",
+                            ApellidoPat = "Vázquez",
+                            Direccion = "Barrio Tabladita #83",
+                            DocumentoIdentidad = "82002013",
+                            Estado = (byte)1,
+                            Nombre = "Daniela",
+                            Telefono = "71821013",
+                            NotasPedido = "Encarga tortas tres leches con dedicatoria",
+                            PersonaId = 0,
+                            PuntosFidelidad = 230
+                        },
+                        new
+                        {
+                            Id = 34,
+                            ApellidoMat = "Rivera",
+                            ApellidoPat = "Cortez",
+                            Direccion = "Av. Circunvalación #940",
+                            DocumentoIdentidad = "82002014",
+                            Estado = (byte)1,
+                            Nombre = "Esteban",
+                            Telefono = "71821014",
+                            NotasPedido = "Pedido semanal de baguettes y ciabattas",
+                            PersonaId = 0,
+                            PuntosFidelidad = 295
+                        },
+                        new
+                        {
+                            Id = 35,
+                            ApellidoMat = "Núñez",
+                            ApellidoPat = "Salazar",
+                            Direccion = "Calle Bolívar #765",
+                            DocumentoIdentidad = "82002015",
+                            Estado = (byte)1,
+                            Nombre = "Lorena",
+                            Telefono = "71821015",
+                            NotasPedido = "Prefiere facturas con crema pastelera",
+                            PersonaId = 0,
+                            PuntosFidelidad = 110
+                        },
+                        new
+                        {
+                            Id = 36,
+                            ApellidoMat = "Pacheco",
+                            ApellidoPat = "Ávila",
+                            Direccion = "Barrio San Jorge #162",
+                            DocumentoIdentidad = "82002016",
+                            Estado = (byte)1,
+                            Nombre = "Hugo",
+                            Telefono = "71821016",
+                            NotasPedido = "Factura a nombre de Restaurante El Rincón",
+                            PersonaId = 0,
+                            PuntosFidelidad = 390
+                        },
+                        new
+                        {
+                            Id = 37,
+                            ApellidoMat = "Molina",
+                            ApellidoPat = "Tardío",
+                            Direccion = "Calle Sucre #812",
+                            DocumentoIdentidad = "82002017",
+                            Estado = (byte)1,
+                            Nombre = "Ximena",
+                            Telefono = "71821017",
+                            NotasPedido = "Sin maní ni almendras por alergia familiar",
+                            PersonaId = 0,
+                            PuntosFidelidad = 145
+                        },
+                        new
+                        {
+                            Id = 38,
+                            ApellidoMat = "Gómez",
+                            ApellidoPat = "Sánchez",
+                            Direccion = "Barrio Fátima #301",
+                            DocumentoIdentidad = "82002018",
+                            Estado = (byte)1,
+                            Nombre = "Víctor",
+                            Telefono = "71821018",
+                            NotasPedido = "Compra pan sarnita y coliza todas las tardes",
+                            PersonaId = 0,
+                            PuntosFidelidad = 130
+                        },
+                        new
+                        {
+                            Id = 39,
+                            ApellidoMat = "Lozano",
+                            ApellidoPat = "Bautista",
+                            Direccion = "Av. La Banda #140",
+                            DocumentoIdentidad = "82002019",
+                            Estado = (byte)1,
+                            Nombre = "Carolina",
+                            Telefono = "71821019",
+                            NotasPedido = "Colegio La Salle - refrigerios escolares",
+                            PersonaId = 0,
+                            PuntosFidelidad = 460
+                        },
+                        new
+                        {
+                            Id = 40,
+                            ApellidoMat = "Cabrera",
+                            ApellidoPat = "Jiménez",
+                            Direccion = "Barrio Guadalquivir #58",
+                            DocumentoIdentidad = "82002020",
+                            Estado = (byte)1,
+                            Nombre = "Óscar",
+                            Telefono = "71821020",
+                            NotasPedido = "Lleva pan integral y avena cada dos días",
+                            PersonaId = 0,
+                            PuntosFidelidad = 185
+                        },
+                        new
+                        {
+                            Id = 41,
+                            ApellidoMat = "Reyes",
+                            ApellidoPat = "Poveda",
+                            Direccion = "Calle 15 de Abril #432",
+                            DocumentoIdentidad = "82002021",
+                            Estado = (byte)1,
+                            Nombre = "Jimena",
+                            Telefono = "71821021",
+                            NotasPedido = "Pedidos de cheesecake los fines de semana",
+                            PersonaId = 0,
+                            PuntosFidelidad = 205
+                        },
+                        new
+                        {
+                            Id = 42,
+                            ApellidoMat = "Serrudo",
+                            ApellidoPat = "Delgado",
+                            Direccion = "Barrio Abaroa #71",
+                            DocumentoIdentidad = "82002022",
+                            Estado = (byte)1,
+                            Nombre = "Marco",
+                            Telefono = "71821022",
+                            NotasPedido = "Cliente mayorista de pan para hamburguesa",
+                            PersonaId = 0,
+                            PuntosFidelidad = 350
+                        },
+                        new
+                        {
+                            Id = 43,
+                            ApellidoMat = "Suárez",
+                            ApellidoPat = "Camacho",
+                            Direccion = "Calle General Trigo #295",
+                            DocumentoIdentidad = "82002023",
+                            Estado = (byte)1,
+                            Nombre = "Tatiana",
+                            Telefono = "71821023",
+                            NotasPedido = "Prefiere alfajores en caja de regalo",
+                            PersonaId = 0,
+                            PuntosFidelidad = 115
+                        },
+                        new
+                        {
+                            Id = 44,
+                            ApellidoMat = "Mealla",
+                            ApellidoPat = "Quinteros",
+                            Direccion = "Barrio San Martín #220",
+                            DocumentoIdentidad = "82002024",
+                            Estado = (byte)1,
+                            Nombre = "Iván",
+                            Telefono = "71821024",
+                            NotasPedido = "Encarga humintas y empanadas blanqueadas",
+                            PersonaId = 0,
+                            PuntosFidelidad = 165
+                        },
+                        new
+                        {
+                            Id = 45,
+                            ApellidoMat = "Navarro",
+                            ApellidoPat = "Echazú",
+                            Direccion = "Av. Domingo Paz #640",
+                            DocumentoIdentidad = "82002025",
+                            Estado = (byte)1,
+                            Nombre = "Rosario",
+                            Telefono = "71821025",
+                            NotasPedido = "Encargos navideños de panetones artesanales",
+                            PersonaId = 0,
+                            PuntosFidelidad = 270
                         });
                 });
 
@@ -1249,7 +5912,7 @@ namespace PanaderiaLosSauces.Migrations
                             Id = 4,
                             ApellidoMat = "Aguilar",
                             ApellidoPat = "Condori",
-                            Direccion = "Calle 6 de agosto #313",
+                            Direccion = "Calle 6 de Agosto #313",
                             DocumentoIdentidad = "71001013",
                             Estado = (byte)1,
                             Nombre = "Emily",
@@ -1264,15 +5927,240 @@ namespace PanaderiaLosSauces.Migrations
                             Id = 5,
                             ApellidoMat = "Mier",
                             ApellidoPat = "De La Riva",
-                            Direccion = "Calle 'Por alla' #23",
+                            Direccion = "Calle Cochabamba #234",
                             DocumentoIdentidad = "71001014",
                             Estado = (byte)1,
                             Nombre = "Jonathan",
-                            Telefono = "729123153",
+                            Telefono = "72912315",
                             CargoRolId = 5,
                             FechaInicio = new DateOnly(2025, 8, 5),
                             PersonaId = 0,
                             Turno = "Tarde"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            ApellidoMat = "Quispe",
+                            ApellidoPat = "Choque",
+                            Direccion = "Barrio La Pampa #118",
+                            DocumentoIdentidad = "71002106",
+                            Estado = (byte)1,
+                            Nombre = "Ramiro",
+                            Telefono = "72914006",
+                            CargoRolId = 6,
+                            FechaInicio = new DateOnly(2024, 2, 12),
+                            PersonaId = 0,
+                            Turno = "Madrugada"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            ApellidoMat = "Vaca",
+                            ApellidoPat = "Justiniano",
+                            Direccion = "Calle Madrid #420",
+                            DocumentoIdentidad = "71002107",
+                            Estado = (byte)1,
+                            Nombre = "Paola",
+                            Telefono = "72914007",
+                            CargoRolId = 7,
+                            FechaInicio = new DateOnly(2024, 4, 3),
+                            PersonaId = 0,
+                            Turno = "Mañana"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            ApellidoMat = "Peralta",
+                            ApellidoPat = "Guzmán",
+                            Direccion = "Barrio El Molino #87",
+                            DocumentoIdentidad = "71002108",
+                            Estado = (byte)1,
+                            Nombre = "Diego",
+                            Telefono = "72914008",
+                            CargoRolId = 9,
+                            FechaInicio = new DateOnly(2024, 6, 18),
+                            PersonaId = 0,
+                            Turno = "Madrugada"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            ApellidoMat = "Ríos",
+                            ApellidoPat = "Alarcón",
+                            Direccion = "Av. Las Américas #512",
+                            DocumentoIdentidad = "71002109",
+                            Estado = (byte)1,
+                            Nombre = "Mariela",
+                            Telefono = "72914009",
+                            CargoRolId = 8,
+                            FechaInicio = new DateOnly(2024, 9, 1),
+                            PersonaId = 0,
+                            Turno = "Mañana"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            ApellidoMat = "Cruz",
+                            ApellidoPat = "Mamani",
+                            Direccion = "Barrio Lourdes #204",
+                            DocumentoIdentidad = "71002110",
+                            Estado = (byte)1,
+                            Nombre = "Ernesto",
+                            Telefono = "72914010",
+                            CargoRolId = 10,
+                            FechaInicio = new DateOnly(2024, 11, 15),
+                            PersonaId = 0,
+                            Turno = "Madrugada"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            ApellidoMat = "Ortega",
+                            ApellidoPat = "Soliz",
+                            Direccion = "Calle Corrado #310",
+                            DocumentoIdentidad = "71002111",
+                            Estado = (byte)1,
+                            Nombre = "Valeria",
+                            Telefono = "72914011",
+                            CargoRolId = 5,
+                            FechaInicio = new DateOnly(2025, 2, 1),
+                            PersonaId = 0,
+                            Turno = "Mañana"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            ApellidoMat = "Tapia",
+                            ApellidoPat = "Bejarano",
+                            Direccion = "Barrio Fátima #65",
+                            DocumentoIdentidad = "71002112",
+                            Estado = (byte)1,
+                            Nombre = "Andrés",
+                            Telefono = "72914012",
+                            CargoRolId = 5,
+                            FechaInicio = new DateOnly(2025, 3, 20),
+                            PersonaId = 0,
+                            Turno = "Tarde"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            ApellidoMat = "Pinto",
+                            ApellidoPat = "Romero",
+                            Direccion = "Calle Ingavi #550",
+                            DocumentoIdentidad = "71002113",
+                            Estado = (byte)1,
+                            Nombre = "Sofía",
+                            Telefono = "72914013",
+                            CargoRolId = 11,
+                            FechaInicio = new DateOnly(2025, 4, 10),
+                            PersonaId = 0,
+                            Turno = "Mañana"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            ApellidoMat = "Arce",
+                            ApellidoPat = "Tejerina",
+                            Direccion = "Barrio Las Panosas #190",
+                            DocumentoIdentidad = "71002114",
+                            Estado = (byte)1,
+                            Nombre = "Camila",
+                            Telefono = "72914014",
+                            CargoRolId = 12,
+                            FechaInicio = new DateOnly(2025, 5, 5),
+                            PersonaId = 0,
+                            Turno = "Tarde"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            ApellidoMat = "Vidal",
+                            ApellidoPat = "Herrera",
+                            Direccion = "Barrio San Bernardo #44",
+                            DocumentoIdentidad = "71002115",
+                            Estado = (byte)1,
+                            Nombre = "Lucas",
+                            Telefono = "72914015",
+                            CargoRolId = 13,
+                            FechaInicio = new DateOnly(2025, 6, 1),
+                            PersonaId = 0,
+                            Turno = "Madrugada"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            ApellidoMat = "Lara",
+                            ApellidoPat = "Céspedes",
+                            Direccion = "Av. La Paz #730",
+                            DocumentoIdentidad = "71002116",
+                            Estado = (byte)1,
+                            Nombre = "Natalia",
+                            Telefono = "72914016",
+                            CargoRolId = 14,
+                            FechaInicio = new DateOnly(2025, 7, 14),
+                            PersonaId = 0,
+                            Turno = "Mañana"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            ApellidoMat = "Siles",
+                            ApellidoPat = "Montaño",
+                            Direccion = "Calle O'Connor #280",
+                            DocumentoIdentidad = "71002117",
+                            Estado = (byte)1,
+                            Nombre = "Gabriel",
+                            Telefono = "72914017",
+                            CargoRolId = 15,
+                            FechaInicio = new DateOnly(2025, 1, 20),
+                            PersonaId = 0,
+                            Turno = "Completo"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            ApellidoMat = "Vega",
+                            ApellidoPat = "Zenteno",
+                            Direccion = "Barrio Moto Méndez #91",
+                            DocumentoIdentidad = "71002118",
+                            Estado = (byte)1,
+                            Nombre = "Miguel",
+                            Telefono = "72914018",
+                            CargoRolId = 16,
+                            FechaInicio = new DateOnly(2025, 2, 18),
+                            PersonaId = 0,
+                            Turno = "Mañana"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            ApellidoMat = "Navajas",
+                            ApellidoPat = "Paz",
+                            Direccion = "Calle Méndez #415",
+                            DocumentoIdentidad = "71002119",
+                            Estado = (byte)1,
+                            Nombre = "Alejandra",
+                            Telefono = "72914019",
+                            CargoRolId = 17,
+                            FechaInicio = new DateOnly(2025, 5, 12),
+                            PersonaId = 0,
+                            Turno = "Completo"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            ApellidoMat = "Galván",
+                            ApellidoPat = "Rojas",
+                            Direccion = "Barrio Senac #308",
+                            DocumentoIdentidad = "71002120",
+                            Estado = (byte)1,
+                            Nombre = "Sebastián",
+                            Telefono = "72914020",
+                            CargoRolId = 19,
+                            FechaInicio = new DateOnly(2025, 9, 2),
+                            PersonaId = 0,
+                            Turno = "Mañana"
                         });
                 });
 
