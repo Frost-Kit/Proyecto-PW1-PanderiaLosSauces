@@ -2,9 +2,12 @@
 
 namespace PanaderiaLosSauces.Repositories.Interfaces;
 
-public interface IDetalleVentaRepository : IRepository<DetalleVenta>
+public interface IDetalleVentaRepository
+    : IRepository<DetalleVenta>
 {
-    Task<IEnumerable<DetalleVenta>> GetAllConRelacionesAsync();
+    Task<IEnumerable<DetalleVenta>>
+        GetAllConRelacionesAsync();
 
-    Task<IEnumerable<DetalleVenta>> GetByVentaIdAsync(int ventaId);
+    Task<IEnumerable<DetalleVenta>>
+        GetByVentaIdAsync(int ventaId);
 }

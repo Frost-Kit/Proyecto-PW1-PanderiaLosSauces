@@ -1,31 +1,55 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace PanaderiaLosSauces.ViewModels;
 
 public class VentaViewModel
 {
     [Display(Name = "Cliente")]
-    [Required(ErrorMessage = "Seleccione un cliente.")]
     [Range(1, int.MaxValue,
-        ErrorMessage = "Seleccione un cliente válido.")]
+        ErrorMessage = "Seleccione un cliente.")]
     public int ClienteId { get; set; }
 
     [Display(Name = "Personal")]
-    [Required(ErrorMessage = "Seleccione un empleado.")]
     [Range(1, int.MaxValue,
-        ErrorMessage = "Seleccione un empleado válido.")]
+        ErrorMessage = "Seleccione un empleado.")]
     public int PersonalId { get; set; }
 
-    [Display(Name = "Estado de la venta")]
-    [Required(ErrorMessage = "Ingrese el estado.")]
-    [Range(1, 5,
-        ErrorMessage = "El estado debe estar entre 1 y 5.")]
-    public byte Estado { get; set; } = 1;
+    [MinLength(1,
+        ErrorMessage = "Agregue al menos un producto.")]
+    public List<LineaVentaViewModel> Detalles { get; set; }
+        = new() { new LineaVentaViewModel() };
 
+    [BindNever, ValidateNever]
     public IEnumerable<SelectListItem> Clientes { get; set; }
         = new List<SelectListItem>();
 
+    [BindNever, ValidateNever]
     public IEnumerable<SelectListItem> Personales { get; set; }
         = new List<SelectListItem>();
+
+    [BindNever, ValidateNever]
+    public IEnumerable<SelectListItem> Productos { get; set; }
+        = new List<SelectListItem>();
+
+    [BindNever, ValidateNever]
+    public Dictionary<int, decimal> Precios { get; set; }
+        = new();
+
+    [BindNever, ValidateNever]
+    public Dictionary<int, int> Stocks { get; set; }
+        = new();
+}
+
+public class LineaVentaViewModel
+{
+    [Range(1, int.MaxValue,
+        ErrorMessage = "Seleccione un producto.")]
+    public int ProductoId { get; set; }
+
+    [Range(1, int.MaxValue,
+        ErrorMessage = "La cantidad debe ser mayor a cero.")]
+    public int Cantidad { get; set; } = 1;
 }

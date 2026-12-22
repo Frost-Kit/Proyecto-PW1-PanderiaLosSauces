@@ -452,7 +452,7 @@ namespace PanaderiaLosSauces.Migrations
                     b.Property<int>("Cantidad")
                         .HasColumnType("integer");
 
-                    b.Property<int>("LoteProductoId")
+                    b.Property<int?>("LoteProductoId")
                         .HasColumnType("integer");
 
                     b.Property<decimal>("PrecioUnitario")
@@ -1371,9 +1371,7 @@ namespace PanaderiaLosSauces.Migrations
                 {
                     b.HasOne("PanaderiaLosSauces.Models.LoteProducto", "LoteProducto")
                         .WithMany()
-                        .HasForeignKey("LoteProductoId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("LoteProductoId");
 
                     b.HasOne("PanaderiaLosSauces.Models.Producto", "Producto")
                         .WithMany("Ventas")
