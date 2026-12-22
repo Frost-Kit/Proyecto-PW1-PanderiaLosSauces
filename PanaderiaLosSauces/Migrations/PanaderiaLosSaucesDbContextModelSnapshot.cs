@@ -676,6 +676,8 @@ namespace PanaderiaLosSauces.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("InsumoId");
+
                     b.HasIndex("LoteId")
                         .IsUnique();
 
@@ -709,6 +711,8 @@ namespace PanaderiaLosSauces.Migrations
 
                     b.HasIndex("LoteId")
                         .IsUnique();
+
+                    b.HasIndex("ProductoId");
 
                     b.ToTable("LotesProducto");
 
@@ -809,9 +813,6 @@ namespace PanaderiaLosSauces.Migrations
                         .HasPrecision(18, 2)
                         .HasColumnType("numeric(18,2)");
 
-                    b.Property<int>("StockActual")
-                        .HasColumnType("integer");
-
                     b.HasKey("Id");
 
                     b.HasIndex("CategoriaId");
@@ -826,8 +827,7 @@ namespace PanaderiaLosSauces.Migrations
                             Descripcion = "Pan crujiente tradicional",
                             Estado = (byte)1,
                             Nombre = "Pan Marraqueta",
-                            PrecioVenta = 1.00m,
-                            StockActual = 100
+                            PrecioVenta = 1.00m
                         },
                         new
                         {
@@ -836,8 +836,7 @@ namespace PanaderiaLosSauces.Migrations
                             Descripcion = "Pan saludable de harina integral",
                             Estado = (byte)1,
                             Nombre = "Pan Integral",
-                            PrecioVenta = 2.50m,
-                            StockActual = 50
+                            PrecioVenta = 2.50m
                         },
                         new
                         {
@@ -846,8 +845,7 @@ namespace PanaderiaLosSauces.Migrations
                             Descripcion = "Empanada horneada rellena de queso",
                             Estado = (byte)1,
                             Nombre = "Empanada de Queso",
-                            PrecioVenta = 5.00m,
-                            StockActual = 40
+                            PrecioVenta = 5.00m
                         });
                 });
 
@@ -1405,11 +1403,19 @@ namespace PanaderiaLosSauces.Migrations
 
             modelBuilder.Entity("PanaderiaLosSauces.Models.LoteInsumo", b =>
                 {
+                    b.HasOne("PanaderiaLosSauces.Models.Insumo", "InsumoaBse")
+                        .WithMany()
+                        .HasForeignKey("InsumoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("PanaderiaLosSauces.Models.Lote", "Lote")
                         .WithOne("LoteInsumo")
                         .HasForeignKey("PanaderiaLosSauces.Models.LoteInsumo", "LoteId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("InsumoaBse");
 
                     b.Navigation("Lote");
                 });
@@ -1422,7 +1428,15 @@ namespace PanaderiaLosSauces.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("PanaderiaLosSauces.Models.Producto", "ProductoBase")
+                        .WithMany("Lotes")
+                        .HasForeignKey("ProductoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Lote");
+
+                    b.Navigation("ProductoBase");
                 });
 
             modelBuilder.Entity("PanaderiaLosSauces.Models.Producto", b =>
@@ -1506,6 +1520,8 @@ namespace PanaderiaLosSauces.Migrations
 
             modelBuilder.Entity("PanaderiaLosSauces.Models.Producto", b =>
                 {
+                    b.Navigation("Lotes");
+
                     b.Navigation("Ventas");
                 });
 

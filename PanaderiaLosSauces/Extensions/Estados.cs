@@ -11,6 +11,7 @@ public static class Estados
 {
     public const byte Activo = 1;
     public const byte Inactivo = 2;
+    public const byte BajoStock = 3;
     public const byte Eliminado = 5;
 
     // Estados que un formulario puede asignar. El 5 (eliminado) solo se alcanza desde Eliminar.
@@ -20,6 +21,7 @@ public static class Estados
     {
         Activo => "Activo",
         Inactivo => "Inactivo",
+        BajoStock => "Bajo Stock",
         Eliminado => "Eliminado",
         _ => $"Estado {estado}"
     };
@@ -29,6 +31,7 @@ public static class Estados
     {
         Activo => "success",
         Inactivo => "neutral",
+        BajoStock => "warning",
         Eliminado => "danger",
         _ => "info"
     };
@@ -42,7 +45,7 @@ public static class EstadoOpciones
     [
         new("Activo", "1"),
         new("Inactivo", "2"),
-        new("Estado 3", "3"),
+        new("Bajo Stock", "3"),
         new("Estado 4", "4")
     ];
 }
