@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -8,6 +9,7 @@ using PanaderiaLosSauces.ViewModels;
 
 namespace PanaderiaLosSauces.Controllers;
 
+[Authorize(Roles = "Administrador, Panadero")]
 [Route("lotes")]
 public class LoteController(
     ILoteRepository loteRepository,
