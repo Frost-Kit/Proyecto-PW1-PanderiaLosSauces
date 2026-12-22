@@ -1,8 +1,10 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using System.ComponentModel.DataAnnotations;
 
 namespace PanaderiaLosSauces.ViewModels;
 
+[Authorize(Roles = "Administrador, Cajero")]
 public class DetalleVentaViewModel
 {
     [Display(Name = "Venta")]

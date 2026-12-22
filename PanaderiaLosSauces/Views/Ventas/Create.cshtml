@@ -6,123 +6,318 @@
 
 <div class="container py-4">
 
-    <div class="row justify-content-center">
+    <div class="card shadow-sm">
 
-        <div class="col-12 col-md-10 col-lg-8">
+        <div class="card-header">
 
-            <div class="card shadow-sm">
+            <h3 class="mb-0">
+                <i class="bi bi-cart-plus"></i>
+                Registrar nueva venta
+            </h3>
 
-                <div class="card-header">
+        </div>
 
-                    <h3 class="mb-1">
-                        <i class="bi bi-cart-plus"></i>
-                        Registrar nueva venta
-                    </h3>
+        <div class="card-body p-4">
 
-                    <p class="mb-0">
-                        Complete los datos de la venta.
-                    </p>
+            <form asp-action="Create"
+                  method="post"
+                  id="formVenta"
+                  data-precios="@(System.Text.Json.JsonSerializer.Serialize(Model.Precios))"
+                  data-stocks="@(System.Text.Json.JsonSerializer.Serialize(Model.Stocks))">
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3">
+                </div>
+
+                <!-- Datos generales -->
+                <div class="row g-3 mb-4">
+
+                    <div class="col-md-6">
+
+                        <label asp-for="ClienteId"
+                               class="form-label">
+                        </label>
+
+                        <select asp-for="ClienteId"
+                                asp-items="Model.Clientes"
+                                class="form-select"
+                                required>
+
+                            <option value="">
+                                Seleccione un cliente
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="ClienteId"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label asp-for="PersonalId"
+                               class="form-label">
+                        </label>
+
+                        <select asp-for="PersonalId"
+                                asp-items="Model.Personales"
+                                class="form-select"
+                                required>
+
+                            <option value="">
+                                Seleccione un empleado
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="PersonalId"
+                              class="text-danger">
+                        </span>
+
+                    </div>
 
                 </div>
 
-                <div class="card-body p-4">
+                <hr />
 
-                    <form asp-action="Create" method="post">
+                <!-- Encabezado -->
+                <div class="d-flex justify-content-between
+                    align-items-center mb-3">
 
-                        <div asp-validation-summary="ModelOnly"
-                             class="text-danger mb-3">
-                        </div>
+                    <h5>Productos de la venta</h5>
 
-                        <div class="row g-3">
+                    <button type="button"
+                            id="btnAgregar"
+                            class="btn btn-primary">
 
-                            <div class="col-12 col-md-6">
+                        <i class="bi bi-plus-circle"></i>
+                        Agregar producto
 
-                                <label asp-for="ClienteId"
-                                       class="form-label">
-                                </label>
-
-                                <select asp-for="ClienteId"
-                                        asp-items="Model.Clientes"
-                                        class="form-select">
-
-                                    <option value="">
-                                        Seleccione un cliente
-                                    </option>
-
-                                </select>
-
-                                <span asp-validation-for="ClienteId"
-                                      class="text-danger">
-                                </span>
-
-                            </div>
-
-                            <div class="col-12 col-md-6">
-
-                                <label asp-for="PersonalId"
-                                       class="form-label">
-                                </label>
-
-                                <select asp-for="PersonalId"
-                                        asp-items="Model.Personales"
-                                        class="form-select">
-
-                                    <option value="">
-                                        Seleccione un empleado
-                                    </option>
-
-                                </select>
-
-                                <span asp-validation-for="PersonalId"
-                                      class="text-danger">
-                                </span>
-
-                            </div>
-
-                            <div class="col-12 col-md-6">
-
-                                <label asp-for="Estado"
-                                       class="form-label">
-                                </label>
-
-                                <input asp-for="Estado"
-                                       type="number"
-                                       class="form-control" />
-
-                                <span asp-validation-for="Estado"
-                                      class="text-danger">
-                                </span>
-
-                            </div>
-
-                        </div>
-
-                        <hr class="my-4" />
-
-                        <div class="d-grid d-md-flex
-                            justify-content-md-between gap-2">
-
-                            <a asp-action="Index"
-                               class="btn btn-light">
-
-                                <i class="bi bi-arrow-left"></i>
-                                Volver
-
-                            </a>
-
-                            <button type="submit"
-                                    class="btn btn-success">
-
-                                <i class="bi bi-check-circle"></i>
-                                Guardar venta
-
-                            </button>
-
-                        </div>
-
-                    </form>
+                    </button>
 
                 </div>
+
+                <!-- Tabla de productos -->
+                <div class="table-responsive">
+
+                    <table class="table table-bordered
+                        align-middle">
+
+                        <thead>
+
+                            <tr>
+                                <th>Producto</th>
+                                <th>Cantidad</th>
+                                <th>Precio</th>
+                                <th>Subtotal</th>
+                                <th>Acción</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tablaDetalles">
+
+                            @for (int i = 0; i < Model.Detalles.Count; i++)
+                            {
+                                <tr class="fila-detalle">
+
+                                    <td>
+
+                                        <select asp-for="Detalles[i].ProductoId"
+                                                asp-items="Model.Productos"
+                                                class="form-select producto"
+                                                required>
+
+                                            <option value="">
+                                                Seleccione un producto
+                                            </option>
+
+                                        </select>
+
+                                        <small class="stock-disponible text-muted">
+                                        </small>
+
+                                    </td>
+
+                                    <td>
+
+                                        <input asp-for="Detalles[i].Cantidad"
+                                               type="number"
+                                               min="1"
+                                               step="1"
+                                               class="form-control cantidad"
+                                               required />
+
+                                        <small class="mensaje-stock text-danger">
+                                        </small>
+
+                                    </td>
+
+                                    <td class="precio">
+                                        Bs. 0.00
+                                    </td>
+
+                                    <td class="subtotal">
+                                        Bs. 0.00
+                                    </td>
+
+                                    <td>
+
+                                        <button type="button"
+                                                class="btn btn-danger btn-sm eliminar">
+
+                                            <i class="bi bi-trash"></i>
+
+                                        </button>
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- Total -->
+                <div class="text-end my-4">
+
+                    <h4>
+                        Total: Bs.
+                        <span id="totalVenta">0.00</span>
+                    </h4>
+
+                </div>
+
+                <hr />
+
+                <!-- Botones -->
+                <div class="d-flex justify-content-between">
+
+                    <a asp-action="Index"
+                       class="btn btn-light">
+
+                        <i class="bi bi-arrow-left"></i>
+                        Cancelar
+
+                    </a>
+
+                    <button type="submit"
+                            id="btnGuardar"
+                            class="btn btn-success">
+
+                        <i class="bi bi-check-circle"></i>
+                        Finalizar venta
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- Modal de confirmación de venta -->
+<div class="modal fade"
+     id="modalConfirmarVenta"
+     tabindex="-1"
+     aria-labelledby="tituloConfirmarVenta"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <!-- Encabezado -->
+            <div class="modal-header card-header">
+
+                <h5 class="modal-title"
+                    id="tituloConfirmarVenta">
+
+                    <i class="bi bi-check-circle"></i>
+                    Confirmar venta
+
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar">
+                </button>
+
+            </div>
+
+            <!-- Contenido -->
+            <div class="modal-body text-center p-4">
+
+                <i class="bi bi-cart-check
+                    display-4 text-primary">
+                </i>
+
+                <h5 class="mt-3">
+                    ¿Desea confirmar la venta?
+                </h5>
+
+                <p class="text-muted">
+
+                    Una vez finalizada, la venta se registrará
+                    y no podrá modificarse.
+
+                </p>
+
+                <div class="card mt-3">
+
+                    <div class="card-body">
+
+                        <div class="d-flex justify-content-between
+                            align-items-center">
+
+                            <strong>
+                                Total de la venta
+                            </strong>
+
+                            <h4 class="mb-0 text-primary">
+
+                                Bs.
+                                <span id="totalModal">0.00</span>
+
+                            </h4>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Botones -->
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal">
+
+                    <i class="bi bi-x-circle"></i>
+                    Cancelar
+
+                </button>
+
+                <button type="button"
+                        id="btnConfirmarVenta"
+                        class="btn btn-success">
+
+                    <i class="bi bi-check-circle"></i>
+                    Confirmar venta
+
+                </button>
 
             </div>
 
@@ -133,5 +328,402 @@
 </div>
 
 @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+
+        const tabla =
+            document.getElementById("tablaDetalles");
+
+        const formulario =
+            document.getElementById("formVenta");
+
+        const btnGuardar =
+            document.getElementById("btnGuardar");
+
+        const modalConfirmarVenta =
+            new bootstrap.Modal(
+                document.getElementById("modalConfirmarVenta")
+            );
+
+        const btnConfirmarVenta =
+            document.getElementById("btnConfirmarVenta");
+
+        let ventaConfirmada = false;
+
+        let enviandoVenta = false;
+
+        // Obtener precios y stock desde el formulario.
+        const precios =
+            JSON.parse(formulario.dataset.precios);
+
+        const stocks =
+            JSON.parse(formulario.dataset.stocks);
+
+        // Plantilla para agregar nuevas filas.
+        const plantilla = tabla
+            .querySelector(".fila-detalle")
+            .cloneNode(true);
+
+
+        // CALCULAR TOTAL Y VALIDAR STOCK
+
+        function calcularTotal() {
+
+            let total = 0;
+
+            let ventaValida = true;
+
+            const filas =
+                tabla.querySelectorAll(".fila-detalle");
+
+            // Almacenar la cantidad solicitada de cada producto.
+            const cantidadesPorProducto = {};
+
+            filas.forEach(fila => {
+
+                const producto =
+                    fila.querySelector(".producto");
+
+                const cantidad =
+                    fila.querySelector(".cantidad");
+
+                const unidades =
+                    Number(cantidad.value);
+
+                if (producto.value &&
+                    Number.isInteger(unidades) &&
+                    unidades > 0) {
+
+                    cantidadesPorProducto[producto.value] =
+                        (cantidadesPorProducto[producto.value] || 0)
+                        + unidades;
+
+                }
+
+            });
+
+
+            // Calcular subtotales y verificar stock.
+            filas.forEach(fila => {
+
+                const producto =
+                    fila.querySelector(".producto");
+
+                const cantidad =
+                    fila.querySelector(".cantidad");
+
+                const mensaje =
+                    fila.querySelector(".mensaje-stock");
+
+                const stockDisponible =
+                    fila.querySelector(".stock-disponible");
+
+                const idProducto = producto.value;
+
+                const precio =
+                    Number(precios[idProducto]) || 0;
+
+                const stock =
+                    Number(stocks[idProducto]) || 0;
+
+                const unidades =
+                    Number(cantidad.value) || 0;
+
+                // Limpiar los mensajes anteriores.
+                mensaje.textContent = "";
+
+                stockDisponible.textContent = "";
+
+                cantidad.classList.remove("is-invalid");
+
+                cantidad.removeAttribute("max");
+
+                let subtotal = 0;
+
+                if (!idProducto) {
+
+                    ventaValida = false;
+
+                } else {
+
+                    // Mostrar stock disponible.
+                    stockDisponible.textContent =
+                        "Stock disponible: " + stock + " unidades";
+
+                    cantidad.max = stock;
+
+                    // Validar cantidad positiva y entera.
+                    if (!Number.isInteger(unidades) ||
+                        unidades <= 0) {
+
+                        mensaje.textContent =
+                            "Ingrese una cantidad válida.";
+
+                        cantidad.classList.add("is-invalid");
+
+                        ventaValida = false;
+
+                    }
+                    // Validar que exista stock.
+                    else if (stock <= 0) {
+
+                        mensaje.textContent =
+                            "Producto sin stock.";
+
+                        cantidad.classList.add("is-invalid");
+
+                        ventaValida = false;
+
+                    }
+                    // Validar la cantidad total del producto.
+                    else if (
+                        cantidadesPorProducto[idProducto] > stock) {
+
+                        mensaje.textContent =
+                            "La cantidad total supera el stock disponible.";
+
+                        cantidad.classList.add("is-invalid");
+
+                        ventaValida = false;
+
+                    }
+
+                    if (unidades > 0) {
+
+                        subtotal = precio * unidades;
+
+                    }
+                }
+
+                // Mostrar precio.
+                fila.querySelector(".precio")
+                    .textContent =
+                    "Bs. " + precio.toFixed(2);
+
+                // Mostrar subtotal.
+                fila.querySelector(".subtotal")
+                    .textContent =
+                    "Bs. " + subtotal.toFixed(2);
+
+                total += subtotal;
+
+                // Impedir eliminar la última fila.
+                fila.querySelector(".eliminar").disabled =
+                    filas.length === 1;
+
+            });
+
+            // Mostrar el total general.
+            document.getElementById("totalVenta")
+                .textContent = total.toFixed(2);
+
+            // Bloquear el botón si no hay stock suficiente.
+            btnGuardar.disabled =
+                !ventaValida || filas.length === 0;
+        }
+
+
+        // ACTUALIZAR LOS ÍNDICES DE LOS DETALLES
+
+        function actualizarIndices() {
+
+            const filas =
+                tabla.querySelectorAll(".fila-detalle");
+
+            filas.forEach((fila, indice) => {
+
+                const producto =
+                    fila.querySelector(".producto");
+
+                const cantidad =
+                    fila.querySelector(".cantidad");
+
+                producto.name =
+                    "Detalles[" + indice + "].ProductoId";
+
+                cantidad.name =
+                    "Detalles[" + indice + "].Cantidad";
+
+                producto.id =
+                    "producto_" + indice;
+
+                cantidad.id =
+                    "cantidad_" + indice;
+
+            });
+        }
+
+
+        // AGREGAR UNA NUEVA FILA
+
+        document.getElementById("btnAgregar")
+            .addEventListener("click", function () {
+
+                const fila = plantilla.cloneNode(true);
+
+                const producto =
+                    fila.querySelector(".producto");
+
+                const cantidad =
+                    fila.querySelector(".cantidad");
+
+                producto.selectedIndex = 0;
+
+                cantidad.value = 1;
+
+                cantidad.removeAttribute("max");
+
+                cantidad.classList.remove("is-invalid");
+
+                fila.querySelector(".mensaje-stock")
+                    .textContent = "";
+
+                fila.querySelector(".stock-disponible")
+                    .textContent = "";
+
+                // Agregar fila.
+                tabla.appendChild(fila);
+
+                actualizarIndices();
+
+                calcularTotal();
+            });
+
+
+        // DETECTAR CAMBIOS DE PRODUCTO
+
+        tabla.addEventListener("change", function () {
+
+            calcularTotal();
+
+        });
+
+
+        // DETECTAR CAMBIOS DE CANTIDAD
+
+        tabla.addEventListener("input", function (e) {
+
+            if (e.target.classList.contains("cantidad")) {
+
+                calcularTotal();
+
+            }
+        });
+
+
+        // ELIMINAR UNA FILA
+
+        tabla.addEventListener("click", function (e) {
+
+            const boton =
+                e.target.closest(".eliminar");
+
+            if (!boton) {
+                return;
+            }
+
+            const filas =
+                tabla.querySelectorAll(".fila-detalle");
+
+            if (filas.length > 1) {
+
+                boton.closest(".fila-detalle").remove();
+
+                actualizarIndices();
+
+                calcularTotal();
+
+            }
+        });
+
+        // MOSTRAR EL MODAL DE CONFIRMACIÓN
+
+        formulario.addEventListener("submit", function (e) {
+
+            // Impedir envíos duplicados.
+            if (enviandoVenta) {
+
+                e.preventDefault();
+
+                return;
+            }
+
+            actualizarIndices();
+
+            calcularTotal();
+
+            // Verificar que la venta sea válida.
+            if (btnGuardar.disabled) {
+
+                e.preventDefault();
+
+                ventaConfirmada = false;
+
+                return;
+            }
+
+            // Si todavía no se confirmó la venta.
+            if (!ventaConfirmada) {
+
+                e.preventDefault();
+
+                // Mostrar el total en el modal.
+                document.getElementById("totalModal")
+                    .textContent =
+                    document.getElementById("totalVenta")
+                        .textContent;
+
+                // Abrir el modal.
+                modalConfirmarVenta.show();
+
+                return;
+            }
+
+            // Permitir el registro de la venta.
+            enviandoVenta = true;
+
+            btnGuardar.disabled = true;
+
+            btnConfirmarVenta.disabled = true;
+
+            modalConfirmarVenta.hide();
+
+        });
+
+
+        // CONFIRMAR LA VENTA DESDE EL MODAL
+
+        btnConfirmarVenta.addEventListener("click", function () {
+
+            if (enviandoVenta) {
+                return;
+            }
+
+            // Verificar nuevamente los datos del formulario.
+            calcularTotal();
+
+            if (btnGuardar.disabled ||
+                !formulario.reportValidity()) {
+
+                modalConfirmarVenta.hide();
+
+                return;
+            }
+
+            // Indicar que el usuario confirmó.
+            ventaConfirmada = true;
+
+            // Enviar el formulario con sus validaciones.
+            formulario.requestSubmit();
+
+        });
+
+        // INICIALIZAR EL FORMULARIO
+
+        actualizarIndices();
+
+        calcularTotal();
+
+    </script>
+
 }

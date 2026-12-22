@@ -13,7 +13,7 @@ namespace PanaderiaLosSauces.Models
 
         public int ProductoId { get; set; }
 
-        public int LoteProductoId { get; set; }
+        public int? LoteProductoId { get; set; }
 
         [Range(1, int.MaxValue)]
         public int Cantidad { get; set; }
@@ -31,7 +31,7 @@ namespace PanaderiaLosSauces.Models
 
         public virtual Producto Producto { get; set; } = null!;
 
-        public virtual LoteProducto LoteProducto { get; set; } = null!;
+        public virtual LoteProducto? LoteProducto { get; set; }
 
         // Método para calcular el subtotal
         public decimal CalcularSubtotal()

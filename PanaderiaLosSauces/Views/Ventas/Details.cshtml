@@ -6,52 +6,30 @@
 
 <div class="container py-4">
 
-    <div class="d-flex flex-column flex-md-row
-        justify-content-between align-items-md-center
-        gap-3 mb-4">
+    <div class="d-flex justify-content-between
+        align-items-center mb-4">
 
         <div>
+
             <h2>
                 <i class="bi bi-receipt"></i>
                 Venta N° @Model.Id
             </h2>
 
             <p class="text-muted mb-0">
-                Información y productos de la venta.
+                Información de la venta registrada.
             </p>
+
         </div>
 
-        <a asp-controller="DetalleVenta"
-           asp-action="Create"
-           asp-route-ventaId="@Model.Id"
-           class="btn btn-success">
-
-            <i class="bi bi-plus-circle"></i>
-            Agregar producto
-
-        </a>
+        <span class="badge bg-success">
+            <i class="bi bi-check-circle"></i>
+            Finalizada
+        </span>
 
     </div>
 
-    @if (TempData["Mensaje"] != null)
-    {
-        <div class="alert alert-success
-            alert-dismissible fade show"
-             role="alert">
-
-            <i class="bi bi-check-circle-fill"></i>
-
-            @TempData["Mensaje"]
-
-            <button type="button"
-                    class="btn-close"
-                    data-bs-dismiss="alert"
-                    aria-label="Cerrar">
-            </button>
-
-        </div>
-    }
-
+    <!-- Información general -->
     <div class="card shadow-sm mb-4">
 
         <div class="card-header">
@@ -62,40 +40,34 @@
 
             <div class="row g-3">
 
-                <div class="col-12 col-md-4">
+                <div class="col-md-4">
 
-                    <strong class="text-primary">
-                        Cliente
-                    </strong>
+                    <strong>Cliente</strong>
 
-                    <p class="mb-0">
+                    <p>
                         @Model.Cliente?.Nombre
                         @Model.Cliente?.ApellidoPat
                     </p>
 
                 </div>
 
-                <div class="col-12 col-md-4">
+                <div class="col-md-4">
 
-                    <strong class="text-primary">
-                        Personal
-                    </strong>
+                    <strong>Personal</strong>
 
-                    <p class="mb-0">
+                    <p>
                         @Model.Personal?.Nombre
                         @Model.Personal?.ApellidoPat
                     </p>
 
                 </div>
 
-                <div class="col-12 col-md-4">
+                <div class="col-md-4">
 
-                    <strong class="text-primary">
-                        Fecha
-                    </strong>
+                    <strong>Fecha y hora</strong>
 
-                    <p class="mb-0">
-                        @Model.FechaVenta.AddHours(-4).ToString("dd/MM/yyyy HH:mm")
+                    <p>
+                        @(Model.FechaVenta.AddHours(-4).ToString("dd/MM/yyyy HH:mm"))
                     </p>
 
                 </div>
@@ -106,6 +78,7 @@
 
     </div>
 
+    <!-- Productos de la venta -->
     <div class="card shadow-sm">
 
         <div class="card-header">
@@ -117,21 +90,23 @@
             <div class="table-responsive">
 
                 <table class="table table-bordered
-                    table-striped table-hover">
+                    table-striped align-middle">
 
                     <thead>
+
                         <tr>
                             <th>Producto</th>
-                            <th>Lote</th>
                             <th>Cantidad</th>
                             <th>Precio unitario</th>
                             <th>Subtotal</th>
                         </tr>
+
                     </thead>
 
                     <tbody>
 
-                        @foreach (var detalle in Model.DetallesVenta)
+                        @foreach (var detalle
+                            in Model.DetallesVenta)
                         {
                             <tr>
 
@@ -140,19 +115,15 @@
                                 </td>
 
                                 <td>
-                                    @detalle.LoteProductoId
-                                </td>
-
-                                <td>
                                     @detalle.Cantidad
                                 </td>
 
                                 <td>
-                                    Bs. @detalle.PrecioUnitario.ToString("F2")
+                                    Bs. @(detalle.PrecioUnitario.ToString("F2"))
                                 </td>
 
                                 <td>
-                                    Bs. @detalle.Subtotal.ToString("F2")
+                                    Bs. @(detalle.Subtotal.ToString("F2"))
                                 </td>
 
                             </tr>
@@ -161,15 +132,12 @@
                         @if (!Model.DetallesVenta.Any())
                         {
                             <tr>
+                                <td colspan="4"
+                                    class="text-center text-muted">
 
-                                <td colspan="5"
-                                    class="text-center text-muted py-4">
-
-                                    Todavía no existen productos
-                                    registrados en esta venta.
+                                    No existen detalles registrados.
 
                                 </td>
-
                             </tr>
                         }
 
@@ -183,7 +151,7 @@
 
         <div class="card-footer text-end">
 
-            <h4 class="mb-0">
+            <h4>
                 Total: Bs. @Model.Total.ToString("F2")
             </h4>
 

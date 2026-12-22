@@ -67,7 +67,6 @@
                             <th>Cliente</th>
                             <th>Personal</th>
                             <th>Total</th>
-                            <th>Estado</th>
                             <th>Acciones</th>
                         </tr>
                     </thead>
@@ -99,12 +98,6 @@
                                 </td>
 
                                 <td>
-                                    <span class="badge bg-secondary">
-                                        @venta.Estado
-                                    </span>
-                                </td>
-
-                                <td>
                                     <a asp-action="Details"
                                        asp-route-id="@venta.Id"
                                        class="btn btn-info btn-sm">
@@ -121,7 +114,7 @@
                         @if (!Model.Any())
                         {
                             <tr>
-                                <td colspan="7"
+                                <td colspan="6"
                                     class="text-center text-muted py-4">
 
                                     No existen ventas registradas.
