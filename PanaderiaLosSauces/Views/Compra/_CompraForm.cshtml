@@ -1,0 +1,138 @@
+@using System.Globalization
+@model CompraViewModel
+
+@{
+    var esEdicion = Model.Id != 0;
+    var totalInicial = Model.Detalles.Sum(d => d.Cantidad * d.CostoUnitario);
+}
+
+<form id="formCompra" asp-controller="Compra" asp-action="@(esEdicion ? "Actualizar" : "Crear")" method="post">
+    @if (esEdicion)
+    {
+        <input type="hidden" asp-for="Id" />
+    }
+
+    <div class="modal-header">
+        <h1 class="modal-title fs-5" id="tituloFormulario">
+            <i class="bi @(esEdicion ? "bi-pencil-square" : "bi-bag-plus") me-2" aria-hidden="true"></i>@(esEdicion ? $"Editar compra #{Model.Id}" : "Nueva compra")
+        </h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+    </div>
+
+    <div class="modal-body">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-12 col-md-4">
+                <label asp-for="ProveedorId" class="form-label"></label>
+                <select asp-for="ProveedorId" asp-items="Model.Proveedores" class="form-select" autofocus>
+                    <option value="">Selecciona un proveedor</option>
+                </select>
+                <span asp-validation-for="ProveedorId"></span>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <label asp-for="PersonalId" class="form-label"></label>
+                <select asp-for="PersonalId" asp-items="Model.PersonalLista" class="form-select">
+                    <option value="">Selecciona personal responsable</option>
+                </select>
+                <span asp-validation-for="PersonalId"></span>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-2">
+                <label asp-for="FechaCompra" class="form-label"></label>
+                <input asp-for="FechaCompra" type="date" class="form-control" />
+                <span asp-validation-for="FechaCompra"></span>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-2">
+                <label asp-for="Estado" class="form-label"></label>
+                <select asp-for="Estado" asp-items="EstadoOpciones.Items" class="form-select"></select>
+                <span asp-validation-for="Estado"></span>
+            </div>
+        </div>
+
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-2">
+            <h2 class="h6 mb-0">
+                <i class="bi bi-list-ul me-1" aria-hidden="true"></i>Detalle de insumos
+            </h2>
+            <button type="button" class="btn btn-sm btn-soft-primary" data-compra-agregar>
+                <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Agregar insumo
+            </button>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle mb-0" id="tablaDetalles" style="min-width: 640px;">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 38%;">Insumo</th>
+                        <th style="width: 18%;">Cantidad</th>
+                        <th style="width: 20%;">Costo unitario (Bs.)</th>
+                        <th style="width: 16%;" class="text-end">Subtotal</th>
+                        <th style="width: 8%;" class="text-center">Quitar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < Model.Detalles.Count; i++)
+                    {
+                        var detalle = Model.Detalles[i];
+                        var cantidadTexto = detalle.Cantidad.ToString("0.##", CultureInfo.InvariantCulture);
+                        var costoTexto = detalle.CostoUnitario > 0
+                            ? detalle.CostoUnitario.ToString("0.##", CultureInfo.InvariantCulture)
+                            : string.Empty;
+                        var subtotal = detalle.Cantidad * detalle.CostoUnitario;
+
+                        <tr class="fila-detalle">
+                            <td>
+                                <input type="hidden" asp-for="Detalles[i].Id" class="detalle-id-input" />
+                                <select asp-for="Detalles[i].InsumoId" asp-items="Model.Insumos" class="form-select insumo-select">
+                                    <option value="">Selecciona un insumo</option>
+                                </select>
+                                <span asp-validation-for="Detalles[i].InsumoId" class="d-block"></span>
+                            </td>
+                            <td>
+                                <input asp-for="Detalles[i].Cantidad" value="@cantidadTexto" type="number" step="0.01" min="0.01"
+                                       inputmode="decimal" class="form-control cantidad-input" />
+                                <span asp-validation-for="Detalles[i].Cantidad" class="d-block"></span>
+                            </td>
+                            <td>
+                                <input asp-for="Detalles[i].CostoUnitario" value="@costoTexto" type="number" step="0.01" min="0.01"
+                                       inputmode="decimal" class="form-control costo-input" placeholder="0.00" />
+                                <span asp-validation-for="Detalles[i].CostoUnitario" class="d-block"></span>
+                            </td>
+                            <td class="text-end fw-semibold subtotal-celda">@subtotal.ToString("N2")</td>
+                            <td class="text-center">
+                                <button type="button" class="btn btn-sm btn-soft-danger btn-icon" data-compra-eliminar
+                                        aria-label="Eliminar fila" title="Eliminar fila">
+                                    <i class="bi bi-trash3" aria-hidden="true"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3" class="text-end fw-bold">Total (Bs.):</td>
+                        <td class="text-end fw-bold fs-6" id="totalGeneral">@totalInicial.ToString("N2")</td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <template id="plantillaOpcionesInsumos">
+            <option value="">Selecciona un insumo</option>
+            @foreach (var insumo in Model.Insumos)
+            {
+                <option value="@insumo.Value">@insumo.Text</option>
+            }
+        </template>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-check-lg me-1" aria-hidden="true"></i>@(esEdicion ? "Guardar cambios" : "Guardar compra")
+        </button>
+    </div>
+</form>

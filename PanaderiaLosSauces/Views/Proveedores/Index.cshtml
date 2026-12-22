@@ -1,59 +1,172 @@
-@model IEnumerable<PanaderiaLosSauces.Models.Proveedor>
+@model IEnumerable<ProveedorViewModel>
 
 @{
     ViewData["Title"] = "Proveedores";
+    var esAdmin = User.IsInRole("Administrador");
+    var proveedores = Model?.ToList() ?? [];
+    var sinDatos = proveedores.Count == 0;
+    var hayError = !string.IsNullOrWhiteSpace(TempData.Peek("MensajeError") as string);
+    var filtroActual = ViewData["CurrentFilter"] as string;
+
+    static string Buscar(ProveedorViewModel p) =>
+        $"{p.Id} {p.Nombre} {p.Direccion} {p.NombreContacto} {p.TelefonoContacto} {Estados.Texto(p.Estado)}".ToLowerInvariant();
 }
 
-<div class="container mt-4">
-    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
-        <h2 class="mb-0">Lista de Proveedores</h2>
-        <a asp-action="Create" class="btn btn-primary">+ Nuevo Proveedor</a>
+<div class="page-header">
+    <div>
+        <h1><i class="bi bi-truck me-2" aria-hidden="true"></i>Proveedores</h1>
+        <p>Empresas y contactos encargados de abastecer los insumos.</p>
     </div>
 
-    @if (TempData["Success"] is string mensaje)
+    @if (esAdmin)
     {
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            @mensaje
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
-        </div>
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalFormulario">
+            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Nuevo proveedor
+        </button>
     }
+</div>
 
-    <div class="card shadow-sm overflow-hidden">
-        <div class="card-body p-0">
+<partial name="Partials/_Mensajes" />
+
+@if (!sinDatos)
+{
+    <partial name="Partials/_Buscador" model='"Nombre, dirección, contacto o teléfono"' />
+
+    <div data-listado>
+        @* Tarjetas en celular (< md) *@
+        <section class="d-md-none" aria-label="Lista de proveedores">
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+                @foreach (var item in proveedores)
+                {
+                    <div class="col" data-buscar="@Buscar(item)">
+                        <article class="card card-item h-100">
+                            <div class="card-body d-flex flex-column">
+                                <div class="card-item__header">
+                                    <h2 class="h5 card-title card-item__titulo">@item.Nombre</h2>
+                                    <partial name="Partials/_EstadoBadge" model="item.Estado" />
+                                </div>
+                                <p class="card-item__desc" title="@item.Direccion">@item.Direccion</p>
+
+                                <dl class="card-item__datos">
+                                    <div class="card-item__dato">
+                                        <dt>Contacto</dt>
+                                        <dd>@item.NombreContacto</dd>
+                                    </div>
+                                    <div class="card-item__dato">
+                                        <dt>Teléfono</dt>
+                                        <dd>@item.TelefonoContacto</dd>
+                                    </div>
+                                </dl>
+                            </div>
+                            @if (esAdmin)
+                            {
+                                <div class="card-footer">
+                                    <button type="button" class="btn btn-sm btn-soft-primary"
+                                            data-bs-toggle="modal" data-bs-target="#modalFormulario" data-id="@item.Id">
+                                        <i class="bi bi-pencil-square" aria-hidden="true"></i> Editar
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-soft-danger btn-icon" aria-label="Eliminar @item.Nombre"
+                                            disabled="@(item.Estado == Estados.Eliminado)"
+                                            data-bs-toggle="modal" data-bs-target="#modalEliminar" data-id="@item.Id" data-nombre="@item.Nombre">
+                                        <i class="bi bi-trash3" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            }
+                        </article>
+                    </div>
+                }
+            </div>
+        </section>
+
+        @* Tabla desde md (tablets, laptops y monitores) *@
+        <section class="d-none d-md-block" aria-label="Tabla de proveedores">
             <div class="table-responsive">
-                <table class="table table-striped table-hover mb-0 align-middle">
-                    <thead>
+                <table class="table table-hover table-striped table-bordered align-middle mb-0">
+                    <thead class="table-light">
                         <tr>
-                            <th>Nombre</th>
-                            <th>Dirección</th>
-                            <th>Contacto</th>
-                            <th>Teléfono</th>
+                            <th scope="col">ID</th>
+                            <th scope="col">Nombre</th>
+                            <th scope="col">Dirección</th>
+                            <th scope="col">Contacto</th>
+                            <th scope="col">Teléfono</th>
+                            <th scope="col">Estado</th>
+                            @if (esAdmin)
+                            {
+                                <th scope="col" class="text-center">Acciones</th>
+                            }
                         </tr>
                     </thead>
                     <tbody>
-                        @if (!Model.Any())
+                        @foreach (var item in proveedores)
                         {
-                            <tr>
-                                <td colspan="4" class="text-center text-muted py-4">
-                                    No hay proveedores registrados.
-                                </td>
+                            <tr data-buscar="@Buscar(item)">
+                                <td class="text-body-secondary">@item.Id</td>
+                                <td class="fw-semibold">@item.Nombre</td>
+                                <td class="text-truncate" style="max-width: 16rem" title="@item.Direccion">@item.Direccion</td>
+                                <td>@item.NombreContacto</td>
+                                <td>@item.TelefonoContacto</td>
+                                <td><partial name="Partials/_EstadoBadge" model="item.Estado" /></td>
+                                @if (esAdmin)
+                                {
+                                    <td>
+                                        <div class="table-actions">
+                                            <button type="button" class="btn btn-sm btn-soft-primary"
+                                                    data-bs-toggle="modal" data-bs-target="#modalFormulario" data-id="@item.Id">
+                                                <i class="bi bi-pencil-square" aria-hidden="true"></i> Editar
+                                            </button>
+                                            <button type="button" class="btn btn-sm btn-soft-danger btn-icon" aria-label="Eliminar @item.Nombre"
+                                                    disabled="@(item.Estado == Estados.Eliminado)"
+                                                    data-bs-toggle="modal" data-bs-target="#modalEliminar" data-id="@item.Id" data-nombre="@item.Nombre">
+                                                <i class="bi bi-trash3" aria-hidden="true"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                }
                             </tr>
-                        }
-                        else
-                        {
-                            @foreach (var item in Model)
-                            {
-                                <tr>
-                                    <td class="fw-semibold">@item.Nombre</td>
-                                    <td>@item.Direccion</td>
-                                    <td>@item.NombreContacto</td>
-                                    <td>@item.TelefonoContacto</td>
-                                </tr>
-                            }
                         }
                     </tbody>
                 </table>
             </div>
-        </div>
+        </section>
     </div>
-</div>
+
+    <div class="empty-state" data-sin-resultados hidden>
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <p class="empty-state__title">No hay proveedores con esa búsqueda</p>
+        <p class="mb-0">Prueba con otra palabra o pulsa «Limpiar» para ver todos.</p>
+    </div>
+}
+else if (!hayError)
+{
+    <div class="empty-state">
+        <i class="bi @(string.IsNullOrWhiteSpace(filtroActual) ? "bi-truck" : "bi-search")" aria-hidden="true"></i>
+        @if (!string.IsNullOrWhiteSpace(filtroActual))
+        {
+            <p class="empty-state__title">No hay proveedores con esa búsqueda</p>
+            <p class="mb-3">No se encontraron resultados para «@filtroActual».</p>
+            <a asp-action="Index" class="btn btn-outline-secondary">Ver todos los proveedores</a>
+        }
+        else
+        {
+            <p class="empty-state__title">Aún no hay proveedores registrados</p>
+            <p class="mb-3">Registra el primero para poder asociarlo a las compras de insumos.</p>
+            @if (esAdmin)
+            {
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalFormulario">
+                    <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Nuevo proveedor
+                </button>
+            }
+        }
+    </div>
+}
+
+@if (esAdmin)
+{
+    <partial name="Partials/_ModalFormulario" />
+    <partial name="Partials/_ModalEliminar" model='"proveedor"' />
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/crud.js" asp-append-version="true"></script>
+}

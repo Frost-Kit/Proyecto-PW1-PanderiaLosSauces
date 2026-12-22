@@ -1,6 +1,7 @@
-﻿@{
+@{
     ViewData["Title"] = "Inicio";
     var autenticado = User.Identity?.IsAuthenticated == true;
+    var esAdmin = User.IsInRole("Administrador");
 }
 
 <div class="container-fluid px-0">
@@ -47,23 +48,26 @@
             </div>
 
             <div class="d-flex flex-wrap gap-2">
-                <div class="btn-group" role="group" aria-label="Reportes de Ventas">
-                    <a href="/api/reportes/ventas/pdf" class="btn btn-primary btn-sm">
-                        <i class="bi bi-file-earmark-pdf me-1"></i> Ventas PDF
-                    </a>
-                    <a href="/api/reportes/ventas/excel" class="btn btn-success btn-sm">
-                        <i class="bi bi-file-earmark-excel me-1"></i> Ventas Excel
-                    </a>
-                </div>
+                @if (esAdmin)
+                {
+                    <div class="btn-group" role="group" aria-label="Reportes de Ventas">
+                        <a href="/api/reportes/ventas/pdf" class="btn btn-primary btn-sm">
+                            <i class="bi bi-file-earmark-pdf me-1"></i> Ventas PDF
+                        </a>
+                        <a href="/api/reportes/ventas/excel" class="btn btn-success btn-sm">
+                            <i class="bi bi-file-earmark-excel me-1"></i> Ventas Excel
+                        </a>
+                    </div>
 
-                <div class="btn-group" role="group" aria-label="Reportes de Compras de Insumos">
-                    <a href="/api/reportes/compras/pdf" class="btn btn-secondary btn-sm">
-                        <i class="bi bi-file-earmark-pdf me-1"></i> Compras PDF
-                    </a>
-                    <a href="/api/reportes/compras/excel" class="btn btn-info btn-sm">
-                        <i class="bi bi-file-earmark-excel me-1"></i> Compras Excel
-                    </a>
-                </div>
+                    <div class="btn-group" role="group" aria-label="Reportes de Compras de Insumos">
+                        <a href="/api/reportes/compras/pdf" class="btn btn-secondary btn-sm">
+                            <i class="bi bi-file-earmark-pdf me-1"></i> Compras PDF
+                        </a>
+                        <a href="/api/reportes/compras/excel" class="btn btn-info btn-sm">
+                            <i class="bi bi-file-earmark-excel me-1"></i> Compras Excel
+                        </a>
+                    </div>
+                }
 
                 <button type="button" id="btnRefrescarDashboard" class="btn btn-outline-secondary btn-sm" title="Actualizar datos">
                     <i class="bi bi-arrow-clockwise me-1"></i> Actualizar
