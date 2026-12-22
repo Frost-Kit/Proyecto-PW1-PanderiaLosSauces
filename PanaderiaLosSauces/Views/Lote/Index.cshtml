@@ -4,6 +4,9 @@
     ViewData["Title"] = "Lotes";
     var lotes = Model.ToList();
     var hayError = !string.IsNullOrWhiteSpace(TempData.Peek("MensajeError") as string);
+    var tieneLotes = (bool?)ViewData["TieneLotes"] ?? lotes.Count > 0;
+    var filtroTipoLote = ViewData["FiltroTipoLote"] as string ?? string.Empty;
+    var busquedaLote = ViewData["BusquedaLote"] as string ?? string.Empty;
 }
 
 <div class="page-header">
@@ -19,7 +22,7 @@
 
 <partial name="Partials/_Mensajes" />
 
-@if (lotes.Count == 0 && !hayError)
+@if (!tieneLotes && !hayError)
 {
     <div class="empty-state">
         <i class="bi bi-boxes" aria-hidden="true"></i>
@@ -30,89 +33,134 @@
         </button>
     </div>
 }
-else if (lotes.Count > 0)
+else if (tieneLotes)
 {
-    <section class="d-xl-none" aria-label="Lista de lotes">
-        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
-            @foreach (var lote in lotes)
-            {
-                <div class="col">
-                    <article class="card card-item h-100">
-                        <div class="card-body d-flex flex-column">
-                            <div class="card-item__header">
-                                <h2 class="h5 card-title card-item__titulo">@lote.CodigoLote</h2>
-                                <partial name="Partials/_EstadoBadge" model="lote.Estado" />
-                            </div>
-                            <dl class="card-item__datos">
-                                <div class="card-item__dato"><dt>@lote.TipoLote</dt><dd>@lote.NombreRelacionado</dd></div>
-                                <div class="card-item__dato"><dt>Producción</dt><dd>@lote.FechaProduccion?.ToString("d")</dd></div>
-                                <div class="card-item__dato"><dt>Vencimiento</dt><dd>@lote.FechaVencimiento?.ToString("d")</dd></div>
-                                <div class="card-item__dato"><dt>Cantidad</dt><dd>@lote.CantidadActual?.ToString("N2") / @lote.CantidadInicial?.ToString("N2")</dd></div>
-                                <div class="card-item__dato"><dt>Costo unitario</dt><dd>@lote.CostoUnitario?.ToString("N2")</dd></div>
-                            </dl>
-                        </div>
-                        <div class="card-footer d-flex justify-content-end gap-2 flex-wrap">
-                            <button type="button" class="btn btn-sm btn-soft-primary"
-                                    data-bs-toggle="modal" data-bs-target="#modalFormulario" data-id="@lote.Id">
-                                <i class="bi bi-pencil-square" aria-hidden="true"></i> Editar
-                            </button>
-                            <form asp-action="Delete" asp-route-id="@lote.Id" method="post" class="d-inline" onsubmit="return confirm('¿Eliminar este lote?');">
-                                <button type="submit" class="btn btn-sm btn-soft-danger">
-                                    <i class="bi bi-trash3" aria-hidden="true"></i> Eliminar
-                                </button>
-                            </form>
-                        </div>
-                    </article>
-                </div>
-            }
+    <div class="mb-3">
+        <div class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Filtrar lotes por tipo">
+            <a asp-action="Index" asp-route-buscar="@busquedaLote"
+               class="btn @(string.IsNullOrEmpty(filtroTipoLote) ? "btn-primary" : "btn-outline-primary")"
+               aria-current="@(string.IsNullOrEmpty(filtroTipoLote) ? "page" : null)">Mixto</a>
+            <a asp-action="Index" asp-route-tipo="Producto" asp-route-buscar="@busquedaLote"
+               class="btn @(filtroTipoLote == "Producto" ? "btn-primary" : "btn-outline-primary")"
+               aria-current="@(filtroTipoLote == "Producto" ? "page" : null)">Lotes producto</a>
+            <a asp-action="Index" asp-route-tipo="Insumo" asp-route-buscar="@busquedaLote"
+               class="btn @(filtroTipoLote == "Insumo" ? "btn-primary" : "btn-outline-primary")"
+               aria-current="@(filtroTipoLote == "Insumo" ? "page" : null)">Lotes insumo</a>
         </div>
-    </section>
+        <form asp-action="Index" method="get" role="search" class="col-md-8 col-lg-6 col-xl-5">
+            <label for="buscarLoteRelacionado" class="visually-hidden">Buscar por código, producto o insumo</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+                <input id="buscarLoteRelacionado" type="search" class="form-control"
+                       name="buscar" value="@busquedaLote" placeholder="Buscar por código, producto o insumo" autocomplete="off" />
+                @if (!string.IsNullOrEmpty(filtroTipoLote))
+                {
+                    <input type="hidden" name="tipo" value="@filtroTipoLote" />
+                }
+                <button type="submit" class="btn btn-primary">Buscar</button>
+                @if (!string.IsNullOrEmpty(busquedaLote))
+                {
+                    <a asp-action="Index" asp-route-tipo="@filtroTipoLote" class="btn btn-outline-secondary">Limpiar</a>
+                }
+            </div>
+        </form>
+    </div>
 
-    <section class="d-none d-xl-block" aria-label="Tabla de lotes">
-        <div class="table-responsive">
-            <table class="table table-hover table-striped align-middle mb-0">
-                <thead>
-                    <tr>
-                        <th scope="col">Código</th>
-                        <th scope="col">Producto / insumo</th>
-                        <th scope="col">Producción</th>
-                        <th scope="col">Vencimiento</th>
-                        <th scope="col" class="text-end">Disponible / inicial</th>
-                        <th scope="col" class="text-end">Costo unitario</th>
-                        <th scope="col">Estado</th>
-                        <th scope="col" class="text-center">Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var lote in lotes)
-                    {
-                        <tr>
-                            <td class="fw-semibold">@lote.CodigoLote</td>
-                            <td>@lote.NombreRelacionado <span class="text-body-secondary">(@lote.TipoLote)</span></td>
-                            <td>@lote.FechaProduccion?.ToString("d")</td>
-                            <td>@lote.FechaVencimiento?.ToString("d")</td>
-                            <td class="text-end">@lote.CantidadActual?.ToString("N2") / @lote.CantidadInicial?.ToString("N2")</td>
-                            <td class="text-end">@lote.CostoUnitario?.ToString("N2")</td>
-                            <td><partial name="Partials/_EstadoBadge" model="lote.Estado" /></td>
-                            <td>
-                                <div class="table-actions">
-                                    <button type="button" class="btn btn-sm btn-soft-primary"
-                                            data-bs-toggle="modal" data-bs-target="#modalFormulario" data-id="@lote.Id">
-                                        <i class="bi bi-pencil-square" aria-hidden="true"></i> Editar
-                                    </button>
-                                    <form asp-action="Delete" asp-route-id="@lote.Id" method="post" class="d-inline" onsubmit="return confirm('¿Eliminar este lote?');">
-                                        <button type="submit" class="btn btn-sm btn-soft-danger">
-                                            <i class="bi bi-trash3" aria-hidden="true"></i> Eliminar
-                                        </button>
-                                    </form>
+    @if (lotes.Count > 0)
+    {
+        <section class="d-xl-none" aria-label="Lista de lotes">
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+                @foreach (var lote in lotes)
+                {
+                    <div class="col">
+                        <article class="card card-item h-100">
+                            <div class="card-body d-flex flex-column">
+                                <div class="card-item__header">
+                                    <h2 class="h5 card-title card-item__titulo">@lote.CodigoLote</h2>
+                                    <partial name="Partials/_EstadoBadge" model="lote.Estado" />
                                 </div>
-                            </td>
+                                <dl class="card-item__datos">
+                                    <div class="card-item__dato"><dt>@lote.TipoLote</dt><dd>@lote.NombreRelacionado</dd></div>
+                                    <div class="card-item__dato"><dt>Producción</dt><dd>@lote.FechaProduccion?.ToString("d")</dd></div>
+                                    <div class="card-item__dato"><dt>Vencimiento</dt><dd>@lote.FechaVencimiento?.ToString("d")</dd></div>
+                                    <div class="card-item__dato"><dt>Stock Disponible</dt><dd>@lote.CantidadActual?.ToString("N2")</dd></div>
+                                    <div class="card-item__dato"><dt>Stock Inicial</dt><dd>@lote.CantidadInicial?.ToString("N2")</dd></div>
+                                    <div class="card-item__dato"><dt>Costo unitario</dt><dd>@lote.CostoUnitario?.ToString("N2")</dd></div>
+                                </dl>
+                            </div>
+                            <div class="card-footer d-flex justify-content-end gap-2 flex-wrap">
+                                <button type="button" class="btn btn-sm btn-soft-primary"
+                                        data-bs-toggle="modal" data-bs-target="#modalFormulario" data-id="@lote.Id">
+                                    <i class="bi bi-pencil-square" aria-hidden="true"></i> Editar
+                                </button>
+                                <form asp-action="Delete" asp-route-id="@lote.Id" method="post" class="d-inline" onsubmit="return confirm('¿Eliminar este lote?');">
+                                    <button type="submit" class="btn btn-sm btn-soft-danger">
+                                        <i class="bi bi-trash3" aria-hidden="true"></i> Eliminar
+                                    </button>
+                                </form>
+                            </div>
+                        </article>
+                    </div>
+                }
+            </div>
+        </section>
+
+        <section class="d-none d-xl-block" aria-label="Tabla de lotes">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col">Código</th>
+                            <th scope="col">@(filtroTipoLote == "Producto" ? "Producto" : filtroTipoLote == "Insumo" ? "Insumo" : "Producto / insumo")</th>
+                            <th scope="col">Producción</th>
+                            <th scope="col">Vencimiento</th>
+                            <th scope="col" class="text-end">Stock Disponible</th>
+                            <th scope="col" class="text-end">Stock Inicial</th>
+                            <th scope="col" class="text-end">Costo unitario</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col" class="text-center">Acciones</th>
                         </tr>
-                    }
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        @foreach (var lote in lotes)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@lote.CodigoLote</td>
+                                <td>@lote.NombreRelacionado <span class="text-body-secondary">(@lote.TipoLote)</span></td>
+                                <td>@lote.FechaProduccion?.ToString("d")</td>
+                                <td>@lote.FechaVencimiento?.ToString("d")</td>
+                                <td class="text-end">@lote.CantidadActual?.ToString("N2")</td>
+                                <td class="text-end">@lote.CantidadInicial?.ToString("N2")</td>
+                                <td class="text-end">@lote.CostoUnitario?.ToString("N2")</td>
+                                <td><partial name="Partials/_EstadoBadge" model="lote.Estado" /></td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button type="button" class="btn btn-sm btn-soft-primary"
+                                                data-bs-toggle="modal" data-bs-target="#modalFormulario" data-id="@lote.Id">
+                                            <i class="bi bi-pencil-square" aria-hidden="true"></i> Editar
+                                        </button>
+                                        <form asp-action="Delete" asp-route-id="@lote.Id" method="post" class="d-inline" onsubmit="return confirm('¿Eliminar este lote?');">
+                                            <button type="submit" class="btn btn-sm btn-soft-danger">
+                                                <i class="bi bi-trash3" aria-hidden="true"></i> Eliminar
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    }
+    else
+    {
+        <div class="empty-state">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <p class="empty-state__title">No hay lotes que coincidan</p>
+            <p class="mb-0">Prueba con otro producto o insumo, o cambia el filtro de tipo.</p>
         </div>
-    </section>
+    }
 }
 
 <partial name="_ModalFormulario" />
