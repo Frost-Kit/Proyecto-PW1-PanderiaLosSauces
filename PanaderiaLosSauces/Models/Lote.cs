@@ -12,7 +12,7 @@ public class Lote
     // Para Revisar este
     [Required, StringLength(20)]
     public string TipoLote { get; set; } = string.Empty;
-    
+
     public DateTime FechaProduccion { get; set; }
     public DateTime FechaVencimiento { get; set; }
     
@@ -25,11 +25,9 @@ public class Lote
     [Range(0, (double)decimal.MaxValue)]
     public decimal CostoUnitario { get; set; }
     
-    /* Para Revisar estos dos, no son rendundantes?
-    public int InsumoId { get; set; }
-    public int ProductoId { get; set; }
-    */
-
     [Required, Range(1, 5)] 
     public byte Estado { get; set; } = 1;
+
+    public virtual LoteInsumo? LoteInsumo { get; set; }
+    public virtual LoteProducto? LoteProducto { get; set; }
 }

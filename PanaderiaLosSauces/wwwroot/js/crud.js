@@ -14,7 +14,39 @@
 
     const pintar = (contenido, html) => {
         contenido.innerHTML = html;
-        window.jQuery?.validator?.unobtrusive.parse(contenido.querySelector('form'));
+        const form = contenido.querySelector('form');
+        window.jQuery?.validator?.unobtrusive.parse(form);
+
+        const tipoLote = form?.querySelector('[data-lote-tipo]');
+        if (tipoLote) {
+            const insumo = form.querySelector('[data-lote-insumo]');
+            const detalle = form.querySelector('[data-lote-detalle]');
+            const filtrarDetallesCompra = limpiar => {
+                if (!insumo || !detalle) return;
+                const insumoId = insumo.value;
+                [...detalle.options].forEach(opcion => {
+                    if (!opcion.dataset.insumoId) return;
+                    const corresponde = opcion.dataset.insumoId === insumoId;
+                    opcion.hidden = !corresponde;
+                    opcion.disabled = !corresponde;
+                    if (limpiar && !corresponde && opcion.selected) detalle.value = '';
+                });
+            };
+            const actualizarRelacion = limpiar => {
+                form.querySelectorAll('[data-lote-relacion]').forEach(grupo => {
+                    const activo = grupo.dataset.loteRelacion === tipoLote.value;
+                    grupo.hidden = !activo;
+                    grupo.querySelectorAll('select').forEach(selector => {
+                        selector.disabled = !activo;
+                        if (limpiar && !activo) selector.value = '';
+                    });
+                });
+                filtrarDetallesCompra(limpiar);
+            };
+            tipoLote.addEventListener('change', () => actualizarRelacion(true));
+            insumo?.addEventListener('change', () => filtrarDetallesCompra(true));
+            actualizarRelacion(false);
+        }
     };
 
     // ----- Abrir modal: rellenar campos y/o cargar el formulario -----

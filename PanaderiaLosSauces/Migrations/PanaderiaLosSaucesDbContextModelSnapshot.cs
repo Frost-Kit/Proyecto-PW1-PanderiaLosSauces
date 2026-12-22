@@ -671,28 +671,23 @@ namespace PanaderiaLosSauces.Migrations
                     b.Property<int>("InsumoId")
                         .HasColumnType("integer");
 
+                    b.Property<int>("LoteId")
+                        .HasColumnType("integer");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("LoteId")
+                        .IsUnique();
 
                     b.ToTable("LotesInsumo");
 
                     b.HasData(
                         new
                         {
-                            Id = 1,
-                            DetalleCompraId = 1,
-                            InsumoId = 1
-                        },
-                        new
-                        {
-                            Id = 2,
-                            DetalleCompraId = 2,
-                            InsumoId = 2
-                        },
-                        new
-                        {
                             Id = 3,
                             DetalleCompraId = 3,
-                            InsumoId = 3
+                            InsumoId = 3,
+                            LoteId = 3
                         });
                 });
 
@@ -704,10 +699,16 @@ namespace PanaderiaLosSauces.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("LoteId")
+                        .HasColumnType("integer");
+
                     b.Property<int>("ProductoId")
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("LoteId")
+                        .IsUnique();
 
                     b.ToTable("LotesProducto");
 
@@ -715,17 +716,14 @@ namespace PanaderiaLosSauces.Migrations
                         new
                         {
                             Id = 1,
+                            LoteId = 1,
                             ProductoId = 1
                         },
                         new
                         {
                             Id = 2,
+                            LoteId = 2,
                             ProductoId = 2
-                        },
-                        new
-                        {
-                            Id = 3,
-                            ProductoId = 3
                         });
                 });
 
@@ -1407,6 +1405,28 @@ namespace PanaderiaLosSauces.Migrations
                     b.Navigation("Categoria");
                 });
 
+            modelBuilder.Entity("PanaderiaLosSauces.Models.LoteInsumo", b =>
+                {
+                    b.HasOne("PanaderiaLosSauces.Models.Lote", "Lote")
+                        .WithOne("LoteInsumo")
+                        .HasForeignKey("PanaderiaLosSauces.Models.LoteInsumo", "LoteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Lote");
+                });
+
+            modelBuilder.Entity("PanaderiaLosSauces.Models.LoteProducto", b =>
+                {
+                    b.HasOne("PanaderiaLosSauces.Models.Lote", "Lote")
+                        .WithOne("LoteProducto")
+                        .HasForeignKey("PanaderiaLosSauces.Models.LoteProducto", "LoteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Lote");
+                });
+
             modelBuilder.Entity("PanaderiaLosSauces.Models.Producto", b =>
                 {
                     b.HasOne("PanaderiaLosSauces.Models.Categoria", "Categoria")
@@ -1472,6 +1492,13 @@ namespace PanaderiaLosSauces.Migrations
             modelBuilder.Entity("PanaderiaLosSauces.Models.Compra", b =>
                 {
                     b.Navigation("DetallesCompra");
+                });
+
+            modelBuilder.Entity("PanaderiaLosSauces.Models.Lote", b =>
+                {
+                    b.Navigation("LoteInsumo");
+
+                    b.Navigation("LoteProducto");
                 });
 
             modelBuilder.Entity("PanaderiaLosSauces.Models.Persona", b =>

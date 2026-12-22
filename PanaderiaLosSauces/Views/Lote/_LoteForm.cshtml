@@ -1,0 +1,104 @@
+@model LoteViewModel
+
+@{
+    var esEdicion = Model.Id != 0;
+}
+
+<form id="formLote" asp-action="@(esEdicion ? "Edit" : "Create")" asp-route-id="@(esEdicion ? Model.Id : null)" method="post">
+    @if (esEdicion)
+    {
+        <input type="hidden" asp-for="Id" />
+    }
+
+    <div class="modal-header">
+        <h1 class="modal-title fs-5" id="tituloFormulario">
+            <i class="bi @(esEdicion ? "bi-pencil-square" : "bi-plus-circle") me-2" aria-hidden="true"></i>@(esEdicion ? "Editar lote" : "Nuevo lote")
+        </h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+    </div>
+
+    <div class="modal-body">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="row g-3">
+            <div class="col-12 col-md-6">
+                <label asp-for="CodigoLote" class="form-label"></label>
+                <input asp-for="CodigoLote" class="form-control" maxlength="20" autocomplete="off" autofocus required />
+                <span asp-validation-for="CodigoLote" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-6">
+                <label asp-for="TipoLote" class="form-label"></label>
+                <select asp-for="TipoLote" class="form-select" data-lote-tipo required>
+                    <option value="">Selecciona un tipo</option>
+                    <option value="Producto">Producto</option>
+                    <option value="Insumo">Insumo</option>
+                </select>
+                <span asp-validation-for="TipoLote" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-6" data-lote-relacion="Producto" hidden="@(Model.TipoLote != "Producto")">
+                <label asp-for="ProductoId" class="form-label"></label>
+                <select asp-for="ProductoId" asp-items="Model.Productos" class="form-select"
+                        disabled="@(Model.TipoLote != "Producto")">
+                    <option value="">Selecciona un producto</option>
+                </select>
+                <span asp-validation-for="ProductoId" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-6" data-lote-relacion="Insumo" hidden="@(Model.TipoLote != "Insumo")">
+                <label asp-for="InsumoId" class="form-label"></label>
+                <select asp-for="InsumoId" asp-items="Model.Insumos" class="form-select"
+                        data-lote-insumo disabled="@(Model.TipoLote != "Insumo")">
+                    <option value="">Selecciona un insumo</option>
+                </select>
+                <span asp-validation-for="InsumoId" class="text-danger"></span>
+                <label asp-for="DetalleCompraId" class="form-label mt-3"></label>
+                <select asp-for="DetalleCompraId" class="form-select" data-lote-detalle
+                        disabled="@(Model.TipoLote != "Insumo")">
+                    <option value="">Selecciona una compra del insumo</option>
+                    @foreach (var detalle in Model.DetallesCompra)
+                    {
+                        <option value="@detalle.Id" data-insumo-id="@detalle.InsumoId"
+                                selected="@(detalle.Id == Model.DetalleCompraId)">@detalle.Texto</option>
+                    }
+                </select>
+                <span asp-validation-for="DetalleCompraId" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-6">
+                <label asp-for="FechaProduccion" class="form-label"></label>
+                <input asp-for="FechaProduccion" type="date" class="form-control" required />
+                <span asp-validation-for="FechaProduccion" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-6">
+                <label asp-for="FechaVencimiento" class="form-label"></label>
+                <input asp-for="FechaVencimiento" type="date" class="form-control" required />
+                <span asp-validation-for="FechaVencimiento" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-4">
+                <label asp-for="CantidadInicial" class="form-label"></label>
+                <input asp-for="CantidadInicial" type="number" step="0.01" min="0.01" inputmode="decimal" class="form-control" required />
+                <span asp-validation-for="CantidadInicial" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-4">
+                <label asp-for="CantidadActual" class="form-label"></label>
+                <input asp-for="CantidadActual" type="number" step="0.01" min="0" inputmode="decimal" class="form-control" required />
+                <span asp-validation-for="CantidadActual" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-4">
+                <label asp-for="CostoUnitario" class="form-label"></label>
+                <input asp-for="CostoUnitario" type="number" step="0.01" min="0.01" inputmode="decimal" class="form-control" required />
+                <span asp-validation-for="CostoUnitario" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-6">
+                <label asp-for="Estado" class="form-label"></label>
+                <select asp-for="Estado" asp-items="EstadoOpciones.Items" class="form-select" required></select>
+                <span asp-validation-for="Estado" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-check-lg me-1" aria-hidden="true"></i>@(esEdicion ? "Guardar cambios" : "Guardar lote")
+        </button>
+    </div>
+</form>
