@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PanaderiaLosSauces.Models;
 using PanaderiaLosSauces.Repositories.Interfaces;
@@ -5,6 +6,7 @@ using PanaderiaLosSauces.ViewModels;
 
 namespace PanaderiaLosSauces.Controllers;
 
+[Authorize(Roles = "Administrador, RRHH")]
 [Route("personas")]
 public class PersonaController(IPersonaRepository personaRepository) : Controller
 {

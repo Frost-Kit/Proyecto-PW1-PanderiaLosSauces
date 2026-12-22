@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
@@ -6,6 +7,7 @@ using PanaderiaLosSauces.ViewModels;
 
 namespace PanaderiaLosSauces.Controllers;
 
+[Authorize(Roles = "Administrador, Panadero")]
 [Route("categorias")]
 public class CategoriaController(
     ICategoriaService service,
